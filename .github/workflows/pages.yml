@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: publish
   cancel-in-progress: true
@@ -20,6 +22,9 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
       - name: Push build to gh-pages
         run: |
           cd dist
@@ -29,3 +34,12 @@ jobs:
           git add -A
           git commit -qm "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
+  # Used when Pages source is set to "GitHub Actions"; harmless otherwise.
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
