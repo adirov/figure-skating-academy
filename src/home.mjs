@@ -10,7 +10,7 @@ function tail(ctx) {
   const H = t.home;
   return (
     sec('sec--steps', secHead(H.stepsKicker, H.stepsTitle) + L.steps(ctx)) +
-    sec('sec--place', `<div class="place-grid"><div>${secHead(H.placeKicker, H.placeTitle)}${L.place(ctx)}</div>${photo(ctx, 'training', 'ph--wide')}</div>`) +
+    sec('sec--place', `<div class="place-grid"><div>${secHead(H.placeKicker, H.placeTitle)}${L.place(ctx)}</div>${photo(ctx, 'rink', 'ph--wide')}</div>`) +
     sec('sec--guides', secHead(H.guidesKicker, H.guidesTitle) + L.guideCards(ctx)) +
     sec('sec--faq', `<div class="faq-grid">${secHead(H.faqKicker, H.faqTitle)}<div>${L.faqList(ctx, t.faq.items.slice(0, t.faq.homeCount))}<p class="faq-all">${btn(ctx.href('faq/'), t.navMore[2][1], 'link')}</p></div></div>`) +
     L.ctaBand(ctx)
@@ -35,7 +35,7 @@ export function homeA(ctx) {
       <p class="heroA-l">${H.lead}</p>
       <div class="row">${waBtn(ctx, t.cta.trial, t.waText, 'invert')}${btn(ctx.href('prices/'), t.cta.prices, 'ghost-light')}</div>
     </div>
-    ${photo(ctx, 'coach', 'heroA-ph')}
+    ${photo(ctx, 'coach', 'heroA-ph', true)}
   </div>
   <ol class="heroA-strip wrap">${P.slice(0, 3).map((p, i) => `<li><a href="${ctx.href('programs/' + p.slug + '/')}"><span>${String(i + 1).padStart(2, '0')}</span><b>${p.name}</b><small>${p.short}</small></a></li>`).join('')}</ol>
 </section>
@@ -60,7 +60,7 @@ export function homeB(ctx) {
     </div>
     <div class="posters" data-drift aria-hidden="false">
       <div class="poster poster--denim" data-depth="6"><p class="poster-big">${H.aboutTitle}</p><p class="poster-script"><em>${H.scriptAlt}</em></p>${traces('poster-tr')}</div>
-      ${photo(ctx, 'coach', 'poster poster--photo')}
+      ${photo(ctx, 'coach', 'poster poster--photo', true)}
       <div class="poster poster--wine" data-depth="10"><p class="poster-brand"><span>Almaty</span><em>Figure Skating</em><b>Academy</b></p><p class="poster-foot">${t.lang === 'ru' ? 'с 2020 года' : 'since 2020'}</p></div>
     </div>
   </div>
@@ -86,7 +86,7 @@ export function homeC(ctx) {
   <div class="heroC-band">
     <div class="wrap heroC-band-in">
       <ul class="heroC-list">${P.map((p) => `<li><a href="${ctx.href('programs/' + p.slug + '/')}">${p.name}</a></li>`).join('')}</ul>
-      ${photo(ctx, 'coach', 'heroC-ph')}
+      ${photo(ctx, 'coach', 'heroC-ph', true)}
       <div class="heroC-box"><p>${H.lead}</p>${waBtn(ctx, t.cta.trial, t.waText, 'invert')}</div>
     </div>
   </div>

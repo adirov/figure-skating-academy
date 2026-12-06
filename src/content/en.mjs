@@ -37,12 +37,16 @@ export default {
   waText: 'Hello! I would like to book a trial figure skating lesson.',
   photo: {
     label: 'Photo goes here',
+    demo: 'Temporary photo',
+    coach2: 'Ester Lankina',
+    rink: 'Sunkar rink',
     coach: 'Ester Lankina on the ice',
     training: 'Lesson at Sunkar rink',
     kids: 'Kids lesson',
     adults: 'Adults on the ice',
     hall: 'Off-ice class',
   },
+  photoAlt: { coach: 'A figure skater on the ice', coach2: 'A figure skater performing an element', training: 'Skates and blade traces on the ice', rink: 'Skaters on the rink', kids: 'Children ice skating', adults: 'A coach and a student on the ice', hall: 'Stretching and choreography in a studio' },
   common: {
     tenge: '₸',
     perPerson: 'per person',

@@ -68,7 +68,7 @@ export const bodies = {
     const S = t.schedule;
     return (
       L.pageHead(ctx, { h1: S.h1, lead: S.lead, trail: [['schedule/', S.h1]] }) +
-      sec('sec--sched', `<div class="split split--even"><div>${L.scheduleTable(ctx)}<p class="note">${S.note}</p></div><div class="rink"><h2>${S.rinkTitle}</h2>${S.rink.map((p) => `<p>${p}</p>`).join('')}<p>${btn(site.map2gis, t.cta.route, 'ghost')}</p>${photo(ctx, 'training', 'ph--wide')}</div></div>`) +
+      sec('sec--sched', `<div class="split split--even"><div>${L.scheduleTable(ctx)}<p class="note">${S.note}</p></div><div class="rink"><h2>${S.rinkTitle}</h2>${S.rink.map((p) => `<p>${p}</p>`).join('')}<p>${btn(site.map2gis, t.cta.route, 'ghost')}</p>${photo(ctx, 'rink', 'ph--wide')}</div></div>`) +
       sec('sec--tint', secHead(null, S.bringTitle, S.bringLead) + L.bringList(ctx)) +
       L.ctaBand(ctx)
     );
@@ -78,7 +78,7 @@ export const bodies = {
     const C = t.coach;
     return (
       L.pageHead(ctx, { h1: C.name, kicker: C.role, lead: C.lead, trail: [['coach/', C.h1]] }) +
-      sec('sec--coach', `<div class="split"><div class="split-m prose">${C.bio.map((p) => `<p>${p}</p>`).join('')}<h2>${C.skillsTitle}</h2><ul class="tags">${C.skills.map((s) => `<li>${s}</li>`).join('')}</ul><p class="note">${C.teamNote}</p></div><aside class="split-a">${photo(ctx, 'coach', 'ph--tall')}<dl class="rules rules--tight">${C.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></aside></div>`) +
+      sec('sec--coach', `<div class="split"><div class="split-m prose">${C.bio.map((p) => `<p>${p}</p>`).join('')}<h2>${C.skillsTitle}</h2><ul class="tags">${C.skills.map((s) => `<li>${s}</li>`).join('')}</ul><p class="note">${C.teamNote}</p></div><aside class="split-a">${photo(ctx, 'coach2', 'ph--tall')}<dl class="rules rules--tight">${C.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></aside></div>`) +
       L.ctaBand(ctx)
     );
   },
@@ -244,6 +244,7 @@ export function documentHtml(ctx, page, body) {
 <meta name="geo.placename" content="${t.city}">
 <meta name="theme-color" content="${v.theme}">
 <meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="icon" href="${ctx.asset('favicon.svg')}" type="image/svg+xml">
 ${fonts}
 <link rel="stylesheet" href="${ctx.asset('site.css')}">

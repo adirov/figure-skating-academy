@@ -39,8 +39,13 @@ export const waBtn = (ctx, label, text, kind = 'primary') =>
 export const secHead = (kicker, title, lead, tag = 'h2') =>
   `<header class="sh">${kicker ? `<p class="sh-k">${kicker}</p>` : ''}<${tag} class="sh-t">${title}</${tag}>${lead ? `<p class="sh-l">${lead}</p>` : ''}</header>`;
 
-export const photo = (ctx, key, cls = '') =>
-  `<figure class="ph ${cls}" data-photo="${key}">${traces()}<figcaption><span class="ph-l">${ctx.t.photo.label}</span><span class="ph-c">${ctx.t.photo[key]}</span></figcaption></figure>`;
+// Temporary stock photos (Unsplash licence) until the school's own pictures arrive. Replace ids in site.photos.
+export const photo = (ctx, key, cls = '', eager = false) => {
+  const id = site.photos[key];
+  if (!id) return `<figure class="ph ${cls}" data-photo="${key}">${traces()}<figcaption><span class="ph-l">${ctx.t.photo.label}</span><span class="ph-c">${ctx.t.photo[key]}</span></figcaption></figure>`;
+  const u = (w) => `https://images.unsplash.com/photo-${id}?auto=format&amp;fit=crop&amp;q=70&amp;w=${w}`;
+  return `<figure class="ph ph--img ${cls}" data-photo="${key}"><img src="${u(1000)}" srcset="${u(600)} 600w, ${u(1000)} 1000w, ${u(1600)} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(ctx.t.photoAlt[key])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption><span class="ph-l">${ctx.t.photo.demo}</span></figcaption></figure>`;
+};
 
 export function header(ctx) {
   const { t } = ctx;

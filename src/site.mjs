@@ -11,6 +11,16 @@ export const site = {
   email: 'Lanest05@mail.ru',
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',
   street: { ru: 'ул. Сатпаева, 29/2', en: '29/2 Satpayev Street' },
+  // Temporary demo photos from Unsplash (free licence). Empty value shows a labelled placeholder instead.
+  photos: {
+    coach: '1557398623-96e0965d09f9',
+    coach2: '1557398622-b1a9f9a89f8c',
+    training: '1682953393270-1dd49c0c4989',
+    rink: '1682953390639-381112a2c4f0',
+    kids: '1768852662798-a9afcf9a06c0',
+    adults: '1782970794104-c1cb0f71ba71',
+    hall: '1534971142555-884e9edc15e9',
+  },
   year: 2026,
   published: '2026-12-06',
   // Ice hours, used for structured data: [schema.org day, opens, closes]
