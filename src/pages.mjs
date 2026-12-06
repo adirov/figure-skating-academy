@@ -244,7 +244,6 @@ export function documentHtml(ctx, page, body) {
 <meta name="geo.placename" content="${t.city}">
 <meta name="theme-color" content="${v.theme}">
 <meta name="format-detection" content="telephone=no">
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="icon" href="${ctx.asset('favicon.svg')}" type="image/svg+xml">
 ${fonts}
 <link rel="stylesheet" href="${ctx.asset('site.css')}">
