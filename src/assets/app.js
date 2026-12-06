@@ -35,6 +35,7 @@
         t.tabIndex = k === i ? 0 : -1;
         panels[k].hidden = k !== i;
       });
+      box.style.setProperty('--i', i);
       if (focus) tabs[i].focus();
     };
     tabs.forEach(function (t, i) {
@@ -122,6 +123,26 @@
     $$('.sec > .wrap, .cta-in, .pg-head .wrap').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight * 0.9) { el.classList.add('rv'); io.observe(el); }
     });
+  }
+
+  /* Ice traces draw themselves the first time they are seen */
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('drawn'); io2.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    $$('.traces').forEach(function (el) { io2.observe(el); });
+  } else { $$('.traces').forEach(function (el) { el.classList.add('drawn'); }); }
+
+  /* Booking bar on phones appears after the first screen */
+  var sbar = $('[data-sbar]');
+  if (sbar) {
+    var foot = $('.ft');
+    var bar = function () {
+      var nearEnd = foot && foot.getBoundingClientRect().top < window.innerHeight;
+      sbar.classList.toggle('on', window.scrollY > 520 && !nearEnd);
+    };
+    window.addEventListener('scroll', bar, { passive: true });
+    bar();
   }
 
   /* Posters drift a few pixels with the pointer */

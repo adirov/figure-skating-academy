@@ -49,6 +49,7 @@ export const bodies = {
       sec('sec--split', `<div class="split"><div class="split-m">${p.blocks.map(([h, items]) => `<div class="blk"><h2>${h}</h2><ul class="ticks">${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}<p class="note">${p.note}</p></div>
         <aside class="split-a">${photo(ctx, p.photo, 'ph--tall')}<div class="card card--price"><p class="card-k">${t.prices.trialName}</p><p class="card-n">${p.slug === 'off-ice' ? money(t.prices.office.price, lang) : money(t.prices.trial, lang)}</p><p class="card-s">${p.slug === 'off-ice' ? t.prices.office.sub : t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, wa)}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div></aside></div>`) +
       sec('sec--tint', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
+      sec('sec--doubts', secHead(t.sell.doubtsKicker, t.sell.doubtsTitle) + L.doubts(ctx)) +
       sec('sec--more', secHead(t.home.programsKicker, t.cta.all) + `<ul class="more">${others.map((o) => `<li><a href="${ctx.href('programs/' + o.slug + '/')}"><b>${o.name}</b><span>${o.short}</span>${L.arrow}</a></li>`).join('')}</ul>`) +
       L.ctaBand(ctx, wa)
     );
@@ -255,6 +256,7 @@ ${L.header(ctx)}
 ${body}
 </main>
 ${L.footer(ctx)}
+${L.stickyBar(ctx)}
 <a class="fab" href="${esc(ctx.wa())}" target="_blank" rel="noopener" aria-label="${t.cta.whatsapp}">${L.waIcon}</a>
 <script src="${ctx.shared('app.js')}" defer></script>
 </body>

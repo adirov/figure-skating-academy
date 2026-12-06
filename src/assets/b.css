@@ -139,3 +139,29 @@
   .sec--formats .formats-name { font-size: .72rem; overflow-wrap: anywhere; }
 }
 @media (max-width: 400px) { .sched th, .sched td { padding-inline: 12px; } }
+
+/* selling blocks */
+.heroB-stamp { left: 38%; top: 54%; --stamp-bg: var(--ivory); transform: rotate(-8deg); }
+.heroB-stamp:hover { transform: rotate(-12deg) scale(1.05); }
+.stamp { --stamp-price: 600 1.25rem/1 var(--f-display); }
+.mq { --mq-bg: var(--bordeaux); --mq-font: italic 500 1.15rem/1 var(--f-display); --mq-tt: none; --mq-ls: 0; margin-top: clamp(40px, 6vw, 80px); transform: rotate(-1.200deg) scale(1.02); }
+.sec--why { background: var(--ivory); }
+.why { border: 0; gap: clamp(12px, 1.6vw, 20px); }
+.why li, .why li:nth-child(3n + 1), .why li:nth-child(odd) { border: 0; padding: clamp(20px, 2.4vw, 30px); background: var(--ice); box-shadow: var(--paper-shadow); border-radius: 2px; }
+.why li:nth-child(2) { background: var(--paper); }
+.why li:nth-child(4) { background: var(--denim); color: var(--ivory); --muted: rgba(245, 241, 234, .82); --accent: var(--ice); }
+.why li:nth-child(6) { background: var(--bordeaux); color: var(--ivory); --muted: rgba(245, 241, 234, .82); --accent: var(--ice); }
+.why-n { font-size: 1.3rem; }
+.sec--path .path { background: var(--ivory); box-shadow: var(--paper-shadow); padding: clamp(22px, 3.4vw, 48px); --path-bg: var(--ivory); border-radius: 2px; }
+.path-h { color: var(--bordeaux); font-style: italic; }
+.sec--coachT { background: var(--ivory); }
+.coachT .ph { transform: rotate(-2deg); box-shadow: var(--paper-shadow); --ph-bg: var(--sky); --ph-ink: var(--ivory); }
+.sec--doubts { --doubt-bg: var(--ivory); --doubt-line: transparent; --doubt-q: italic 500 1.3rem/1.2 var(--f-display); }
+.doubt { box-shadow: var(--paper-shadow); }
+.doubts li:nth-child(odd) .doubt { transform: rotate(-.6deg); }
+.doubts li:nth-child(even) .doubt { transform: rotate(.5deg); }
+.sec--trial { background: var(--ivory); }
+.offer { box-shadow: var(--paper-shadow); transform: rotate(1.500deg); }
+.trial-n { font: italic 500 1.2rem/1 var(--f-display); }
+.sbar { --sbar-bg: var(--denim); }
+@media (max-width: 900px) { .heroB-stamp { left: 34%; top: 58%; } }

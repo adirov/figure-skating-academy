@@ -145,3 +145,37 @@
   .formats-tabs button { padding: 14px 10px; }
   .logo-t { font-size: .88rem; letter-spacing: .03em; }
 }
+
+/* selling blocks */
+.heroC .trust { margin: 0 0 clamp(18px, 2.4vw, 30px); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 500; }
+.heroC .trust li::before { border-radius: 0; background: var(--bordeaux); border-color: var(--bordeaux); width: 6px; height: 6px; }
+.heroC-price { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; width: 100%; padding-block: 12px; border-block: 1px solid rgba(245, 241, 234, .4); }
+.heroC-price span { font: var(--kicker); text-transform: uppercase; letter-spacing: .14em; }
+.heroC-price b { font: 600 clamp(2rem, 3.4vw, 3rem)/1 var(--f-display); white-space: nowrap; }
+.mq { --mq-bg: var(--ink-deep); --mq-font: 500 1.05rem/1 var(--f-display); --mq-ls: .14em; border-bottom: 1px solid var(--ink-deep); }
+.mq i { border-radius: 0; transform: rotate(45deg); background: var(--bordeaux); border-color: var(--bordeaux); opacity: 1; width: 7px; height: 7px; }
+.why { border-color: var(--ink-deep); }
+.why li { border-color: var(--ink-deep); }
+.why li:hover { background: var(--ink-deep); color: var(--ivory); --muted: rgba(245, 241, 234, .8); --accent: var(--sky); }
+.why li:nth-child(3n + 1) { padding-left: clamp(16px, 2.2vw, 30px); border-left: 1px solid var(--ink-deep); }
+.why li:nth-child(3n) { border-right: 1px solid var(--ink-deep); }
+.why-n::before, .path-n::before { content: '/ '; }
+.why h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.sec--path { background: var(--ice); --path-bg: var(--ice); }
+.path-dot { border-radius: 0; }
+.path-name { text-transform: uppercase; letter-spacing: .08em; font-size: .76rem; font-weight: 500; }
+.sec--coachT .ph { box-shadow: 0 0 0 1px var(--ink-deep); }
+.sec--doubts { background: var(--steel); color: var(--ivory); --doubt-bg: transparent; --doubt-line: rgba(245, 241, 234, .55); --doubt-on: var(--ivory); --doubt-on-ink: var(--ink-deep); --doubt-q: 500 1.5rem/1.1 var(--f-display); }
+.sec--doubts .sh-k { color: var(--ivory); }
+.sec--doubts .sh-k::before { color: var(--ice); }
+.doubt summary { text-transform: uppercase; }
+.k-program .sec--doubts { background: var(--ivory); color: var(--ink); --doubt-line: var(--ink-deep); --doubt-on: var(--bordeaux); --doubt-on-ink: var(--ivory); }
+.k-program .sec--doubts .sh-k { color: var(--ink-deep); }
+.k-program .sec--doubts .sh-k::before { color: var(--bordeaux); }
+.doubts { gap: 0; }
+.doubts li { margin: 0 -1px -1px 0; }
+.trial-n { border-radius: 0; font: 600 1.3rem/1 var(--f-display); }
+.sbar .btn { border-radius: 0; }
+@media (max-width: 900px) {
+  .why li:nth-child(3n + 1), .why li { padding-left: clamp(16px, 2.2vw, 30px); border-left: 1px solid var(--ink-deep); border-right: 1px solid var(--ink-deep); margin-left: -1px; }
+}

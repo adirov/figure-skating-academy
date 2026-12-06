@@ -12,7 +12,7 @@ export const waIcon = '<svg class="wa" viewBox="0 0 24 24" width="18" height="18
 export const mark = (cls = '') => `<svg class="mark ${cls}" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="34" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="1.8" fill="currentColor"/></svg>`;
 
 // Blade traces: decorative line art built from real compulsory figures (circles, loops, three-turns).
-export const traces = (cls = '') => `<svg class="traces ${cls}" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="210" cy="150" r="96" stroke-width="1.1"/><circle cx="210" cy="342" r="96" stroke-width="1.1"/><path stroke-width="1.1" d="M390 60c60 10 110 60 110 122s-48 110-108 110-104-42-104-96 38-88 84-88 74 30 74 66-26 58-56 58"/><path stroke-width=".8" d="M30 300c80-70 170-90 250-60s130 20 180-30 90-70 130-60"/><path stroke-width=".8" d="M470 330c20-34 52-40 64-18s-10 44-30 30 4-52 36-58"/></g></svg>`;
+export const traces = (cls = '') => `<svg class="traces ${cls}" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle pathLength="1" cx="210" cy="150" r="96" stroke-width="1.1"/><circle pathLength="1" cx="210" cy="342" r="96" stroke-width="1.1"/><path pathLength="1" stroke-width="1.1" d="M390 60c60 10 110 60 110 122s-48 110-108 110-104-42-104-96 38-88 84-88 74 30 74 66-26 58-56 58"/><path pathLength="1" stroke-width=".8" d="M30 300c80-70 170-90 250-60s130 20 180-30 90-70 130-60"/><path pathLength="1" stroke-width=".8" d="M470 330c20-34 52-40 64-18s-10 44-30 30 4-52 36-58"/></g></svg>`;
 
 export function makeCtx({ t, lang, v, path, pages }) {
   const depth = path === '' ? 0 : path.split('/').filter(Boolean).length;
@@ -137,6 +137,7 @@ export function formats(ctx) {
     .map((r, i) => `<div class="formats-panel" role="tabpanel" id="fmp-${r.id}" aria-labelledby="fm-${r.id}" ${i ? 'hidden' : ''} data-panel>
     <p class="formats-sub">${r.sub}</p>
     <dl><div><dt>${t.prices.cols[1]}</dt><dd>${money(r.single, lang)}</dd></div><div><dt>${t.prices.cols[2]}</dt><dd>${money(r.pack, lang)}</dd></div></dl>
+    <p class="formats-save">${t.sell.saves} <b>${money(r.single * 8 - r.pack, lang)}</b>${r.per ? ' ' + t.common.perPerson : ''}</p>
   </div>`)
     .join('')}
   <p class="formats-note"><span>${t.prices.trialName}: <b>${money(t.prices.trial, lang)}</b></span>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p>
@@ -220,4 +221,59 @@ export function bookingForm(ctx) {
   <label class="fld fld--w"><span>${f.note}</span><textarea name="note" rows="2" placeholder="${esc(f.notePh)}"></textarea></label>
   <div class="form-act"><button class="btn btn--primary" type="submit"><span>${f.submit}</span>${waIcon}</button><p class="form-hint">${f.hint}</p></div>
 </form>`;
+}
+
+/* ---------- selling blocks ---------- */
+
+// Round stamp with the trial offer; the ring of text turns slightly on hover.
+export function stamp(ctx, cls = '') {
+  const { t, lang } = ctx;
+  const id = 'st' + Math.abs(cls.length * 7 + ctx.path.length);
+  return `<a class="stamp ${cls}" href="${esc(ctx.wa())}" target="_blank" rel="noopener" aria-label="${t.sell.offerName}: ${money(t.prices.trial, lang)}">
+  <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text class="stamp-ring"><textPath href="#${id}" textLength="496" lengthAdjust="spacing">${t.sell.badge}</textPath></text></svg>
+  <span class="stamp-c"><b>${money(t.prices.trial, lang)}</b><small>${t.cta.book}</small></span></a>`;
+}
+
+export const trust = (ctx) => `<ul class="trust">${ctx.t.sell.chips.map((c) => `<li>${c}</li>`).join('')}</ul>`;
+
+export function offer(ctx) {
+  const { t, lang } = ctx;
+  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${money(t.prices.trial, lang)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText, 'invert')}</div>`;
+}
+
+export function marquee(ctx) {
+  const row = ctx.t.sell.marquee.map((w) => `<span>${w}</span><i></i>`).join('');
+  return `<div class="mq" aria-hidden="true"><div class="mq-t">${row}${row}</div></div>`;
+}
+
+export function why(ctx) {
+  return `<ol class="why">${ctx.t.sell.why.map(([h, p], i) => `<li><span class="why-n">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
+}
+
+export function pathBlock(ctx) {
+  const { t } = ctx;
+  const S = t.sell;
+  return `<div class="path" data-tabs style="--n:${S.path.length - 1}">
+  <div class="path-tabs" role="tablist" aria-label="${S.pathTitle}">${S.path.map(([h], i) => `<button type="button" role="tab" id="pt-${i}" aria-controls="ptp-${i}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''} data-tab><span class="path-dot"></span><span class="path-n">${String(i + 1).padStart(2, '0')}</span><span class="path-name">${h}</span></button>`).join('')}</div>
+  ${S.path.map(([h, p], i) => `<div class="path-panel" role="tabpanel" id="ptp-${i}" aria-labelledby="pt-${i}" ${i ? 'hidden' : ''} data-panel><p class="path-h">${h}</p><p class="path-p">${p}</p>${waBtn(ctx, S.pathCta, S.pathWa + h + '.')}</div>`).join('')}
+</div>`;
+}
+
+export function doubts(ctx) {
+  return `<ul class="doubts">${ctx.t.sell.doubts.map(([q, a]) => `<li><details class="doubt"><summary><span>${q}</span><i aria-hidden="true"></i></summary><p>${a}</p></details></li>`).join('')}</ul>`;
+}
+
+export function trialSteps(ctx) {
+  return `<ol class="trial">${ctx.t.sell.trial.map(([h, p], i) => `<li><span class="trial-n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
+}
+
+export function coachTeaser(ctx) {
+  const { t } = ctx;
+  const C = t.coach;
+  return `<div class="coachT">${photo(ctx, 'coach2', 'ph--tall')}<div class="coachT-b"><p class="sh-k">${t.sell.coachKicker}</p><h2 class="sh-t">${C.name}</h2><p class="coachT-r">${C.role}</p><p>${C.bio[0]}</p><dl class="rules rules--tight">${C.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="row">${waBtn(ctx, t.sell.coachCta, t.sell.coachWa)}${btn(ctx.href('coach/'), t.cta.more, 'ghost')}</div></div></div>`;
+}
+
+export function stickyBar(ctx) {
+  const { t, lang } = ctx;
+  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${money(t.prices.trial, lang)}</b></p>${waBtn(ctx, t.cta.book, t.waText, 'invert')}</div>`;
 }
