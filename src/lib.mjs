@@ -1,3 +1,7 @@
+import { createHash } from 'node:crypto';
+import { readFileSync as _rf, readdirSync as _rd } from 'node:fs';
+const _ad = new URL('./assets/', import.meta.url);
+const VER = createHash('md5').update(_rd(_ad).filter((f) => /\.(css|js)$/.test(f)).sort().map((f) => _rf(new URL(f, _ad))).join('')).digest('hex').slice(0, 8);
 // Shared helpers and content blocks used by every design variant.
 import { site } from './site.mjs';
 
@@ -20,6 +24,7 @@ export function makeCtx({ t, lang, v, path, pages }) {
   const depth = path === '' ? 0 : path.split('/').filter(Boolean).length;
   const up = '../'.repeat(depth);
   const ctx = {
+    ver: VER,
     t, lang, v, path, pages,
     href: (to) => (up + to) || './',
     asset: (p) => `${up}../assets/${p}`,

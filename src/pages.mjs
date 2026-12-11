@@ -274,7 +274,7 @@ export function documentHtml(ctx, page, body) {
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${ctx.asset('favicon.svg')}" type="image/svg+xml">
 ${fonts}
-<link rel="stylesheet" href="${ctx.asset('site.css')}">
+<link rel="stylesheet" href="${ctx.asset('site.css')}?v=${ctx.ver}">
 ${jsonLd(ctx, page)}
 </head>
 <body class="k-${page.kind}">
@@ -285,7 +285,7 @@ ${body}
 ${L.footer(ctx)}
 ${L.stickyBar(ctx)}
 <a class="fab" href="${esc(ctx.wa())}" target="_blank" rel="noopener" aria-label="${t.cta.whatsapp}">${L.waIcon}</a>
-<script src="${ctx.shared('app.js')}" defer></script>
+<script src="${ctx.shared('app.js')}?v=${ctx.ver}" defer></script>
 </body>
 </html>
 `;
