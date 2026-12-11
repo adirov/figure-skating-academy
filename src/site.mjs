@@ -25,5 +25,5 @@ export const site = {
 };
 
 export const variants = [
-  { id: 'a', name: 'Bordeaux', theme: '#5B0015' },
+  { id: 'a', name: 'Bordeaux', theme: '#F5F1EA' },
 ];

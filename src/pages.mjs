@@ -37,6 +37,7 @@ export const bodies = {
       L.pageHead(ctx, { h1: t.programs.h1, lead: t.programs.lead, trail: [['programs/', t.programs.h1]] }) +
       sec('sec--progs', L.programCards(ctx)) +
       sec('sec--tint', secHead(t.home.pickerKicker, t.home.pickerTitle, t.home.pickerLead) + L.picker(ctx)) +
+      sec('sec--path', secHead(t.sell.pathKicker, t.sell.pathTitle, t.sell.pathLead) + L.pathBlock(ctx)) +
       sec('sec--formats', secHead(t.home.formatsKicker, t.home.formatsTitle, t.home.formatsLead) + L.formats(ctx)) +
       L.ctaBand(ctx)
     );
@@ -95,7 +96,7 @@ export const bodies = {
     const G = t.groups;
     return (
       L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['groups/', G.h1]] }) +
-      sec('sec--events', `<ul class="cards4">${G.items.map(([h, n, p]) => `<li class="card"><p class="tier">${n}</p><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p><b>${G.empty}</b></p><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`)
+      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p><b>${G.empty}</b></p><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`)
     );
   },
   invite(ctx) {
@@ -111,7 +112,7 @@ export const bodies = {
     const E = t.events;
     return (
       L.pageHead(ctx, { h1: E.h1, lead: E.lead, trail: [['events/', E.h1]] }) +
-      sec('sec--events', `<ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><div class="empty"><p><b>${E.empty}</b></p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</div>`)
+      sec('sec--events', `<ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><ul class="posters posters--one"><li class="poster"><p class="poster-k">${E.poster.k}</p><h2>${E.poster.t}</h2><p class="poster-n">${E.poster.when}</p><p>${E.poster.p}</p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</li></ul>`)
     );
   },
   reviews(ctx) {

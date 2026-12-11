@@ -104,12 +104,12 @@ export const pageHead = (ctx, { h1, lead, trail, kicker }) =>
 
 /* ---------- content blocks ---------- */
 
-export function programCards(ctx, { numbered = true } = {}) {
+export function programCards(ctx, { numbered = true, extra = true } = {}) {
   const { t } = ctx;
   const items = Object.values(t.programs.items);
   return `<ol class="progs">${items
     .map((p, i) => `<li class="prog"><a href="${ctx.href('programs/' + p.slug + '/')}">${numbered ? `<span class="prog-n">${String(i + 1).padStart(2, '0')}</span>` : ''}<span class="prog-b"><span class="prog-t">${p.name}</span><span class="prog-s">${p.short}</span></span>${arrow}</a></li>`)
-    .join('')}<li class="prog prog--extra"><a href="${ctx.href('events/')}">${numbered ? `<span class="prog-n">${String(items.length + 1).padStart(2, '0')}</span>` : ''}<span class="prog-b"><span class="prog-t">${t.programs.extra.name}</span><span class="prog-s">${t.programs.extra.short}</span></span>${arrow}</a></li></ol>`;
+    .join('')}${extra ? `<li class="prog prog--extra"><a href="${ctx.href('events/')}">${numbered ? `<span class="prog-n">${String(items.length + 1).padStart(2, '0')}</span>` : ''}<span class="prog-b"><span class="prog-t">${t.programs.extra.name}</span><span class="prog-s">${t.programs.extra.short}</span></span>${arrow}</a></li>` : ''}</ol>`;
 }
 
 export function picker(ctx) {
@@ -179,7 +179,7 @@ export function place(ctx) {
 
 export function ctaBand(ctx, text) {
   const { t } = ctx;
-  return `<section class="cta"><div class="wrap cta-in">${traces('cta-traces')}<div class="cta-b"><h2>${t.home.ctaTitle}</h2><p>${t.home.ctaLead}</p></div><div class="cta-act">${waBtn(ctx, t.cta.trial, text, 'invert')}<a class="cta-tel" href="tel:${site.phone}">${site.phoneText}</a><p class="cta-h">${t.common.replyHours}</p></div></div></section>`;
+  return `<section class="cta"><div class="wrap cta-in">${traces('cta-traces')}<div class="cta-b"><h2>${t.home.ctaTitle}</h2><p>${t.home.ctaLead}</p></div><div class="cta-act">${waBtn(ctx, t.cta.trial, text)}<a class="cta-tel" href="tel:${site.phone}">${site.phoneText}</a><p class="cta-h">${t.common.replyHours}</p></div></div></section>`;
 }
 
 // Price list: the coach category is chosen first, then the table for that coach is shown.
@@ -240,7 +240,7 @@ export const trialTag = (ctx) => `<p class="trialtag"><span>${ctx.t.sell.offerNa
 
 export function offer(ctx) {
   const { t, lang } = ctx;
-  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${fromPrice(t, lang)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText, 'invert')}</div>`;
+  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${fromPrice(t, lang)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText)}</div>`;
 }
 
 export function marquee(ctx) {
@@ -277,5 +277,5 @@ export function coachTeaser(ctx) {
 
 export function stickyBar(ctx) {
   const { t, lang } = ctx;
-  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${fromPrice(t, lang)}</b></p>${waBtn(ctx, t.cta.book, t.waText, 'invert')}</div>`;
+  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${fromPrice(t, lang)}</b></p>${waBtn(ctx, t.cta.book, t.waText)}</div>`;
 }

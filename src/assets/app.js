@@ -133,60 +133,6 @@
     bar();
   }
 
-  /* Posters drift a few pixels with the pointer */
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!calm && fine) {
-    $$('[data-drift]').forEach(function (box) {
-      var layers = $$('[data-depth]', box), raf = 0;
-      box.addEventListener('pointermove', function (e) {
-        var r = box.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          layers.forEach(function (l) {
-            var d = +l.getAttribute('data-depth');
-            l.style.setProperty('--dx', (x * d).toFixed(1) + 'px');
-            l.style.setProperty('--dy', (y * d).toFixed(1) + 'px');
-          });
-        });
-      });
-      box.addEventListener('pointerleave', function () {
-        layers.forEach(function (l) { l.style.setProperty('--dx', '0px'); l.style.setProperty('--dy', '0px'); });
-      });
-    });
-  }
-
-  /* Hero: the pointer leaves a blade trace on the ice, which slowly fades */
-  var canvas = $('[data-trace]');
-  if (canvas && !calm && fine) {
-    var host = canvas.parentNode, c = canvas.getContext('2d'), pts = [], dpr = Math.min(window.devicePixelRatio || 1, 2), running = false;
-    var size = function () {
-      canvas.width = host.clientWidth * dpr; canvas.height = host.clientHeight * dpr;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    size();
-    window.addEventListener('resize', size);
-    var color = getComputedStyle(canvas).color || '#fff';
-    var LIFE = 2600;
-    var draw = function () {
-      var now = performance.now();
-      c.clearRect(0, 0, host.clientWidth, host.clientHeight);
-      pts = pts.filter(function (p) { return now - p.t < LIFE; });
-      c.lineCap = 'round'; c.strokeStyle = color; c.lineWidth = 1.4;
-      for (var i = 1; i < pts.length; i++) {
-        var a = pts[i - 1], b = pts[i];
-        if (b.t - a.t > 140) continue;
-        c.globalAlpha = 0.55 * (1 - (now - b.t) / LIFE);
-        c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
-      }
-      c.globalAlpha = 1;
-      if (pts.length) requestAnimationFrame(draw); else running = false;
-    };
-    host.addEventListener('pointermove', function (e) {
-      var r = host.getBoundingClientRect();
-      pts.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
-      if (pts.length > 400) pts.shift();
-      if (!running) { running = true; requestAnimationFrame(draw); }
-    });
-  }
+  /* First screen: headline lines rise once the page is ready */
+  root.classList.add('ready');
 })();
