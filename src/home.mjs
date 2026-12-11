@@ -25,7 +25,7 @@ export function homeA(ctx) {
     <p class="heroA-k">${H.kicker}</p>
     <h1 class="heroA-h"><span><b>${H.h1a}</b></span><span><b>${H.h1b}</b></span><em class="heroA-s">${H.script}</em></h1>
     <p class="heroA-l">${H.lead}</p>
-    <div class="row">${waBtn(ctx, t.cta.trial, t.waText)}${btn(ctx.href('prices/'), t.cta.prices, 'ghost')}</div>
+    <div class="row">${waBtn(ctx, t.cta.trial, t.waText, 'invert')}${btn(ctx.href('prices/'), t.cta.prices, 'ghost-light')}</div>
   </div>
   <a class="heroA-next" href="#story" aria-label="${H.programsTitle}"><i></i></a>
 </section>

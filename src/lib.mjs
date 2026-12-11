@@ -179,7 +179,7 @@ export function place(ctx) {
 
 export function ctaBand(ctx, text) {
   const { t } = ctx;
-  return `<section class="cta"><div class="wrap cta-in">${traces('cta-traces')}<div class="cta-b"><h2>${t.home.ctaTitle}</h2><p>${t.home.ctaLead}</p></div><div class="cta-act">${waBtn(ctx, t.cta.trial, text)}<a class="cta-tel" href="tel:${site.phone}">${site.phoneText}</a><p class="cta-h">${t.common.replyHours}</p></div></div></section>`;
+  return `<section class="cta"><div class="wrap cta-in">${traces('cta-traces')}<div class="cta-b"><h2>${t.home.ctaTitle}</h2><p>${t.home.ctaLead}</p></div><div class="cta-act">${waBtn(ctx, t.cta.trial, text, 'invert')}<a class="cta-tel" href="tel:${site.phone}">${site.phoneText}</a><p class="cta-h">${t.common.replyHours}</p></div></div></section>`;
 }
 
 // Price list: the coach category is chosen first, then the table for that coach is shown.

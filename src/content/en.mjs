@@ -196,7 +196,7 @@ export default {
         blocks: [
           ['If you are starting from zero', ['correct stance and balance', 'safe falls and getting up', 'gliding forwards and backwards, stopping', 'turns and first steps']],
           ['If you already skate', ['clean edges and steps', 'spins and first jumps', 'a program designed with an ice choreographer', 'preparation for amateur performances']],
-          ['Format', ['one-to-one, in pairs or in an adult amateur group of up to 6', 'a lesson lasts one hour']],
+          ['Format', ['one-to-one, in pairs or in a group of up to 6', 'groups for adult amateurs and for teenagers', 'a lesson lasts one hour']],
           ['What it gives you', ['toned legs, glutes and core', 'good posture and coordination', 'regular exercise that is nothing like the gym']],
         ],
         note: 'No medical certificate or insurance is required. Everyone is responsible for considering their own medical contraindications.',
@@ -351,12 +351,13 @@ export default {
   },
   groups: {
     title: 'Figure skating group enrolment in Almaty',
-    desc: 'Mini-groups at Almaty Figure Skating Academy: children from zero aged 3+ (up to 4), beginner children and adult amateurs (up to 6). Enrolment posters and schedule.',
+    desc: 'Mini-groups at Almaty Figure Skating Academy: children from zero aged 3+ (up to 4), beginner children, teenagers and adult amateurs (up to 6). Enrolment posters and schedule.',
     h1: 'Group enrolment',
     lead: 'Groups follow a fixed schedule. Enrolment announcements are published here: which groups are open, days and times.',
     items: [
       ['Children from zero, age 3+', 'up to 4 children', 'For those stepping onto the ice for the first time. Lessons are play-based.'],
       ['Children: beginners', 'up to 6 children', 'For children who already skate on their own and are ready for new elements.'],
+      ['Teenage amateurs', 'up to 6 people', 'From zero and for those who already skate.'],
       ['Adult amateurs', 'up to 6 people', 'From zero at any age and for those who want to progress.'],
     ],
     why: 'The mini-group format lets the coach stay focused on every student and keeps training safe.',
