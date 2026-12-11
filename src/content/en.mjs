@@ -65,8 +65,8 @@ export default {
     replyHours: 'We reply on WhatsApp Monday to Friday, 8:00 to 19:00.',
   },
   facts: [
-    ['2020', 'coaching since'],
-    ['13 years', 'of professional sport behind the head coach'],
+    ['up to 4', 'children in a first-timers group'],
+    ['up to 6', 'people in all other groups'],
     ['3+', 'age from which we accept children'],
     ['1 hour', 'length of one lesson'],
   ],
@@ -81,7 +81,7 @@ export default {
       ['Mini-groups', 'No more than 4 children in a first-timers group and up to 6 people in all other groups. The coach stays focused on every student.'],
       ['Safety', 'This format keeps training safe: children are involved throughout, and lessons for the youngest are play-based.'],
       ['A plan for your goal', 'Each lesson is built around age, level and aim: from first steps to a program of your own.'],
-      ['Professional coaches', 'The team includes a Candidate for Master of Sport and a Master of Sport in figure skating.'],
+      ['Professional coaches', 'Lessons are taught by coaches of two categories: Elite coach and Master coach.'],
       ['No prepayment required', 'Payment in cash or by transfer on the day of the lesson.'],
       ['Ice all year round', 'Lessons take place at the indoor Sunkar rink in every season.'],
     ],
@@ -211,7 +211,7 @@ export default {
         blocks: [
           ['On ice', ['skating skills and edge work', 'jump and spin technique', 'step sequences and transitions', 'designing and polishing programs']],
           ['Off ice', ['general and skating-specific conditioning', 'stretching', 'classical choreography']],
-          ['Who teaches', ['Ester Lankina, Candidate for Master of Sport', '13 years of professional sport', 'ice choreographer']],
+          ['Who teaches', ['Elite coach Ester Lankina', 'ice choreographer']],
         ],
         note: 'The aim of each lesson is discussed in advance so the hour on ice is used to the full.',
         photo: 'training',
@@ -253,14 +253,14 @@ export default {
     coaches: [
       {
         id: 'elite', tier: 'Elite coach', name: 'Ester Lankina',
-        line: 'Founder and head coach of the academy. Candidate for Master of Sport, 13 years in professional sport, ice choreographer. Coaching since 2020: children from 3, adult amateurs and competitive skaters.',
+        line: 'Founder and head coach of the academy, ice choreographer. Works with children from 3, adult amateurs and competitive skaters.',
         trial: 15000, trialExtra: 5000,
         rows: { solo: [20000, 160000], duo: [18000, 144000], group: [15000, 120000] },
         office: { name: 'Conditioning, stretching, choreography', price: 15000, extra: 5000 },
       },
       {
         id: 'master', tier: 'Master coach', name: 'Evgenia',
-        line: 'Master of Sport in figure skating. Teaches adult amateurs.',
+        line: 'Teaches adult amateurs.',
         note: 'The Master coach teaches adult amateurs. Children and athletes train with the Elite coach.',
         trial: 10000, trialExtra: 3000,
         rows: { solo: [15000, 120000], duo: [13000, 104000], group: [13000, 96000] },
@@ -311,15 +311,15 @@ export default {
   },
   coach: {
     title: 'Figure skating coaches in Almaty: Almaty Figure Skating Academy',
-    desc: 'Coaches of Almaty Figure Skating Academy: founder and head coach Ester Lankina, Candidate for Master of Sport, and Master coach Evgenia, Master of Sport, two-time champion of Kazakhstan.',
+    desc: 'Coaches of Almaty Figure Skating Academy: founder and head coach Ester Lankina and Master coach Evgenia, Master of Sport, two-time champion of Kazakhstan.',
     h1: 'Coaches',
     pageLead: 'The academy has two coach categories: Elite coach and Master coach. Lesson rates depend on the category.',
     name: 'Ester Lankina',
     tier: 'Elite coach',
     role: 'Founder and head coach',
-    lead: 'Founder and head coach of the academy. Candidate for Master of Sport in figure skating, ice choreographer. 13 years in professional sport, coaching since 2020.',
+    lead: 'Founder and head coach of the academy, ice choreographer. 13 years in professional sport, coaching since 2020.',
     points: [
-      '13 years of professional sport; Candidate for Master of Sport standard achieved',
+      '13 years of professional sport',
       'trained under several Honoured Coaches of Russia',
       'participant in seminars by well-known coaches in Germany and Slovakia',
       'since 2020 has coached children from 3, adult amateurs and competitive skaters',
@@ -329,7 +329,7 @@ export default {
     approach: 'The approach rests on professionalism and individual work, with love and care for every student.',
     skillsTitle: 'Specialisation',
     skills: ['Figure skating', 'Skating skills and technique', 'Off-ice conditioning', 'Stretching', 'Classical choreography', 'Ice choreographer'],
-    facts: [['Title', 'Candidate for Master of Sport'], ['In sport', '13 years'], ['Coaching', 'since 2020'], ['Works with', 'children from 3, adults and athletes']],
+    facts: [['Role', 'Founder and head coach'], ['In sport', '13 years'], ['Coaching', 'since 2020'], ['Works with', 'children from 3, adults and athletes']],
     cta: 'Book with Ester',
     wa: 'Hello, Ester! I would like to book a trial lesson with you.',
     second: {

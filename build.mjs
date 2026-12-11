@@ -57,7 +57,7 @@ function llms(v) {
   const m = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
   return `# ${site.name}
 
-> ${t.brandRu}. ${t.footer.about} Работает с 2020 года. Основатель и главный тренер: ${t.coach.name}, кандидат в мастера спорта.
+> ${t.brandRu}. ${t.footer.about} Работает с 2020 года. Основатель и главный тренер: ${t.coach.name}.
 
 ## Главное
 - Город: Алматы, Казахстан. Крытый каток Сункар (филиал MegaIce), ${site.street.ru}. Тренировки круглый год.

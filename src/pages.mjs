@@ -198,12 +198,12 @@ function jsonLd(ctx, page) {
     '@id': base + '#coach',
     name: t.coach.name,
     jobTitle: t.coach.role,
-    description: t.coach.lead,
+    ...(page.kind === 'coach' ? { description: t.coach.lead } : {}),
     worksFor: { '@id': base + '#academy' },
     knowsAbout: t.coach.skills,
     url: ctx.abs(lang, 'coach/'),
   };
-  const coach2 = { '@type': 'Person', '@id': base + '#coach2', name: t.coach.second.name, jobTitle: t.coach.second.tier, description: t.coach.second.lead, worksFor: { '@id': base + '#academy' }, url: ctx.abs(lang, 'coach/') };
+  const coach2 = { '@type': 'Person', '@id': base + '#coach2', name: t.coach.second.name, jobTitle: t.coach.second.tier, ...(page.kind === 'coach' ? { description: t.coach.second.lead } : {}), worksFor: { '@id': base + '#academy' }, url: ctx.abs(lang, 'coach/') };
   const graph = [org, coach, coach2, { '@type': 'WebSite', '@id': base + '#site', url: base, name: site.name, inLanguage: lang, publisher: { '@id': base + '#academy' } }];
   const pageUrl = ctx.abs(lang, page.path);
   graph.push({ '@type': page.kind === 'faq' ? 'FAQPage' : page.kind === 'contacts' ? 'ContactPage' : 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name: page.title, description: page.desc, inLanguage: lang, isPartOf: { '@id': base + '#site' }, about: { '@id': base + '#academy' }, ...(page.kind === 'faq' ? { mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : {}), ...(page.kind === 'coach' ? { mainEntity: [{ '@id': base + '#coach' }, { '@id': base + '#coach2' }] } : {}) });
