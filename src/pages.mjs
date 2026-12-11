@@ -50,7 +50,7 @@ export const bodies = {
     return (
       L.pageHead(ctx, { h1: p.h1, lead: p.lead, trail: [['programs/', t.programs.h1], [page.path, p.name]] }) +
       sec('sec--split', `<div class="split"><div class="split-m">${p.blocks.map(([h, items]) => `<div class="blk"><h2>${h}</h2><ul class="ticks">${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}<p class="note">${p.note}</p></div>
-        <aside class="split-a">${photo(ctx, p.photo, 'ph--tall')}<div class="card card--price"><p class="card-k">${p.slug === 'off-ice' ? p.name : t.prices.trialName}</p><p class="card-n">${t.common.from} ${money(p.slug === 'off-ice' ? Math.min(...t.prices.coaches.map((c) => c.office.price)) : L.minTrial(t), lang)}</p><p class="card-s">${p.slug === 'off-ice' ? t.prices.officeSub : t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, wa)}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div></aside></div>`) +
+        <aside class="split-a">${photo(ctx, p.photo, 'ph--tall')}<div class="card card--price"><p class="card-k">${p.slug === 'off-ice' ? p.name : t.prices.trialName}</p><p class="card-n">${p.slug === 'off-ice' ? `${t.common.from} ${money(Math.min(...t.prices.coaches.map((c) => c.office.price)), lang)}` : L.trialPrice(ctx)}</p><p class="card-s">${p.slug === 'off-ice' ? t.prices.officeSub : t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, wa)}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div></aside></div>`) +
       sec('sec--tint', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
       sec('sec--doubts', secHead(t.sell.doubtsKicker, t.sell.doubtsTitle) + L.doubts(ctx)) +
       sec('sec--more', secHead(t.home.programsKicker, t.cta.all) + `<ul class="more">${others.map((o) => `<li><a href="${ctx.href('programs/' + o.slug + '/')}"><b>${o.name}</b><span>${o.short}</span>${L.arrow}</a></li>`).join('')}</ul>`) +
@@ -231,7 +231,7 @@ function jsonLd(ctx, page) {
   }
   if (page.kind === 'program') {
     const p = t.programs.items[page.key];
-    graph.push({ '@type': 'Service', name: p.h1, description: p.desc, provider: { '@id': base + '#academy' }, areaServed: t.city, url: pageUrl, offers: { '@type': 'AggregateOffer', lowPrice: page.key === 'off-ice' ? Math.min(...t.prices.coaches.map((c) => c.office.price)) : L.minTrial(t), priceCurrency: 'KZT', name: page.key === 'off-ice' ? p.name : t.prices.trialName } });
+    graph.push({ '@type': 'Service', name: p.h1, description: p.desc, provider: { '@id': base + '#academy' }, areaServed: t.city, url: pageUrl, offers: { '@type': 'AggregateOffer', lowPrice: page.key === 'off-ice' ? Math.min(...t.prices.coaches.map((c) => c.office.price)) : (page.key === 'kids' || page.key === 'athletes') ? t.prices.coaches.find((c) => c.id === 'elite').trial : L.minTrial(t), priceCurrency: 'KZT', name: page.key === 'off-ice' ? p.name : t.prices.trialName } });
   }
   if (page.kind === 'guide') {
     graph.push({ '@type': 'Article', headline: page.title, description: page.desc, inLanguage: lang, datePublished: site.published, dateModified: site.published, mainEntityOfPage: pageUrl, author: { '@id': base + '#academy' }, publisher: { '@id': base + '#academy' } });

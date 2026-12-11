@@ -9,6 +9,9 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const money = (n, lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'ru' ? ' ' : ',') + ' ₸';
 export const minTrial = (t) => Math.min(...t.prices.coaches.map((c) => c.trial));
 export const fromPrice = (t, lang) => `${t.common.from} ${money(minTrial(t), lang)}`;
+// Children and athletes train only with the elite coach, so their pages show her trial rate.
+export const eliteOnly = (ctx) => /^programs\/(kids|athletes)\//.test(ctx.path);
+export const trialPrice = (ctx) => eliteOnly(ctx) ? money(ctx.t.prices.coaches.find((c) => c.id === 'elite').trial, ctx.lang) : fromPrice(ctx.t, ctx.lang);
 export const waLink = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const arrow = '<svg class="arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -192,7 +195,7 @@ export function priceTable(ctx) {
   const { t, lang } = ctx;
   const P = t.prices;
   const table = (c) => `<div class="ptable-wrap"><table class="ptable"><caption class="vh">${P.h1}: ${c.tier}</caption><thead><tr>${P.cols.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>
-  <tr class="ptable-trial"><th scope="row">${P.trialName}<small>${P.trialNote}</small></th><td colspan="2"><b>${money(c.trial, lang)}</b><small>+ ${money(c.trialExtra, lang)} ${P.extra}</small></td></tr>
+  ${c.note ? `<tr class="ptable-note"><td colspan="3">${c.note}</td></tr>` : ''}<tr class="ptable-trial"><th scope="row">${P.trialName}<small>${P.trialNote}</small></th><td colspan="2"><b>${money(c.trial, lang)}</b><small>+ ${money(c.trialExtra, lang)} ${P.extra}</small></td></tr>
   ${P.formats.map((r) => `<tr><th scope="row">${r.name}<small>${r.sub}</small></th><td data-l="${P.cols[1]}"><b>${money(c.rows[r.id][0], lang)}</b></td><td data-l="${P.cols[2]}"><b>${money(c.rows[r.id][1], lang)}</b></td></tr>`).join('')}
   <tr><th scope="row">${c.office.name}<small>${P.officeSub}</small></th><td colspan="2"><b>${money(c.office.price, lang)}</b><small>+ ${money(c.office.extra, lang)} ${P.extra}</small></td></tr>
   </tbody></table></div>`;
@@ -234,18 +237,18 @@ export function bookingForm(ctx) {
   <fieldset class="fld fld--days"><legend>${f.days}</legend><div>${f.dayOpts.map((d) => `<label class="chip"><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`).join('')}</div></fieldset>
   <fieldset class="fld fld--days"><legend>${f.time}</legend><div>${f.timeOpts.map((d) => `<label class="chip"><input type="checkbox" name="time" value="${d}"><span>${d}</span></label>`).join('')}</div></fieldset>
   <label class="fld fld--w"><span>${f.note}</span><textarea name="note" rows="2" placeholder="${esc(f.notePh)}"></textarea></label>
-  <div class="form-act"><button class="btn btn--primary" type="submit"><span>${f.submit}</span>${waIcon}</button><p class="form-hint">${f.hint}</p></div>
+  <div class="form-act"><button class="btn btn--primary" type="submit"><span>${f.submit}</span>${waIcon}</button><p class="form-hint">${f.hint}</p><p class="form-hint" data-coachnote hidden>${f.coachNote}</p></div>
 </form>`;
 }
 
 /* ---------- selling blocks ---------- */
 
 // Flat line with the trial price, shown next to the main buttons.
-export const trialTag = (ctx) => `<p class="trialtag"><span>${ctx.t.sell.offerName}</span><b>${fromPrice(ctx.t, ctx.lang)}</b></p>`;
+export const trialTag = (ctx) => `<p class="trialtag"><span>${ctx.t.sell.offerName}</span><b>${trialPrice(ctx)}</b></p>`;
 
 export function offer(ctx) {
   const { t, lang } = ctx;
-  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${fromPrice(t, lang)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText)}</div>`;
+  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${trialPrice(ctx)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText)}</div>`;
 }
 
 export function marquee(ctx) {
@@ -282,5 +285,5 @@ export function coachTeaser(ctx) {
 
 export function stickyBar(ctx) {
   const { t, lang } = ctx;
-  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${fromPrice(t, lang)}</b></p>${waBtn(ctx, t.cta.book, t.waText)}</div>`;
+  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${trialPrice(ctx)}</b></p>${waBtn(ctx, t.cta.book, t.waText)}</div>`;
 }

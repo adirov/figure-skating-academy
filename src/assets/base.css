@@ -500,7 +500,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .coachM-n { font: var(--h2); text-transform: var(--h2-tt, none); }
 .coachM-r { font-size: .82rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
 .coachM-l { font-size: 1.12rem; max-width: 56ch; }
-.coachM-a { padding: 16px 20px; border-left: 2px solid var(--sky); background: rgba(128, 174, 232, .1); }
+.coachM-a { padding: 16px 20px; border-left: 2px solid var(--sky); background: var(--tint, #F7F5F4); }
 .coachM .h-s { margin-block: 12px 0; }
 .coachM .row { margin-top: 12px; }
 .coachM-a2 { display: grid; gap: 22px; }
