@@ -3,6 +3,8 @@ import { site } from './site.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const money = (n, lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'ru' ? ' ' : ',') + ' ₸';
+export const minTrial = (t) => Math.min(...t.prices.coaches.map((c) => c.trial));
+export const fromPrice = (t, lang) => `${t.common.from} ${money(minTrial(t), lang)}`;
 export const waLink = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const arrow = '<svg class="arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -55,7 +57,7 @@ export function header(ctx) {
   return `<a class="skip" href="#main">${t.skip}</a>
 <header class="hd" data-hd>
   <div class="hd-in">
-    <a class="logo" href="${ctx.href('')}" aria-label="${t.brand}">${mark()}<span class="logo-t"><span class="logo-1">Almaty</span> <span class="logo-2">Figure Skating</span> <span class="logo-3">Academy</span></span></a>
+    <a class="logo" href="${ctx.href('')}" aria-label="${t.brand}">${mark()}<span class="logo-t"><span class="logo-2">Figure Skating</span><span class="logo-3">Academy</span></span></a>
     <button class="hd-burger" type="button" aria-expanded="false" aria-controls="nav" data-burger><span class="vh">${t.menu}</span><i></i><i></i></button>
     <nav class="nav" id="nav" aria-label="${t.menu}">
       <ul class="nav-main">${links}</ul>
@@ -75,7 +77,7 @@ export function footer(ctx) {
   return `<footer class="ft">
   <div class="ft-in">
     <div class="ft-brand">
-      <a class="logo" href="${ctx.href('')}">${mark()}<span class="logo-t"><span class="logo-1">Almaty</span> <span class="logo-2">Figure Skating</span> <span class="logo-3">Academy</span></span></a>
+      <a class="logo" href="${ctx.href('')}">${mark()}<span class="logo-t"><span class="logo-2">Figure Skating</span><span class="logo-3">Academy</span></span></a>
       <p>${t.footer.about}</p>
     </div>
     <nav class="ft-nav" aria-label="${t.footer.nav}"><p class="ft-h">${t.footer.nav}</p><ul>${all.map(([s, l]) => `<li><a href="${ctx.href(s + '/')}">${l}</a></li>`).join('')}</ul></nav>
@@ -84,6 +86,7 @@ export function footer(ctx) {
         <li><a href="${esc(ctx.wa())}" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="tel:${site.phone}">${site.phoneText}</a></li>
         <li><a href="mailto:${site.email}">${site.email}</a></li>
+        ${site.instagram ? `<li><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a></li>` : ''}
         <li>${t.contacts.address}</li>
         <li>${t.contacts.hours}</li>
       </ul>
@@ -126,21 +129,20 @@ export function picker(ctx) {
 </div>`;
 }
 
-// Three formats as tabs; variant CSS draws them as circles (A), tickets (B) or columns (C).
+// Three formats as tabs; each panel lists the price for both coach categories.
 export function formats(ctx) {
   const { t, lang } = ctx;
-  const rows = t.prices.rows;
+  const P = t.prices;
   const n = ['1', '2', '3+'];
   return `<div class="formats" data-tabs>
-  <div class="formats-tabs" role="tablist" aria-label="${t.home.formatsTitle}">${rows.map((r, i) => `<button type="button" role="tab" id="fm-${r.id}" aria-controls="fmp-${r.id}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''} data-tab><span class="formats-n">${n[i]}</span><span class="formats-name">${r.name}</span></button>`).join('')}</div>
-  ${rows
+  <div class="formats-tabs" role="tablist" aria-label="${t.home.formatsTitle}">${P.formats.map((r, i) => `<button type="button" role="tab" id="fm-${r.id}" aria-controls="fmp-${r.id}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''} data-tab><span class="formats-n">${n[i]}</span><span class="formats-name">${r.name}</span></button>`).join('')}</div>
+  ${P.formats
     .map((r, i) => `<div class="formats-panel" role="tabpanel" id="fmp-${r.id}" aria-labelledby="fm-${r.id}" ${i ? 'hidden' : ''} data-panel>
     <p class="formats-sub">${r.sub}</p>
-    <dl><div><dt>${t.prices.cols[1]}</dt><dd>${money(r.single, lang)}</dd></div><div><dt>${t.prices.cols[2]}</dt><dd>${money(r.pack, lang)}</dd></div></dl>
-    <p class="formats-save">${t.sell.saves} <b>${money(r.single * 8 - r.pack, lang)}</b>${r.per ? ' ' + t.common.perPerson : ''}</p>
+    <table class="tiers"><thead><tr><td></td><th scope="col">${P.cols[1]}</th><th scope="col">${P.cols[2]}</th></tr></thead><tbody>${P.coaches.map((c) => `<tr><th scope="row">${c.tier}</th><td>${money(c.rows[r.id][0], lang)}</td><td>${money(c.rows[r.id][1], lang)}</td></tr>`).join('')}</tbody></table>
   </div>`)
     .join('')}
-  <p class="formats-note"><span>${t.prices.trialName}: <b>${money(t.prices.trial, lang)}</b></span>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p>
+  <p class="formats-note"><span>${P.trialName}: <b>${fromPrice(t, lang)}</b></span>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p>
 </div>`;
 }
 
@@ -157,9 +159,8 @@ export function scheduleTable(ctx, { compact = false } = {}) {
   return `<table class="sched${compact ? ' sched--compact' : ''}" data-sched><caption class="vh">${t.schedule.h1}</caption><thead><tr><th scope="col">${t.schedule.cols[0]}</th><th scope="col">${t.schedule.cols[1]}</th></tr></thead><tbody>${t.schedule.days.map(([d, h], i) => `<tr data-day="${(i + 1) % 7}"><th scope="row">${d}<span class="sched-today" hidden>${t.common.today}</span></th><td>${h}</td></tr>`).join('')}</tbody></table>`;
 }
 
-export function bringList(ctx, id = 'bring') {
-  const { t } = ctx;
-  return `<div class="bring" data-checklist="${id}"><ul>${t.schedule.bring.map((b, i) => `<li><label><input type="checkbox" data-i="${i}"><span class="bring-box" aria-hidden="true"></span><span>${b}</span></label></li>`).join('')}</ul></div>`;
+export function bringList(ctx) {
+  return `<ul class="bring">${ctx.t.schedule.bring.map((b) => `<li>${b}</li>`).join('')}</ul>`;
 }
 
 export function faqList(ctx, items) {
@@ -173,7 +174,7 @@ export function guideCards(ctx) {
 
 export function place(ctx) {
   const { t } = ctx;
-  return `<div class="place"><div class="place-b"><p>${t.home.place}</p><p class="place-a"><b>${t.contacts.address}</b></p><div class="place-act">${btn(site.map2gis, t.cta.route, 'ghost')}${btn(ctx.href('schedule/'), t.nav[2][1], 'link')}</div></div><div class="place-s">${scheduleTable(ctx, { compact: true })}</div></div>`;
+  return `<div class="place"><div class="place-b"><p>${t.home.place}</p><p class="place-a"><b>${t.contacts.address}</b></p><div class="place-act">${btn(site.map2gis, t.cta.route, 'ghost')}${btn(ctx.href('schedule/'), t.schedule.h1, 'link')}</div></div><div class="place-s">${scheduleTable(ctx, { compact: true })}</div></div>`;
 }
 
 export function ctaBand(ctx, text) {
@@ -181,27 +182,34 @@ export function ctaBand(ctx, text) {
   return `<section class="cta"><div class="wrap cta-in">${traces('cta-traces')}<div class="cta-b"><h2>${t.home.ctaTitle}</h2><p>${t.home.ctaLead}</p></div><div class="cta-act">${waBtn(ctx, t.cta.trial, text, 'invert')}<a class="cta-tel" href="tel:${site.phone}">${site.phoneText}</a><p class="cta-h">${t.common.replyHours}</p></div></div></section>`;
 }
 
+// Price list: the coach category is chosen first, then the table for that coach is shown.
 export function priceTable(ctx) {
   const { t, lang } = ctx;
   const P = t.prices;
-  return `<div class="ptable-wrap"><table class="ptable"><caption class="vh">${P.h1}</caption><thead><tr>${P.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>
-  <tr class="ptable-trial"><th scope="row">${P.trialName}<small>${P.trialNote}</small></th><td colspan="2"><b>${money(P.trial, lang)}</b></td></tr>
-  ${P.rows.map((r) => `<tr><th scope="row">${r.name}<small>${r.sub}</small></th><td data-l="${P.cols[1]}"><b>${money(r.single, lang)}</b></td><td data-l="${P.cols[2]}"><b>${money(r.pack, lang)}</b></td></tr>`).join('')}
-  <tr><th scope="row">${P.office.name}<small>${P.office.sub}</small></th><td colspan="2"><b>${money(P.office.price, lang)}</b></td></tr>
+  const table = (c) => `<div class="ptable-wrap"><table class="ptable"><caption class="vh">${P.h1}: ${c.tier}</caption><thead><tr>${P.cols.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>
+  <tr class="ptable-trial"><th scope="row">${P.trialName}<small>${P.trialNote}</small></th><td colspan="2"><b>${money(c.trial, lang)}</b><small>+ ${money(c.trialExtra, lang)} ${P.extra}</small></td></tr>
+  ${P.formats.map((r) => `<tr><th scope="row">${r.name}<small>${r.sub}</small></th><td data-l="${P.cols[1]}"><b>${money(c.rows[r.id][0], lang)}</b></td><td data-l="${P.cols[2]}"><b>${money(c.rows[r.id][1], lang)}</b></td></tr>`).join('')}
+  <tr><th scope="row">${c.office.name}<small>${P.officeSub}</small></th><td colspan="2"><b>${money(c.office.price, lang)}</b><small>+ ${money(c.office.extra, lang)} ${P.extra}</small></td></tr>
   </tbody></table></div>`;
+  return `<div class="tierpick" data-tabs>
+  <h2 class="tierpick-t">${P.pickTitle}</h2>
+  <div class="tierpick-tabs" role="tablist" aria-label="${P.pickTitle}">${P.coaches.map((c, i) => `<button type="button" role="tab" id="tr-${c.id}" aria-controls="trp-${c.id}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''} data-tab><span class="tierpick-tier">${c.tier}</span><span class="tierpick-name">${c.name}</span><span class="tierpick-line">${c.line}</span></button>`).join('')}</div>
+  <p class="tierpick-more">${btn(ctx.href('coach/'), t.cta.coaches, 'link')}</p>
+  ${P.coaches.map((c, i) => `<div class="tierpick-panel" role="tabpanel" id="trp-${c.id}" aria-labelledby="tr-${c.id}" ${i ? 'hidden' : ''} data-panel>${table(c)}</div>`).join('')}
+</div>`;
 }
 
 export function calc(ctx) {
   const { t, lang } = ctx;
   const P = t.prices;
-  const data = P.rows.map((r) => ({ id: r.id, single: r.single, pack: r.pack, per: r.per }));
-  const r0 = P.rows[0];
-  return `<div class="calc" data-calc='${JSON.stringify(data)}' data-lang="${lang}" data-wa="${site.whatsapp}">
-  <fieldset><legend>${P.cols[0]}</legend>${P.rows.map((r, i) => `<label class="chip"><input type="radio" name="calc-f" value="${r.id}" ${i ? '' : 'checked'}><span>${r.name}</span></label>`).join('')}</fieldset>
+  const data = Object.fromEntries(P.coaches.map((c) => [c.id, c.rows]));
+  const c0 = P.coaches[0], f0 = P.formats[0];
+  return `<div class="calc" data-calc='${JSON.stringify(data)}' data-lang="${lang}">
+  <fieldset><legend>${P.calcCoach}</legend>${P.coaches.map((c, i) => `<label class="chip"><input type="radio" name="calc-c" value="${c.id}" ${i ? '' : 'checked'}><span>${c.tier}</span></label>`).join('')}</fieldset>
+  <fieldset><legend>${P.cols[0]}</legend>${P.formats.map((r, i) => `<label class="chip"><input type="radio" name="calc-f" value="${r.id}" ${i ? '' : 'checked'}><span>${r.name}</span></label>`).join('')}</fieldset>
   <dl class="calc-out" aria-live="polite">
-    <div><dt>${P.calcSingle}</dt><dd data-o="single">${money(r0.single * 8, lang)}</dd></div>
-    <div><dt>${P.calcPack}</dt><dd data-o="pack">${money(r0.pack, lang)}</dd></div>
-    <div class="calc-save"><dt>${P.calcSave}</dt><dd data-o="save">${money(r0.single * 8 - r0.pack, lang)}</dd></div>
+    <div><dt>${P.calcSingle}</dt><dd data-o="single">${money(c0.rows[f0.id][0], lang)}</dd></div>
+    <div><dt>${P.calcPack}</dt><dd data-o="pack">${money(c0.rows[f0.id][1], lang)}</dd></div>
   </dl>
   <p class="calc-per" data-o="per" hidden>${P.calcPer}</p>
 </div>`;
@@ -217,7 +225,9 @@ export function bookingForm(ctx) {
   <label class="fld fld--s"><span>${f.age}</span><input name="age" inputmode="numeric" maxlength="2"></label>
   ${sel('level', f.level, f.levelOpts)}
   ${sel('format', f.format, f.formatOpts)}
+  ${sel('coach', f.coach, f.coachOpts)}
   <fieldset class="fld fld--days"><legend>${f.days}</legend><div>${f.dayOpts.map((d) => `<label class="chip"><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`).join('')}</div></fieldset>
+  <fieldset class="fld fld--days"><legend>${f.time}</legend><div>${f.timeOpts.map((d) => `<label class="chip"><input type="checkbox" name="time" value="${d}"><span>${d}</span></label>`).join('')}</div></fieldset>
   <label class="fld fld--w"><span>${f.note}</span><textarea name="note" rows="2" placeholder="${esc(f.notePh)}"></textarea></label>
   <div class="form-act"><button class="btn btn--primary" type="submit"><span>${f.submit}</span>${waIcon}</button><p class="form-hint">${f.hint}</p></div>
 </form>`;
@@ -225,20 +235,12 @@ export function bookingForm(ctx) {
 
 /* ---------- selling blocks ---------- */
 
-// Round stamp with the trial offer; the ring of text turns slightly on hover.
-export function stamp(ctx, cls = '') {
-  const { t, lang } = ctx;
-  const id = 'st' + Math.abs(cls.length * 7 + ctx.path.length);
-  return `<a class="stamp ${cls}" href="${esc(ctx.wa())}" target="_blank" rel="noopener" aria-label="${t.sell.offerName}: ${money(t.prices.trial, lang)}">
-  <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text class="stamp-ring"><textPath href="#${id}" textLength="496" lengthAdjust="spacing">${t.sell.badge}</textPath></text></svg>
-  <span class="stamp-c"><b>${money(t.prices.trial, lang)}</b><small>${t.cta.book}</small></span></a>`;
-}
-
-export const trust = (ctx) => `<ul class="trust">${ctx.t.sell.chips.map((c) => `<li>${c}</li>`).join('')}</ul>`;
+// Flat line with the trial price, shown next to the main buttons.
+export const trialTag = (ctx) => `<p class="trialtag"><span>${ctx.t.sell.offerName}</span><b>${fromPrice(ctx.t, ctx.lang)}</b></p>`;
 
 export function offer(ctx) {
   const { t, lang } = ctx;
-  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${money(t.prices.trial, lang)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText, 'invert')}</div>`;
+  return `<div class="offer"><p class="offer-k">${t.sell.offerName}</p><p class="offer-p">${fromPrice(t, lang)}</p><ul class="offer-l">${t.sell.offerPoints.map((p) => `<li>${p}</li>`).join('')}</ul>${waBtn(ctx, t.cta.trial, t.waText, 'invert')}</div>`;
 }
 
 export function marquee(ctx) {
@@ -267,13 +269,13 @@ export function trialSteps(ctx) {
   return `<ol class="trial">${ctx.t.sell.trial.map(([h, p], i) => `<li><span class="trial-n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
 }
 
+// Both coach categories, briefly; the full story lives on the coaches page.
 export function coachTeaser(ctx) {
   const { t } = ctx;
-  const C = t.coach;
-  return `<div class="coachT">${photo(ctx, 'coach2', 'ph--tall')}<div class="coachT-b"><p class="sh-k">${t.sell.coachKicker}</p><h2 class="sh-t">${C.name}</h2><p class="coachT-r">${C.role}</p><p>${C.bio[0]}</p><dl class="rules rules--tight">${C.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="row">${waBtn(ctx, t.sell.coachCta, t.sell.coachWa)}${btn(ctx.href('coach/'), t.cta.more, 'ghost')}</div></div></div>`;
+  return `<ul class="tiercards">${t.prices.coaches.map((c) => `<li class="tiercard tiercard--${c.id}"><p class="tiercard-tier">${c.tier}</p><h3>${c.name}</h3><p>${c.line}</p></li>`).join('')}</ul><div class="row">${btn(ctx.href('coach/'), t.cta.coaches, 'ghost')}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div>`;
 }
 
 export function stickyBar(ctx) {
   const { t, lang } = ctx;
-  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${money(t.prices.trial, lang)}</b></p>${waBtn(ctx, t.cta.book, t.waText, 'invert')}</div>`;
+  return `<div class="sbar" data-sbar><p><span>${t.sell.sticky}</span><b>${fromPrice(t, lang)}</b></p>${waBtn(ctx, t.cta.book, t.waText, 'invert')}</div>`;
 }

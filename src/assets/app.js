@@ -47,19 +47,18 @@
     });
   });
 
-  /* Pass calculator */
+  /* Pass calculator: coach category and lesson format */
   $$('[data-calc]').forEach(function (box) {
     var rows = JSON.parse(box.getAttribute('data-calc'));
     var ru = box.getAttribute('data-lang') === 'ru';
-    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ru ? ' ' : ',') + ' ₸'; };
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ru ? ' ' : ',') + ' ₸'; };
     var out = function (k) { return $('[data-o="' + k + '"]', box); };
     box.addEventListener('change', function () {
-      var id = $('input[name="calc-f"]:checked', box).value;
-      var r = rows.filter(function (x) { return x.id === id; })[0];
-      out('single').textContent = fmt(r.single * 8);
-      out('pack').textContent = fmt(r.pack);
-      out('save').textContent = fmt(r.single * 8 - r.pack);
-      out('per').hidden = !r.per;
+      var c = $('input[name="calc-c"]:checked', box).value, f = $('input[name="calc-f"]:checked', box).value;
+      var r = rows[c][f];
+      out('single').textContent = fmt(r[0]);
+      out('pack').textContent = fmt(r[1]);
+      out('per').hidden = f === 'solo';
     });
   });
 
@@ -74,19 +73,6 @@
     if (row) { row.classList.add('is-today'); var b = $('.sched-today', row); if (b) b.hidden = false; }
   });
 
-  /* Packing checklist, remembered in this browser only */
-  $$('[data-checklist]').forEach(function (box) {
-    var key = 'afsa-' + box.getAttribute('data-checklist'), saved = [];
-    try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
-    $$('input', box).forEach(function (inp) {
-      inp.checked = saved.indexOf(inp.getAttribute('data-i')) > -1;
-      inp.addEventListener('change', function () {
-        var on = $$('input:checked', box).map(function (i) { return i.getAttribute('data-i'); });
-        try { localStorage.setItem(key, JSON.stringify(on)); } catch (e) {}
-      });
-    });
-  });
-
   /* Request form: builds the message and opens WhatsApp */
   $$('[data-waform]').forEach(function (form) {
     var m = JSON.parse(form.getAttribute('data-waform'));
@@ -98,8 +84,10 @@
       var days = $$('input[name="days"]:checked', form).map(function (i) { return i.value; }).join(', ');
       var lines = [m.hello, m.name + ': ' + name.value.trim(), m.who + ': ' + form.elements.who.value];
       if (form.elements.age.value) lines.push(m.age + ': ' + form.elements.age.value);
-      lines.push(m.level + ': ' + form.elements.level.value, m.format + ': ' + form.elements.format.value);
+      lines.push(m.level + ': ' + form.elements.level.value, m.format + ': ' + form.elements.format.value, m.coach + ': ' + form.elements.coach.value);
       if (days) lines.push(m.days + ': ' + days);
+      var time = $$('input[name="time"]:checked', form).map(function (i) { return i.value; }).join('; ');
+      if (time) lines.push(m.time + ': ' + time);
       if (form.elements.note.value.trim()) lines.push(m.note + ': ' + form.elements.note.value.trim());
       window.open('https://wa.me/' + form.getAttribute('data-phone') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     });

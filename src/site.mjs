@@ -9,6 +9,8 @@ export const site = {
   phone: '+77078606124',
   phoneText: '+7 707 860 61 24',
   email: 'Lanest05@mail.ru',
+  // Instagram address; the links appear once it is filled in.
+  instagram: '',
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',
   street: { ru: 'ул. Сатпаева, 29/2', en: '29/2 Satpayev Street' },
   // Photo ids for the slots (coach, coach2, training, rink, kids, adults, hall). Empty shows a labelled placeholder.
@@ -24,6 +26,4 @@ export const site = {
 
 export const variants = [
   { id: 'a', name: 'Bordeaux', theme: '#5B0015' },
-  { id: 'b', name: 'Ice Poster', theme: '#DCEAF0' },
-  { id: 'c', name: 'Atelier', theme: '#F5F1EA' },
 ];

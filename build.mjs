@@ -4,7 +4,7 @@ import path from 'node:path';
 import { site, variants } from './src/site.mjs';
 import ru from './src/content/ru.mjs';
 import en from './src/content/en.mjs';
-import { makeCtx, mark } from './src/lib.mjs';
+import { makeCtx } from './src/lib.mjs';
 import { pageList, bodies, documentHtml } from './src/pages.mjs';
 import { homes } from './src/home.mjs';
 
@@ -15,7 +15,7 @@ const read = (p) => fs.readFileSync(path.join(src, p), 'utf8');
 const write = (p, s) => { const f = path.join(out, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 
 const preload = {
-  a: ['unbounded-cyrillic-wght-normal.woff2', 'onest-cyrillic-wght-normal.woff2'],
+  a: ['montserrat-cyrillic-wght-normal.woff2', 'onest-cyrillic-wght-normal.woff2'],
   b: ['playfair-display-cyrillic-wght-normal.woff2', 'onest-cyrillic-wght-normal.woff2'],
   c: ['oswald-cyrillic-wght-normal.woff2', 'onest-cyrillic-wght-normal.woff2'],
 };
@@ -57,21 +57,24 @@ function llms(v) {
   const m = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
   return `# ${site.name}
 
-> ${t.brandRu}. ${t.footer.about} Работает с 2020 года. Главный тренер: ${t.coach.name}, кандидат в мастера спорта, 13 лет в профессиональном спорте.
+> ${t.brandRu}. ${t.footer.about} Работает с 2020 года. Основатель и главный тренер: ${t.coach.name}, кандидат в мастера спорта.
 
 ## Главное
-- Город: Алматы, Казахстан. Каток Сункар (филиал MegaIce), ${site.street.ru}. Зимой также уличные катки по договорённости.
-- Формат: только персональные тренировки (один на один, вдвоём или мини-группа от 3 человек). Тренировка длится 1 час.
-- Возраст: дети от 3 лет, взрослые без ограничений, действующие спортсмены.
-- Запись: WhatsApp и телефон ${site.phoneText}. Ответ по будням с 8:00 до 19:00. Предоплата не нужна.
+- Город: Алматы, Казахстан. Крытый каток Сункар (филиал MegaIce), ${site.street.ru}. Тренировки круглый год.
+- Форматы: индивидуально, вдвоём и мини-группы. В группе начинающих не более 4 детей, в остальных группах до 6 человек. Тренировка длится 1 час.
+- Возраст: дети от 3 лет, подростки, взрослые любители без ограничений по возрасту, действующие спортсмены.
+- Тренеры: ${P.coaches.map((c) => `${c.tier.toLowerCase()} ${c.name}`).join(', ')}. Стоимость зависит от категории тренера.
+- Запись: WhatsApp и телефон ${site.phoneText}. Ответ по будням с 8:00 до 19:00. Предоплата не требуется.
 - Языки сайта: русский и английский.
 
-## Цены (тренер ${t.coach.name})
-- ${P.trialName}: ${m(P.trial)}
-${P.rows.map((r) => `- ${r.name} (${r.sub}): ${m(r.single)} за занятие, абонемент на 8 занятий ${m(r.pack)}`).join('\n')}
-- ${P.office.name}: ${m(P.office.price)} за час
-- В цену входит только работа тренера. Вход на лёд (3 000–5 000 ₸), прокат коньков и аренда зала оплачиваются отдельно.
-- Абонемент действует месяц. Перенос не позже чем за сутки. Заморозка до недели. Возврата нет.
+${P.coaches.map((c) => `## Стоимость: ${c.tier} (${c.name})
+- ${P.trialName}: ${m(c.trial)}, ${P.extra} + ${m(c.trialExtra)}
+${P.formats.map((r) => `- ${r.name} (${r.sub}): ${m(c.rows[r.id][0])} за занятие, абонемент на 8 занятий ${m(c.rows[r.id][1])}`).join('\n')}
+- ${c.office.name}: ${m(c.office.price)} за час, ${P.extra} + ${m(c.office.extra)}`).join('\n\n')}
+
+## Условия
+- В стоимость входит работа тренера. Билет для входа на лёд (3 000–5 000 ₸), прокат коньков и аренда зала оплачиваются катку отдельно.
+- Абонемент действует месяц. Перенос не позднее, чем за сутки. Заморозка не более недели. Возврата нет.
 
 ## Страницы
 ${pageList(t).filter((p) => !p.minor).map((p) => `- [${p.name || t.common.home}](${u}ru/${p.path}): ${p.desc}`).join('\n')}
@@ -81,9 +84,9 @@ ${pageList(en).filter((p) => !p.minor).map((p) => `- [${p.name || en.common.home
 `;
 }
 
-// Entry page: compare the variants side by side.
-for (const v of variants) { const f = path.join(src, `assets/preview-${v.id}.jpg`); if (fs.existsSync(f)) fs.copyFileSync(f, path.join(out, `assets/preview-${v.id}.jpg`)); }
-write('index.html', read('chooser.html').replaceAll('{{mark}}', mark()));
-write('404.html', read('chooser.html').replaceAll('{{mark}}', mark()).replace('<base href="./">', `<base href="${new URL(site.url).pathname}">`));
-write('robots.txt', site.index ? `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
+// Site root and unknown addresses lead to the Russian home page.
+const go = (to) => `<!doctype html><html lang="ru"><meta charset="utf-8"><title>${site.name}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">${site.name}</a></html>\n`;
+write('index.html', go('a/ru/'));
+write('404.html', go(new URL(site.url).pathname + 'a/ru/'));
+write('robots.txt', site.index ? `User-agent: *\nAllow: /\nSitemap: ${site.url}a/sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 console.log(`built ${count} pages`);
