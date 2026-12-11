@@ -1,0 +1,71 @@
+# Almaty Figure Skating Academy
+
+> Академия фигурного катания в Алматы. Персональные и групповые тренировки по фигурному катанию в Алматы для детей от 3 лет, взрослых любителей и спортсменов. Работает с 2020 года. Основатель и главный тренер: Эстер Ланкина.
+
+## Главное
+- Город: Алматы, Казахстан. Крытый каток Сункар (филиал MegaIce), ул. Сатпаева, 29/2. Тренировки круглый год.
+- Форматы: индивидуально, вдвоём и мини-группы. В группе начинающих не более 4 детей, в остальных группах до 6 человек. Тренировка длится 1 час.
+- Возраст: дети от 3 лет, подростки, взрослые любители без ограничений по возрасту, действующие спортсмены.
+- Тренеры: элит-тренер Эстер Ланкина, мастер-тренер Евгения. Стоимость зависит от категории тренера.
+- Запись: WhatsApp и телефон +7 707 860 61 24. Ответ по будням с 8:00 до 19:00. Предоплата не требуется.
+- Языки сайта: русский и английский.
+
+## Стоимость: Элит-тренер (Эстер Ланкина)
+- Пробная тренировка: 15 000 ₸, за каждого следующего участника + 5 000 ₸
+- Индивидуально (1 человек с тренером): 20 000 ₸ за занятие, абонемент на 8 занятий 160 000 ₸
+- Вдвоём (2 человека, стоимость указана за человека): 18 000 ₸ за занятие, абонемент на 8 занятий 144 000 ₸
+- Группа (от 3 человек, стоимость указана за человека): 15 000 ₸ за занятие, абонемент на 8 занятий 120 000 ₸
+- ОФП, СФП, растяжка, хореография: 15 000 ₸ за час, за каждого следующего участника + 5 000 ₸
+
+## Стоимость: Мастер-тренер (Евгения)
+- Пробная тренировка: 10 000 ₸, за каждого следующего участника + 3 000 ₸
+- Индивидуально (1 человек с тренером): 15 000 ₸ за занятие, абонемент на 8 занятий 120 000 ₸
+- Вдвоём (2 человека, стоимость указана за человека): 13 000 ₸ за занятие, абонемент на 8 занятий 104 000 ₸
+- Группа (от 3 человек, стоимость указана за человека): 13 000 ₸ за занятие, абонемент на 8 занятий 96 000 ₸
+- ОФП, СФП, растяжка: 13 000 ₸ за час, за каждого следующего участника + 5 000 ₸
+
+## Условия
+- В стоимость входит работа тренера. Билет для входа на лёд (3 000–5 000 ₸), прокат коньков и аренда зала оплачиваются катку отдельно.
+- Абонемент действует месяц. Перенос не позднее, чем за сутки. Заморозка не более недели. Возврата нет.
+
+## Страницы
+- [Главная](https://adirov.github.io/figure-skating-academy/a/ru/): Персональные и групповые тренировки по фигурному катанию в Алматы для детей от 3 лет, взрослых любителей и спортсменов. Каток Сункар. Пробная тренировка от 10 000 ₸.
+- [Направления](https://adirov.github.io/figure-skating-academy/a/ru/programs/): Фигурное катание для детей от 3 лет, взрослых с нуля, любителей и спортсменов, ОФП, растяжка и хореография в зале. Индивидуально, вдвоём или в мини-группе.
+- [Дети от 3 лет](https://adirov.github.io/figure-skating-academy/a/ru/programs/kids/): Тренировки по фигурному катанию для детей от 3 лет в Алматы: индивидуально и в мини-группах до 4 детей. Каток Сункар. Пробная тренировка 15 000 ₸.
+- [Любители любого возраста](https://adirov.github.io/figure-skating-academy/a/ru/programs/adults/): Фигурное катание для взрослых и подростков в Алматы: обучение катанию на коньках с нуля и тренировки для любителей. Индивидуально, вдвоём или в группе до 6 человек.
+- [Спортсмены](https://adirov.github.io/figure-skating-academy/a/ru/programs/athletes/): Индивидуальные тренировки по фигурному катанию для действующих спортсменов в Алматы: техника, скольжение, прыжки, постановка программ, ОФП и СФП.
+- [ОФП, растяжка, хореография](https://adirov.github.io/figure-skating-academy/a/ru/programs/off-ice/): Тренировки в зале для фигуристов и любителей в Алматы: ОФП, СФП, растяжка и классическая хореография. От 13 000 ₸ за час, аренда зала оплачивается отдельно.
+- [Стоимость](https://adirov.github.io/figure-skating-academy/a/ru/prices/): Стоимость тренировок по фигурному катанию в Алматы у мастер-тренера и элит-тренера: пробная от 10 000 ₸, индивидуальная от 15 000 ₸, абонемент на 8 занятий от 96 000 ₸.
+- [Расписание и каток](https://adirov.github.io/figure-skating-academy/a/ru/schedule/): Когда и где проходят тренировки Almaty Figure Skating Academy: каток Сункар, Сатпаева 29/2, Алматы. Время персональных тренировок согласуется индивидуально, у групп фиксированное расписание.
+- [Тренеры](https://adirov.github.io/figure-skating-academy/a/ru/coach/): Тренеры Almaty Figure Skating Academy: основатель и главный тренер Эстер Ланкина и мастер-тренер Евгения, мастер спорта, двукратная чемпионка Казахстана.
+- [Набор в группы](https://adirov.github.io/figure-skating-academy/a/ru/groups/): Мини-группы Almaty Figure Skating Academy: дети с нуля от 3 лет (до 4 человек), дети, которые уже катаются, подростки и взрослые любители (до 6 человек). Афиши набора и расписание.
+- [Мастер-классы и праздники](https://adirov.github.io/figure-skating-academy/a/ru/invite/): Эстер Ланкина проводит мастер-классы и интенсивы по приглашению школ и тренеров, а также корпоративы, дни рождения и мастер-классы для друзей на льду в Алматы.
+- [Мероприятия](https://adirov.github.io/figure-skating-academy/a/ru/events/): Интенсивы, курсы и сборы Almaty Figure Skating Academy проходят по анонсам. Узнайте о ближайшем наборе в WhatsApp.
+- [Отзывы](https://adirov.github.io/figure-skating-academy/a/ru/reviews/): Отзывы учеников и родителей о тренировках по фигурному катанию в Almaty Figure Skating Academy. Публикуем только настоящие отзывы с разрешения авторов.
+- [Вопросы и ответы](https://adirov.github.io/figure-skating-academy/a/ru/faq/): С какого возраста принимаем детей, сколько стоит тренировка, что входит в стоимость, что надеть на лёд и как перенести занятие: ответы Almaty Figure Skating Academy.
+- [Статьи](https://adirov.github.io/figure-skating-academy/a/ru/guides/): Безопасно ли фигурное катание и чем оно полезно, как собраться на первую тренировку и как подобрать коньки: статьи Almaty Figure Skating Academy.
+- [Фигурное катание: это не опасно?](https://adirov.github.io/figure-skating-academy/a/ru/guides/is-figure-skating-safe/): Насколько безопасно фигурное катание для детей и взрослых новичков, как тренер снижает риски и чем занятия на льду полезны детям и взрослым.
+- [Как собраться на первую тренировку](https://adirov.github.io/figure-skating-academy/a/ru/guides/first-training-checklist/): Что надеть и взять на первую тренировку по фигурному катанию: чек-лист одежды, коньки, вход на лёд и время, к которому стоит прийти.
+- [Как подобрать коньки](https://adirov.github.io/figure-skating-academy/a/ru/guides/how-to-choose-skates/): Как выбрать фигурные коньки для начинающих: размер, жёсткость ботинка, лезвие, шнуровка и когда пора переходить с проката на свои.
+- [Контакты](https://adirov.github.io/figure-skating-academy/a/ru/contacts/): Запись на тренировки по фигурному катанию в Алматы: WhatsApp и телефон +7 707 860 61 24. Каток Сункар, Сатпаева 29/2. Отвечаем по будням с 8:00 до 19:00.
+
+## English
+- [Home](https://adirov.github.io/figure-skating-academy/a/en/): Private and group figure skating lessons in Almaty for children from 3, adult amateurs and athletes. Sunkar ice rink. Trial lesson from 10,000 ₸.
+- [Programs](https://adirov.github.io/figure-skating-academy/a/en/programs/): Figure skating for children from 3, adult beginners, amateurs and athletes, plus off-ice conditioning, stretching and choreography. One-to-one, in pairs or in a mini-group.
+- [Children from 3](https://adirov.github.io/figure-skating-academy/a/en/programs/kids/): Figure skating lessons for children from 3 in Almaty: one-to-one and in mini-groups of up to 4 children. Sunkar ice rink. Trial lesson 15,000 ₸.
+- [Amateurs of any age](https://adirov.github.io/figure-skating-academy/a/en/programs/adults/): Figure skating for adults and teenagers in Almaty: learn to skate from scratch or train as an amateur. One-to-one, in pairs or in a group of up to 6.
+- [Athletes](https://adirov.github.io/figure-skating-academy/a/en/programs/athletes/): Private figure skating lessons for competitive skaters in Almaty: technique, skating skills, jumps, program design, off-ice conditioning.
+- [Conditioning, stretching, choreography](https://adirov.github.io/figure-skating-academy/a/en/programs/off-ice/): Off-ice classes for skaters and amateurs in Almaty: conditioning, stretching and classical choreography. From 13,000 ₸ per hour, studio rental paid separately.
+- [Rates](https://adirov.github.io/figure-skating-academy/a/en/prices/): Rates for figure skating lessons in Almaty with a Master coach and an Elite coach: trial from 10,000 ₸, private lesson from 15,000 ₸, 8-lesson pass from 96,000 ₸.
+- [Schedule and rink](https://adirov.github.io/figure-skating-academy/a/en/schedule/): When and where Almaty Figure Skating Academy trains: Sunkar ice rink, 29/2 Satpayev Street, Almaty. Private lesson times are agreed individually; groups follow a fixed schedule.
+- [Coaches](https://adirov.github.io/figure-skating-academy/a/en/coach/): Coaches of Almaty Figure Skating Academy: founder and head coach Ester Lankina and Master coach Evgenia, Master of Sport, two-time champion of Kazakhstan.
+- [Group enrolment](https://adirov.github.io/figure-skating-academy/a/en/groups/): Mini-groups at Almaty Figure Skating Academy: children from zero aged 3+ (up to 4), children who already skate, teenagers and adult amateurs (up to 6). Enrolment posters and schedule.
+- [Masterclasses and events](https://adirov.github.io/figure-skating-academy/a/en/invite/): Ester Lankina gives masterclasses and intensives at the invitation of schools and coaches, and organises corporate events, birthdays and masterclasses for friends on ice in Almaty.
+- [Camps and intensives](https://adirov.github.io/figure-skating-academy/a/en/events/): Intensives, courses and camps by Almaty Figure Skating Academy are held when announced. Ask about the next one on WhatsApp.
+- [Reviews](https://adirov.github.io/figure-skating-academy/a/en/reviews/): Reviews from students and parents about figure skating lessons at Almaty Figure Skating Academy. We publish only genuine reviews with the authors’ permission.
+- [Questions and answers](https://adirov.github.io/figure-skating-academy/a/en/faq/): From what age we accept children, how much a lesson costs, what the rate covers, what to wear and how to reschedule: answers from Almaty Figure Skating Academy.
+- [Guides](https://adirov.github.io/figure-skating-academy/a/en/guides/): Is figure skating safe and what are its benefits, how to get ready for a first lesson and how to choose skates: guides from Almaty Figure Skating Academy.
+- [Figure skating: is it safe?](https://adirov.github.io/figure-skating-academy/a/en/guides/is-figure-skating-safe/): How safe figure skating is for children and adult beginners, how a coach reduces the risks and how lessons on ice benefit children and adults.
+- [Getting ready for the first lesson](https://adirov.github.io/figure-skating-academy/a/en/guides/first-training-checklist/): What to wear and bring to a first figure skating lesson: clothing checklist, skates, ice admission and when to arrive.
+- [How to choose skates](https://adirov.github.io/figure-skating-academy/a/en/guides/how-to-choose-skates/): How to choose figure skates for beginners: size, boot stiffness, blade, lacing and when to move from rental skates to your own.
+- [Contacts](https://adirov.github.io/figure-skating-academy/a/en/contacts/): Book figure skating lessons in Almaty: WhatsApp and phone +7 707 860 61 24. Sunkar ice rink, 29/2 Satpayev Street. We reply on weekdays from 8:00 to 19:00.
