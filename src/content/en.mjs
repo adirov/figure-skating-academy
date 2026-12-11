@@ -257,14 +257,14 @@ export default {
     coaches: [
       {
         id: 'elite', tier: 'Elite coach', name: 'Ester Lankina',
-        line: 'Founder and head coach of the academy, ice choreographer. Works with children from 3, adult amateurs and competitive skaters.',
+        line: 'Founder and head coach of the academy, ice choreographer. Trained under Honoured Coaches of Russia and attended seminars by renowned coaches in Germany and Slovakia. Works with children from 3, adult amateurs and competitive skaters.',
         trial: 15000, trialExtra: 5000,
         rows: { solo: [20000, 160000], duo: [18000, 144000], group: [15000, 120000] },
         office: { name: 'Conditioning, stretching, choreography', price: 15000, extra: 5000 },
       },
       {
         id: 'master', tier: 'Master coach', name: 'Evgenia',
-        line: 'Teaches adult amateurs.',
+        line: 'Master of Sport in figure skating, two-time champion of Kazakhstan. Coaching experience in Saint Petersburg and Kokshetau. Teaches adult amateurs.',
         note: 'The Master coach teaches adult amateurs. Children and athletes train with the Elite coach.',
         trial: 10000, trialExtra: 3000,
         rows: { solo: [15000, 120000], duo: [13000, 104000], group: [13000, 96000] },
@@ -343,8 +343,10 @@ export default {
       lead: 'Master of Sport in figure skating.',
       points: [
         'two-time champion of Kazakhstan',
-        'trained in figure skating in Almaty from the age of 3',
-        'coaching experience in Saint Petersburg and Kokshetau',
+        'in figure skating from the age of 3, trained in Almaty',
+        'from 2019 gave private lessons in Saint Petersburg',
+        'in 2023 coached at a state sports school in Kokshetau',
+        'since 2024 has taught regular lessons to students of different ages',
       ],
       now: 'At the academy she teaches adult amateurs. Children and athletes train with Ester Lankina.',
       skills: ['Figure skating', 'Off-ice conditioning', 'Stretching'],
