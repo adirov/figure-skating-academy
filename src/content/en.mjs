@@ -254,7 +254,7 @@ export default {
       {
         id: 'elite', tier: 'Elite coach', name: 'Ester Lankina',
         line: 'Founder and head coach of the academy, Candidate for Master of Sport, ice choreographer. Works with children from 3, adults and athletes.',
-        trial: 15000, trialExtra: 5000,
+        trial: 15000, trialExtra: 3000,
         rows: { solo: [20000, 160000], duo: [18000, 144000], group: [15000, 120000] },
         office: { name: 'Conditioning, stretching, choreography', price: 15000, extra: 5000 },
       },
@@ -414,7 +414,7 @@ export default {
       ['From what age can one start figure skating?', 'We accept children from the age of 3. Adults can start at any age: there is no upper limit.'],
       ['Is skating experience required?', 'No. We teach both children and adults from zero. If you already skate, the coach will set a program for your level.'],
       ['How long is a lesson?', 'One lesson lasts one hour.'],
-      ['How much is a trial lesson?', '10,000 ₸ with a Master coach and 15,000 ₸ with an Elite coach. The trial is one-to-one; if two people come, the second participant adds 3,000 ₸ with a Master coach and 5,000 ₸ with an Elite coach.'],
+      ['How much is a trial lesson?', '10,000 ₸ with a Master coach and 15,000 ₸ with an Elite coach. The trial is one-to-one; if two people come, the second participant adds 3,000 ₸.'],
       ['What does the rate depend on?', 'On the coach’s category (Master coach or Elite coach) and the lesson format: one-to-one, for two or in a group.'],
       ['What does the rate cover?', 'The coach’s work. The ice admission ticket (3,000 to 5,000 ₸), skate rental and studio rental are paid to the rink separately.'],
       ['How do I pay?', 'In cash or by Kaspi transfer. No prepayment is required.'],
