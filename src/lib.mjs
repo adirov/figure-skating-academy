@@ -69,7 +69,7 @@ export function header(ctx) {
     <button class="hd-burger" type="button" aria-expanded="false" aria-controls="nav" data-burger><span class="vh">${t.menu}</span><i></i><i></i></button>
     <nav class="nav" id="nav" aria-label="${t.menu}">
       <ul class="nav-main">${links}</ul>
-      <ul class="nav-more">${more}</ul>
+      <div class="nav-x" data-navx><button class="nav-x-b" type="button" aria-expanded="false" aria-controls="nav-more"${t.navMore.some(([s]) => ctx.path.startsWith(s + '/')) ? ' data-cur' : ''}>${t.more}<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><ul class="nav-more" id="nav-more">${more}</ul></div>
       <div class="nav-side">
         <a class="lang" href="${ctx.langHref()}" hreflang="${ctx.other}" lang="${ctx.other}">${ctx.other === 'en' ? 'EN' : 'RU'}</a>
         ${waBtn(ctx, t.cta.book, t.waText, 'small')}

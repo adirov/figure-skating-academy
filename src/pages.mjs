@@ -112,7 +112,7 @@ export const bodies = {
     const E = t.events;
     return (
       L.pageHead(ctx, { h1: E.h1, lead: E.lead, trail: [['events/', E.h1]] }) +
-      sec('sec--events', `<ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><ul class="posters posters--one"><li class="poster"><p class="poster-k">${E.poster.k}</p><h2>${E.poster.t}</h2><p class="poster-n">${E.poster.when}</p><p>${E.poster.p}</p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</li></ul>`)
+      sec('sec--events', `<div class="announce"><div><p class="poster-k">${E.poster.k}</p><h2>${E.poster.t}</h2><p class="poster-n">${E.poster.when}</p></div><div><p>${E.poster.p}</p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</div></div><ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul>`)
     );
   },
   reviews(ctx) {

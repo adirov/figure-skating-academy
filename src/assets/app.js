@@ -16,6 +16,13 @@
     burger.addEventListener('click', function () { setOpen(burger.getAttribute('aria-expanded') !== 'true'); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     $$('.nav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    $$('[data-navx]').forEach(function (x) {
+      var b = x.querySelector('button');
+      var set = function (on) { x.classList.toggle('is-open', on); b.setAttribute('aria-expanded', on); };
+      b.addEventListener('click', function (e) { e.stopPropagation(); set(!x.classList.contains('is-open')); });
+      document.addEventListener('click', function (e) { if (!x.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    });
   }
   var onScroll = function () {
     var y = window.scrollY;

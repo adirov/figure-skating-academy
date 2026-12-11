@@ -196,3 +196,25 @@
 .posters--one { grid-template-columns: minmax(0, 560px); }
 .ph { --ph-bg: var(--tint); }
 .ptable-note td { font-size: .92rem; color: var(--bordeaux); border-left: 2px solid var(--bordeaux); padding: 10px 14px; text-align: left; }
+
+/* Vertical rhythm between stacked blocks inside one section */
+.sec--events .wrap > * + * { margin-top: clamp(28px, 4vw, 56px); }
+.announce { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(20px, 4vw, 64px); align-items: start; padding: clamp(24px, 3.4vw, 48px); background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--bordeaux); }
+.announce > div { display: grid; gap: 12px; justify-items: start; }
+.announce h2 { font: var(--h2); color: var(--bordeaux); }
+@media (max-width: 760px) { .announce { grid-template-columns: 1fr; } }
+/* "More" menu */
+.nav-x { position: relative; }
+.nav-x-b { display: none; }
+@media (min-width: 1081px) {
+  .nav-main { gap: clamp(12px, 1.5vw, 24px); }
+  .nav-x-b { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; padding: 6px 0; color: inherit; cursor: pointer; text-transform: uppercase; font: 600 .74rem/1 var(--f-display); letter-spacing: .08em; }
+  .nav-x-b[data-cur] { box-shadow: 0 1px 0 currentColor; }
+  .nav-x .nav-more { display: grid; gap: 2px; position: absolute; top: 100%; right: -16px; min-width: 250px; margin: 0; padding: 10px; list-style: none; background: #fff; color: var(--ink-deep); border: 1px solid var(--line); border-top: 3px solid var(--bordeaux); box-shadow: 0 18px 40px rgba(35, 39, 44, .16); visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 30; }
+  .nav-x::after { content: ''; position: absolute; left: -10px; right: -10px; top: 100%; height: 14px; }
+  .nav-x:hover .nav-more, .nav-x:focus-within .nav-more, .nav-x.is-open .nav-more { visibility: visible; opacity: 1; transform: translateY(10px); }
+  .nav-x .nav-more a { display: block; padding: 10px 12px; font-size: .95rem; }
+  .nav-x .nav-more a:hover, .nav-x .nav-more a[aria-current] { background: var(--tint); color: var(--bordeaux); }
+}
+.empty { max-width: none; border-style: solid; border-color: var(--line); border-top: 3px solid var(--bordeaux); background: var(--paper); }
+.nav-x { display: flex; align-items: center; }

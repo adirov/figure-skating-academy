@@ -37,6 +37,7 @@ ${formatsSec(ctx)}
 ${coachSec(ctx)}
 ${trialSec(ctx)}
 ${doubtsSec(ctx)}
+${sec('sec--more', secHead(H.alsoKicker, H.alsoTitle) + `<ul class="more">${t.navMore.map(([s, n]) => `<li><a href="${ctx.href(s + '/')}"><b>${n}</b><span>${H.also[s]}</span>${L.arrow}</a></li>`).join('')}</ul>`)}
 ${sec('sec--place', `<div class="place-grid"><div>${secHead(H.placeKicker, H.placeTitle)}${L.place(ctx)}</div>${photo(ctx, 'rink', 'ph--wide')}</div>`)}
 </div>
 ${L.ctaBand(ctx)}`;
