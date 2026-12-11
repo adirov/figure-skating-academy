@@ -87,6 +87,10 @@ ${pageList(en).filter((p) => !p.minor).map((p) => `- [${p.name || en.common.home
 // Site root and unknown addresses lead to the Russian home page.
 const go = (to) => `<!doctype html><html lang="ru"><meta charset="utf-8"><title>${site.name}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">${site.name}</a></html>\n`;
 write('index.html', go('a/ru/'));
-write('404.html', go(new URL(site.url).pathname + 'a/ru/'));
+{
+  const root = new URL(site.url).pathname;
+  const l = (to, label) => `<li><a class="btn btn--ghost" href="${root}a/${to}"><span>${label}</span></a></li>`;
+  write('404.html', `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Страница не найдена | ${site.name}</title><link rel="stylesheet" href="${root}a/assets/site.css"></head><body><main class="wrap nf"><p><a href="${root}a/ru/"><b>${site.name}</b></a></p><h1>Страница не найдена</h1><p>Возможно, адрес изменился. Перейдите в один из разделов.</p><ul>${l('ru/', 'Главная')}${l('ru/prices/', 'Стоимость')}${l('ru/contacts/', 'Контакты')}</ul><h1 lang="en">Page not found</h1><p lang="en">The address may have changed. Please choose a section.</p><ul lang="en">${l('en/', 'Home')}${l('en/prices/', 'Rates')}${l('en/contacts/', 'Contacts')}</ul></main></body></html>\n`);
+}
 write('robots.txt', site.index ? `User-agent: *\nAllow: /\nSitemap: ${site.url}a/sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 console.log(`built ${count} pages`);

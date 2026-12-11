@@ -11,7 +11,7 @@ export const minTrial = (t) => Math.min(...t.prices.coaches.map((c) => c.trial))
 export const fromPrice = (t, lang) => `${t.common.from} ${money(minTrial(t), lang)}`;
 // Children and athletes train only with the elite coach, so their pages show her trial rate.
 export const eliteOnly = (ctx) => /^programs\/(kids|athletes)\//.test(ctx.path);
-export const trialPrice = (ctx) => eliteOnly(ctx) ? money(ctx.t.prices.coaches.find((c) => c.id === 'elite').trial, ctx.lang) : fromPrice(ctx.t, ctx.lang);
+export const trialPrice = (ctx) => /^programs\/off-ice\//.test(ctx.path) ? `${ctx.t.common.from} ${money(Math.min(...ctx.t.prices.coaches.map((c) => c.office.price)), ctx.lang)}` : eliteOnly(ctx) ? money(ctx.t.prices.coaches.find((c) => c.id === 'elite').trial, ctx.lang) : fromPrice(ctx.t, ctx.lang);
 export const waLink = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const arrow = '<svg class="arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -147,7 +147,7 @@ export function formats(ctx) {
   ${P.formats
     .map((r, i) => `<div class="formats-panel" role="tabpanel" id="fmp-${r.id}" aria-labelledby="fm-${r.id}" ${i ? 'hidden' : ''} data-panel>
     <p class="formats-sub">${r.sub}</p>
-    <table class="tiers"><thead><tr><td></td><th scope="col">${P.cols[1]}</th><th scope="col">${P.cols[2]}</th></tr></thead><tbody>${P.coaches.map((c) => `<tr><th scope="row">${c.tier}</th><td>${money(c.rows[r.id][0], lang)}</td><td>${money(c.rows[r.id][1], lang)}</td></tr>`).join('')}</tbody></table>
+    <table class="tiers"><thead><tr><td></td><th scope="col">${P.cols[1]}</th><th scope="col">${P.cols[2]}</th></tr></thead><tbody>${P.coaches.map((c) => `<tr><th scope="row">${c.tier}</th><td data-l="${P.cols[1]}">${money(c.rows[r.id][0], lang)}</td><td data-l="${P.cols[2]}">${money(c.rows[r.id][1], lang)}</td></tr>`).join('')}</tbody></table>
   </div>`)
     .join('')}
   <p class="formats-note"><span>${P.trialName}: <b>${fromPrice(t, lang)}</b></span>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p>
@@ -228,16 +228,16 @@ export function bookingForm(ctx) {
   const f = t.contacts.form;
   const sel = (name, label, opts) => `<label class="fld"><span>${label}</span><select name="${name}">${opts.map((o) => `<option>${o}</option>`).join('')}</select></label>`;
   return `<form class="form" data-waform='${esc(JSON.stringify(f.msg))}' data-phone="${site.whatsapp}" novalidate>
-  <label class="fld"><span>${f.name}</span><input name="name" autocomplete="given-name" required></label>
+  <label class="fld"><span>${f.name}</span><input name="name" autocomplete="given-name" required aria-describedby="f-err"><span class="fld-err" id="f-err" role="alert" hidden>${f.err}</span></label>
   ${sel('who', f.who, f.whoOpts)}
-  <label class="fld fld--s"><span>${f.age}</span><input name="age" inputmode="numeric" maxlength="2"></label>
+  <label class="fld fld--s"><span>${f.age}</span><input name="age" type="number" inputmode="numeric" min="3" max="99"></label>
   ${sel('level', f.level, f.levelOpts)}
   ${sel('format', f.format, f.formatOpts)}
   ${sel('coach', f.coach, f.coachOpts)}
   <fieldset class="fld fld--days"><legend>${f.days}</legend><div>${f.dayOpts.map((d) => `<label class="chip"><input type="checkbox" name="days" value="${d}"><span>${d}</span></label>`).join('')}</div></fieldset>
   <fieldset class="fld fld--days"><legend>${f.time}</legend><div>${f.timeOpts.map((d) => `<label class="chip"><input type="checkbox" name="time" value="${d}"><span>${d}</span></label>`).join('')}</div></fieldset>
   <label class="fld fld--w"><span>${f.note}</span><textarea name="note" rows="2" placeholder="${esc(f.notePh)}"></textarea></label>
-  <div class="form-act"><button class="btn btn--primary" type="submit"><span>${f.submit}</span>${waIcon}</button><p class="form-hint">${f.hint}</p><p class="form-hint" data-coachnote hidden>${f.coachNote}</p></div>
+  <div class="form-act"><button class="btn btn--primary" type="submit"><span>${f.submit}</span>${waIcon}</button><p class="form-hint">${f.hint}</p><p class="form-hint" data-coachnote hidden>${f.coachNote}</p><p class="form-sent" data-sent role="status" hidden>${f.sent} <a href="#" data-sentlink target="_blank" rel="noopener">${f.sentLink}</a></p></div>
 </form>`;
 }
 

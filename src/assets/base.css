@@ -60,7 +60,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .hd-burger i:nth-of-type(2) { top: 26px; }
 .nav-open .hd-burger i:nth-of-type(1) { top: 21.500px; transform: rotate(45deg); }
 .nav-open .hd-burger i:nth-of-type(2) { top: 21.500px; transform: rotate(-45deg); }
-@media (max-width: 1080px) {
+@media (max-width: 1199px) {
   .hd-burger { display: block; }
   .nav { position: fixed; inset: 72px 0 0; background: var(--nav-bg, var(--hd-bg)); color: var(--nav-ink, var(--hd-ink)); flex-direction: column; align-items: flex-start; gap: 22px; padding: 28px var(--gut) 40px; overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .3s var(--ease), visibility 0s .3s; }
   .nav-open .nav { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }

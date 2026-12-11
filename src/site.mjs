@@ -8,7 +8,7 @@ export const site = {
   whatsapp: '77078606124',
   phone: '+77078606124',
   phoneText: '+7 707 860 61 24',
-  email: 'Lanest05@mail.ru',
+  email: 'lanest05@mail.ru',
   // Instagram address; the links appear once it is filled in.
   instagram: '',
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',

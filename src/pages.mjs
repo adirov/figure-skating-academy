@@ -96,7 +96,8 @@ export const bodies = {
     const G = t.groups;
     return (
       L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['groups/', G.h1]] }) +
-      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p><b>${G.empty}</b></p><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`)
+      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p><b>${G.empty}</b></p><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
+      L.ctaBand(ctx)
     );
   },
   invite(ctx) {
@@ -104,7 +105,8 @@ export const bodies = {
     const I = t.invite;
     return (
       L.pageHead(ctx, { h1: I.h1, lead: I.lead, trail: [['invite/', I.h1]] }) +
-      sec('sec--events', `<ul class="cards4">${I.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><div class="empty"><p><b>${I.note}</b></p><p>${I.ask}</p>${waBtn(ctx, t.cta.whatsapp, I.wa)}</div>`)
+      sec('sec--events', `<ul class="cards4">${I.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><div class="empty"><p><b>${I.note}</b></p><p>${I.ask}</p>${waBtn(ctx, t.cta.whatsapp, I.wa)}</div>`) +
+      L.ctaBand(ctx)
     );
   },
   events(ctx) {
@@ -112,7 +114,8 @@ export const bodies = {
     const E = t.events;
     return (
       L.pageHead(ctx, { h1: E.h1, lead: E.lead, trail: [['events/', E.h1]] }) +
-      sec('sec--events', `<div class="announce"><div><p class="poster-k">${E.poster.k}</p><h2>${E.poster.t}</h2><p class="poster-n">${E.poster.when}</p></div><div><p>${E.poster.p}</p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</div></div><ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul>`)
+      sec('sec--events', `<div class="announce"><div><p class="poster-k">${E.poster.k}</p><h2>${E.poster.t}</h2><p class="poster-n">${E.poster.when}</p></div><div><p>${E.poster.p}</p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</div></div><ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul>`) +
+      L.ctaBand(ctx)
     );
   },
   reviews(ctx) {
@@ -120,7 +123,8 @@ export const bodies = {
     const R = t.reviews;
     return (
       L.pageHead(ctx, { h1: R.h1, lead: R.lead, trail: [['reviews/', R.h1]] }) +
-      sec('sec--reviews', `<div class="empty"><p><b>${R.empty}</b></p></div><div class="empty empty--ask"><h2>${R.askTitle}</h2><p>${R.ask}</p>${waBtn(ctx, t.cta.whatsapp, R.wa)}</div>`)
+      sec('sec--reviews', `<div class="empty"><p><b>${R.empty}</b></p></div><div class="empty empty--ask"><h2>${R.askTitle}</h2><p>${R.ask}</p>${waBtn(ctx, t.cta.whatsapp, R.wa)}</div>`) +
+      L.ctaBand(ctx)
     );
   },
   faq(ctx) {

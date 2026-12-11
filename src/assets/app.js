@@ -66,6 +66,14 @@
       out('single').textContent = fmt(r[0]);
       out('pack').textContent = fmt(r[1]);
       out('per').hidden = f === 'solo';
+      var tab = doc.getElementById('tr-' + c);
+      if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    });
+    $$('.tierpick [data-tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var r = $('input[name="calc-c"][value="' + tab.id.replace('tr-', '') + '"]', box);
+        if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
     });
   });
 
@@ -92,11 +100,15 @@
       if (cnote) cnote.hidden = adult;
     };
     who.addEventListener('change', syncCoach); syncCoach();
+    form.elements.name.addEventListener('input', function () {
+      if (this.value.trim()) { this.removeAttribute('aria-invalid'); var er = $('.fld-err', form); if (er) er.hidden = true; }
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = form.elements.name;
-      if (!name.value.trim()) { name.focus(); name.setAttribute('aria-invalid', 'true'); return; }
-      name.removeAttribute('aria-invalid');
+      var err = $('.fld-err', form);
+      if (!name.value.trim()) { name.focus(); name.setAttribute('aria-invalid', 'true'); if (err) err.hidden = false; return; }
+      name.removeAttribute('aria-invalid'); if (err) err.hidden = true;
       var days = $$('input[name="days"]:checked', form).map(function (i) { return i.value; }).join(', ');
       var lines = [m.hello, m.name + ': ' + name.value.trim(), m.who + ': ' + form.elements.who.value];
       if (form.elements.age.value) lines.push(m.age + ': ' + form.elements.age.value);
@@ -105,17 +117,10 @@
       var time = $$('input[name="time"]:checked', form).map(function (i) { return i.value; }).join('; ');
       if (time) lines.push(m.time + ': ' + time);
       if (form.elements.note.value.trim()) lines.push(m.note + ': ' + form.elements.note.value.trim());
-      window.open('https://wa.me/' + form.getAttribute('data-phone') + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    });
-  });
-
-  /* FAQ: one answer open at a time */
-  $$('.faq').forEach(function (faq) {
-    var items = $$('details', faq);
-    items.forEach(function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.open) items.forEach(function (o) { if (o !== d) o.open = false; });
-      });
+      var url = 'https://wa.me/' + form.getAttribute('data-phone') + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener');
+      var sent = $('[data-sent]', form);
+      if (sent) { $('[data-sentlink]', sent).href = url; sent.hidden = false; }
     });
   });
 
@@ -140,7 +145,7 @@
   /* Booking bar on phones appears after the first screen */
   var sbar = $('[data-sbar]');
   if (sbar) {
-    var foot = $('.ft');
+    var foot = $('.cta') || $('.ft');
     var bar = function () {
       var nearEnd = foot && foot.getBoundingClientRect().top < window.innerHeight;
       sbar.classList.toggle('on', window.scrollY > 520 && !nearEnd);
