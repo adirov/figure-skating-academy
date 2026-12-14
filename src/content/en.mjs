@@ -43,6 +43,7 @@ export default {
   waText: 'Hello! I would like to book a trial figure skating lesson.',
   photo: {
     label: 'Photo placeholder',
+    soon: 'Photo coming soon',
     demo: 'Temporary photo',
     coach2: 'Ester Lankina',
     coach3: 'Evgenia',
