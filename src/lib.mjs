@@ -50,9 +50,16 @@ export const secHead = (kicker, title, lead, tag = 'h2') =>
   `<header class="sh">${kicker ? `<p class="sh-k">${kicker}</p>` : ''}<${tag} class="sh-t">${title}</${tag}>${lead ? `<p class="sh-l">${lead}</p>` : ''}</header>`;
 
 // Temporary stock photos (Unsplash licence) until the school's own pictures arrive. Replace ids in site.photos.
+export const localImg = (ctx, id, alt, eager = false, sizes = '(max-width: 900px) 100vw, 50vw') => `<img src="${ctx.shared(id + '-1600.jpg')}" srcset="${ctx.shared(id + '-800.jpg')} 800w, ${ctx.shared(id + '-1600.jpg')} 1600w" sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+
+// A row of school photos for a page; empty list shows nothing.
+export const gallery = (ctx, ids, alt) => ids && ids.length ? `<ul class="gal">${ids.map((id) => `<li class="ph ph--img">${localImg(ctx, id, alt, false, '(max-width: 700px) 100vw, 33vw')}</li>`).join('')}</ul>` : '';
+
 export const photo = (ctx, key, cls = '', eager = false) => {
   const id = site.photos[key];
   if (!id) return `<figure class="ph ${cls}" data-photo="${key}">${traces()}<figcaption><span class="ph-l">${ctx.t.photo.label}</span><span class="ph-c">${ctx.t.photo[key]}</span></figcaption></figure>`;
+  // School photos live in assets/photos as NAME-800.jpg and NAME-1600.jpg.
+  if (id.startsWith('photos/')) return `<figure class="ph ph--img ${cls}" data-photo="${key}">${localImg(ctx, id, ctx.t.photoAlt[key], eager)}</figure>`;
   const u = (w) => `https://images.unsplash.com/photo-${id}?auto=format&amp;fit=crop&amp;q=70&amp;w=${w}`;
   return `<figure class="ph ph--img ${cls}" data-photo="${key}"><img src="${u(1000)}" srcset="${u(600)} 600w, ${u(1000)} 1000w, ${u(1600)} 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="${esc(ctx.t.photoAlt[key])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption><span class="ph-l">${ctx.t.photo.demo}</span></figcaption></figure>`;
 };

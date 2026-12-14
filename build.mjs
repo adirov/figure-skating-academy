@@ -23,6 +23,7 @@ const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(src, 'assets/fonts'), path.join(out, 'assets/fonts'), { recursive: true });
+if (fs.existsSync(path.join(src, 'assets/photos'))) fs.cpSync(path.join(src, 'assets/photos'), path.join(out, 'assets/photos'), { recursive: true });
 write('assets/app.js', read('assets/app.js'));
 write('.nojekyll', '');
 

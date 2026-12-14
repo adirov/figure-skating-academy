@@ -300,3 +300,14 @@
 .nf { min-height: 60vh; display: grid; align-content: center; gap: 18px; justify-items: start; }
 .nf h1 { font: var(--h1); text-transform: uppercase; letter-spacing: .04em; color: var(--bordeaux); }
 .nf ul { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+
+/* School photos: hero shows the photo clearly on the right; gallery rows under programs */
+@media (min-width: 901px) {
+  .heroA--photo .heroA-img { left: auto; width: 50%; opacity: 1; object-position: center 30%; }
+  .heroA--photo::after { background: linear-gradient(90deg, var(--bordeaux) 0%, var(--bordeaux) 50%, rgba(91, 0, 21, 0) 62%); }
+  .heroA--photo .heroA-l { max-width: 40ch; }
+}
+@media (max-width: 900px) { .heroA--photo .heroA-img { opacity: .5; object-position: center 25%; } }
+.gal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(10px, 1.6vw, 20px); }
+.gal .ph { aspect-ratio: 4 / 5; }
+.split-a .ph--img img, .rink .ph--img img { object-position: 50% 22%; }

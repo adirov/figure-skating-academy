@@ -18,7 +18,7 @@ const formatsSec = (ctx) => sec('sec--formats', secHead(ctx.t.home.formatsKicker
 export function homeA(ctx) {
   const { t } = ctx;
   const H = t.home;
-  const bg = site.photos.hero ? `<img class="heroA-img" src="${ctx.shared(site.photos.hero)}" alt="" fetchpriority="high">` : '';
+  const bg = site.photos.hero ? L.localImg(ctx, site.photos.hero, t.photoAlt.hero, true, '(max-width: 900px) 100vw, 50vw').replace('<img ', '<img class="heroA-img" ') : '';
   return `<section class="heroA${bg ? ' heroA--photo' : ''}">
   ${bg}${traces('heroA-tr')}
   <div class="wrap heroA-in">

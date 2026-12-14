@@ -52,7 +52,8 @@ export default {
     adults: 'Adults on ice',
     hall: 'Off-ice class',
   },
-  photoAlt: { coach: 'Figure skater on ice', coach2: 'Figure skater performing an element', coach3: 'Coach on ice', training: 'Skates and blade traces on ice', rink: 'Skaters on the rink', kids: 'Children skating', adults: 'Coach and student on ice', hall: 'Stretching and choreography off ice' },
+  gallery: { kicker: 'Photos', title: 'Inside our sessions', alt: 'Session' },
+  photoAlt: { hero: 'Coach and children on the ice at Sunkar rink', coach: 'Figure skater on ice', coach2: 'School founder and elite coach', coach3: 'Coach on ice', training: 'Skates and blade traces on ice', rink: 'Skaters on the rink', kids: 'Children holding hands on the ice', adults: 'Coach and student on ice', hall: 'Stretching and choreography off ice' },
   common: {
     tenge: '₸',
     perPerson: 'per person',
