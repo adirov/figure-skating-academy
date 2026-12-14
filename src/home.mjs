@@ -33,6 +33,7 @@ ${L.marquee(ctx)}
 <div id="story" class="story">
 ${sec('sec--progs', secHead(H.programsKicker, H.programsTitle) + L.programCards(ctx, { extra: false }))}
 ${sec('sec--about', `<div class="aboutA"><div>${secHead(H.aboutKicker, H.aboutTitle)}${H.about.map((p) => `<p>${p}</p>`).join('')}<p>${btn(ctx.href('groups/'), t.cta.groups, 'link')}</p></div><p class="aboutA-q"><em>${H.scriptAlt}</em></p></div>${L.factsRow(ctx)}`)}
+${sec('sec--gal', secHead(t.gallery.kicker, t.gallery.homeTitle) + L.strip(ctx, 'home') + `<p class="gal-more">${btn(ctx.href('gallery/'), t.gallery.all, 'link')}</p>`)}
 ${formatsSec(ctx)}
 ${coachSec(ctx)}
 ${trialSec(ctx)}

@@ -53,7 +53,9 @@ export const secHead = (kicker, title, lead, tag = 'h2') =>
 export const localImg = (ctx, id, alt, eager = false, sizes = '(max-width: 900px) 100vw, 50vw') => `<img src="${ctx.shared(id + '-1600.jpg')}" srcset="${ctx.shared(id + '-800.jpg')} 800w, ${ctx.shared(id + '-1600.jpg')} 1600w" sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
 // A row of school photos for a page; empty list shows nothing.
-export const gallery = (ctx, ids, alt) => ids && ids.length ? `<ul class="gal">${ids.map((id) => `<li class="ph ph--img">${localImg(ctx, id, alt, false, '(max-width: 700px) 100vw, 33vw')}</li>`).join('')}</ul>` : '';
+// Each photo opens full size in the viewer (app.js); landscape photos take two columns.
+export const gallery = (ctx, ids, alt, cls = '') => ids && ids.length ? `<ul class="gal ${cls}" data-gal>${ids.map((id, i) => { const w = site.wide.includes(id); return `<li class="ph ph--img${w ? ' gal-w' : ''}"><a href="${ctx.shared(id + '-1600.jpg')}" data-zoom aria-label="${esc(ctx.t.gallery.open)}">${localImg(ctx, id, `${alt}, ${ctx.t.gallery.photo} ${i + 1}`, false, w ? '(max-width: 700px) 100vw, 50vw' : '(max-width: 700px) 50vw, 25vw')}</a></li>`; }).join('')}</ul>` : '';
+export const strip = (ctx, key) => gallery(ctx, site.strip[key], ctx.t.gallery.alt, 'gal--row');
 
 export const photo = (ctx, key, cls = '', eager = false) => {
   const id = site.photos[key];
