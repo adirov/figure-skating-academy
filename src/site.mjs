@@ -15,7 +15,7 @@ export const site = {
   street: { ru: 'ул. Сатпаева, 29/2', en: '29/2 Satpayev Street' },
   // Photos for the slots (hero, coach2, coach3, training, rink, kids, adults, hall): 'photos/NAME' means
   // src/assets/photos/NAME-800.jpg and NAME-1600.jpg. An empty slot is hidden.
-  // Shoot of 06.12.2026 (photographer Kamilla). Hero is temporary until Ester sends her photo with the kids.
+  // Shoot of 06.12.2026 (photographer Kamilla). The hero photo is Ester with her youngest students.
   photos: {
     hero: 'photos/hero',
     rink: 'photos/rink',
@@ -24,11 +24,30 @@ export const site = {
     adults: 'photos/adults',
     training: 'photos/athletes',
   },
-  // Extra photos under each program, by program slug.
+  // Photos under each program, by program slug.
   gallery: {
-    kids: ['photos/kids', 'photos/kids-3', 'photos/kids-4'],
-    adults: ['photos/adults-2', 'photos/adults-3', 'photos/adults-4'],
-    athletes: ['photos/athletes-2', 'photos/athletes-3'],
+    kids: ['photos/kids', 'photos/p6384', 'photos/p6415', 'photos/p6363', 'photos/p6108', 'photos/p6115', 'photos/p6487', 'photos/p6480', 'photos/p6011', 'photos/p6046'],
+    adults: ['photos/adults-2', 'photos/adults-3', 'photos/adults-4', 'photos/p6142', 'photos/p6172', 'photos/p6177', 'photos/p6185', 'photos/p6247', 'photos/p6500', 'photos/p7408', 'photos/p7309', 'photos/p6305', 'photos/p6134', 'photos/p5753'],
+    athletes: ['photos/athletes-2', 'photos/athletes-3', 'photos/p5814', 'photos/p5818', 'photos/p5879', 'photos/p5956', 'photos/p5977', 'photos/p6449', 'photos/p6523', 'photos/p6554', 'photos/p6463'],
+  },
+  // Photo gallery page, by section.
+  album: {
+    kids: ['photos/p6011', 'photos/kids', 'photos/p6384', 'photos/p6415', 'photos/p6046', 'photos/p6363', 'photos/p6108', 'photos/p6115', 'photos/p6487', 'photos/p6394', 'photos/p6480', 'photos/kids-2'],
+    amateurs: ['photos/p5753', 'photos/adults-2', 'photos/p6142', 'photos/p6172', 'photos/p6134', 'photos/p6177', 'photos/p6185', 'photos/p7309', 'photos/p5741', 'photos/p6247', 'photos/adults-4', 'photos/p6305', 'photos/p7327', 'photos/p5689', 'photos/p6500', 'photos/p7408', 'photos/p7355', 'photos/p7437', 'photos/p6498', 'photos/p6129', 'photos/adults', 'photos/p7299'],
+    athletes: ['photos/athletes', 'photos/p5814', 'photos/p5818', 'photos/p5902', 'photos/athletes-2', 'photos/p5956', 'photos/p6449', 'photos/p5977', 'photos/p6571', 'photos/p6523', 'photos/p6554', 'photos/athletes-3', 'photos/p6463', 'photos/p5879'],
+    coach: ['photos/p7004', 'photos/p5728', 'photos/p6747', 'photos/p6995', 'photos/p6786', 'photos/p7103', 'photos/p7207'],
+    details: ['photos/adults-3', 'photos/p5945', 'photos/p7725', 'photos/p6204', 'photos/p5716', 'photos/p6318', 'photos/p7335', 'photos/p7787'],
+  },
+  // Landscape photos take two columns in a photo grid.
+  wide: ['photos/p6011', 'photos/p6046', 'photos/p6394', 'photos/p6129', 'photos/p6134', 'photos/p5689', 'photos/p5741', 'photos/p5753', 'photos/p7299', 'photos/p5902', 'photos/p6571', 'photos/p6995', 'photos/kids-2', 'photos/rink'],
+  // Short photo rows on other pages.
+  strip: {
+    home: ['photos/p6384', 'photos/p5814', 'photos/p6177', 'photos/p6415', 'photos/p7004', 'photos/p6142', 'photos/p5945', 'photos/p7309'],
+    coach: ['photos/p7004', 'photos/p5728', 'photos/p6747', 'photos/p6786', 'photos/p7103', 'photos/p7207', 'photos/p7540', 'photos/p6305'],
+    groups: ['photos/p6394', 'photos/p6046', 'photos/p5741', 'photos/p6134'],
+    invite: ['photos/p7299', 'photos/p6498', 'photos/p6487'],
+    events: ['photos/p5689', 'photos/p6500', 'photos/p7437'],
+    programs: ['photos/kids', 'photos/adults-2', 'photos/athletes-2', 'photos/p7725'],
   },
   year: 2026,
   published: '2026-12-06',

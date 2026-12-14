@@ -154,6 +154,37 @@
     bar();
   }
 
+  /* Photo viewer: a gallery photo opens full size, arrows move through its row */
+  var zoomLinks = $$('[data-zoom]');
+  if (zoomLinks.length && window.HTMLDialogElement) {
+    var dlg = document.createElement('dialog');
+    dlg.className = 'zoom';
+    dlg.innerHTML = '<div class="zoom-in"><img alt=""></div><button type="button" class="zoom-x" aria-label="Close">\u00d7</button><button type="button" class="zoom-p" aria-label="Previous">\u2039</button><button type="button" class="zoom-n" aria-label="Next">\u203a</button>';
+    document.body.appendChild(dlg);
+    var zimg = $('img', dlg), set = [], at = 0;
+    var show = function (i) {
+      at = (i + set.length) % set.length;
+      zimg.src = set[at].href;
+      zimg.alt = ($('img', set[at]) || {}).alt || '';
+    };
+    zoomLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        set = $$('[data-zoom]', a.closest('[data-gal]') || document);
+        show(set.indexOf(a));
+        dlg.showModal();
+      });
+    });
+    $('.zoom-x', dlg).addEventListener('click', function () { dlg.close(); });
+    $('.zoom-p', dlg).addEventListener('click', function () { show(at - 1); });
+    $('.zoom-n', dlg).addEventListener('click', function () { show(at + 1); });
+    $('.zoom-in', dlg).addEventListener('click', function (e) { if (e.target !== zimg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+  }
+
   /* First screen: headline lines rise once the page is ready */
   root.classList.add('ready');
 })();

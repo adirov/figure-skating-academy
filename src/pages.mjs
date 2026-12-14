@@ -14,6 +14,7 @@ export function pageList(t) {
     { path: 'prices/', kind: 'prices', title: t.prices.title, desc: t.prices.desc, name: t.prices.h1 },
     { path: 'schedule/', kind: 'schedule', title: t.schedule.title, desc: t.schedule.desc, name: t.schedule.h1 },
     { path: 'coach/', kind: 'coach', title: t.coach.title, desc: t.coach.desc, name: t.coach.h1 },
+    { path: 'gallery/', kind: 'gallery', title: t.gallery.pageTitle, desc: t.gallery.desc, name: t.gallery.h1 },
     { path: 'groups/', kind: 'groups', title: t.groups.title, desc: t.groups.desc, name: t.groups.h1 },
     { path: 'invite/', kind: 'invite', title: t.invite.title, desc: t.invite.desc, name: t.invite.h1 },
     { path: 'events/', kind: 'events', title: t.events.title, desc: t.events.desc, name: t.events.h1 },
@@ -29,6 +30,7 @@ export function pageList(t) {
 
 /* ---------- inner page bodies ---------- */
 const sec = (cls, inner) => `<section class="sec ${cls}"><div class="wrap">${inner}</div></section>`;
+const galLink = (ctx) => `<p class="gal-more">${btn(ctx.href('gallery/'), ctx.t.gallery.all, 'link')}</p>`;
 
 export const bodies = {
   programs(ctx) {
@@ -36,6 +38,7 @@ export const bodies = {
     return (
       L.pageHead(ctx, { h1: t.programs.h1, lead: t.programs.lead, trail: [['programs/', t.programs.h1]] }) +
       sec('sec--progs', L.programCards(ctx)) +
+      sec('sec--gal', L.strip(ctx, 'programs') + galLink(ctx)) +
       sec('sec--tint', secHead(t.home.pickerKicker, t.home.pickerTitle, t.home.pickerLead) + L.picker(ctx)) +
       sec('sec--path', secHead(t.sell.pathKicker, t.sell.pathTitle, t.sell.pathLead) + L.pathBlock(ctx)) +
       sec('sec--formats', secHead(t.home.formatsKicker, t.home.formatsTitle, t.home.formatsLead) + L.formats(ctx)) +
@@ -51,7 +54,7 @@ export const bodies = {
       L.pageHead(ctx, { h1: p.h1, lead: p.lead, trail: [['programs/', t.programs.h1], [page.path, p.name]] }) +
       sec('sec--split', `<div class="split"><div class="split-m">${p.blocks.map(([h, items]) => `<div class="blk"><h2>${h}</h2><ul class="ticks">${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}<p class="note">${p.note}</p></div>
         <aside class="split-a">${photo(ctx, p.photo, 'ph--tall')}<div class="card card--price"><p class="card-k">${p.slug === 'off-ice' ? p.name : t.prices.trialName}</p><p class="card-n">${p.slug === 'off-ice' ? `${t.common.from} ${money(Math.min(...t.prices.coaches.map((c) => c.office.price)), lang)}` : L.trialPrice(ctx)}</p><p class="card-s">${p.slug === 'off-ice' ? t.prices.officeSub : t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, wa)}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div></aside></div>`) +
-      (site.gallery[p.slug] ? sec('sec--gal', secHead(t.gallery.kicker, t.gallery.title) + L.gallery(ctx, site.gallery[p.slug], `${t.gallery.alt}: ${p.name}`)) : '') +
+      (site.gallery[p.slug] ? sec('sec--gal', secHead(t.gallery.kicker, t.gallery.title) + L.gallery(ctx, site.gallery[p.slug], `${t.gallery.alt}: ${p.name}`) + galLink(ctx)) : '') +
       sec('sec--tint', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
       sec('sec--doubts', secHead(t.sell.doubtsKicker, t.sell.doubtsTitle) + L.doubts(ctx)) +
       sec('sec--more', secHead(t.home.programsKicker, t.cta.all) + `<ul class="more">${others.map((o) => `<li><a href="${ctx.href('programs/' + o.slug + '/')}"><b>${o.name}</b><span>${o.short}</span>${L.arrow}</a></li>`).join('')}</ul>`) +
@@ -89,6 +92,7 @@ export const bodies = {
       L.pageHead(ctx, { h1: C.h1, lead: C.pageLead, trail: [['coach/', C.h1]] }) +
       sec('sec--coach', `<article class="coachM"><div class="coachM-b"><p class="tier">${C.tier}</p><h2 class="coachM-n">${C.name}</h2><p class="coachM-r">${C.role}</p><p class="coachM-l">${C.lead}</p><ul class="ticks">${C.points.map((i) => `<li>${i}</li>`).join('')}</ul><p class="coachM-a">${C.approach}</p><h3 class="h-s">${C.skillsTitle}</h3><ul class="tags">${C.skills.map((s) => `<li>${s}</li>`).join('')}</ul><div class="row">${waBtn(ctx, C.cta, C.wa)}${btn(ctx.href('prices/'), t.cta.prices, 'ghost')}</div></div><aside class="coachM-a2">${photo(ctx, 'coach2', 'ph--tall')}<dl class="rules rules--tight">${C.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></aside></article>`) +
       sec('sec--tint sec--coach2', `<article class="coachS">${photo(ctx, 'coach3', 'ph--sq')}<div><p class="tier tier--2">${B.tier}</p><h2 class="coachS-n">${B.name}</h2><p class="coachM-l">${B.lead}</p><ul class="ticks">${B.points.map((i) => `<li>${i}</li>`).join('')}</ul><p><b>${B.now}</b></p><ul class="tags">${B.skills.map((s) => `<li>${s}</li>`).join('')}</ul><div class="row">${waBtn(ctx, B.cta, B.wa, 'ghost')}</div></div></article><p class="note">${C.teamNote}</p>`) +
+      sec('sec--gal', secHead(t.gallery.kicker, t.gallery.coachTitle) + L.strip(ctx, 'coach') + galLink(ctx)) +
       L.ctaBand(ctx)
     );
   },
@@ -97,6 +101,7 @@ export const bodies = {
     const G = t.groups;
     return (
       L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['groups/', G.h1]] }) +
+      sec('sec--gal', L.strip(ctx, 'groups')) +
       sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p><b>${G.empty}</b></p><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
       L.ctaBand(ctx)
     );
@@ -107,6 +112,7 @@ export const bodies = {
     return (
       L.pageHead(ctx, { h1: I.h1, lead: I.lead, trail: [['invite/', I.h1]] }) +
       sec('sec--events', `<ul class="cards4">${I.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul><div class="empty"><p><b>${I.note}</b></p><p>${I.ask}</p>${waBtn(ctx, t.cta.whatsapp, I.wa)}</div>`) +
+      sec('sec--gal', L.strip(ctx, 'invite') + galLink(ctx)) +
       L.ctaBand(ctx)
     );
   },
@@ -116,6 +122,16 @@ export const bodies = {
     return (
       L.pageHead(ctx, { h1: E.h1, lead: E.lead, trail: [['events/', E.h1]] }) +
       sec('sec--events', `<div class="announce"><div><p class="poster-k">${E.poster.k}</p><h2>${E.poster.t}</h2><p class="poster-n">${E.poster.when}</p></div><div><p>${E.poster.p}</p><p>${E.ask}</p>${waBtn(ctx, t.cta.whatsapp, E.wa)}</div></div><ul class="cards3">${E.items.map(([h, p]) => `<li class="card"><h2>${h}</h2><p>${p}</p></li>`).join('')}</ul>`) +
+      sec('sec--gal', L.strip(ctx, 'events') + galLink(ctx)) +
+      L.ctaBand(ctx)
+    );
+  },
+  gallery(ctx) {
+    const { t } = ctx;
+    const G = t.gallery;
+    return (
+      L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['gallery/', G.h1]] }) +
+      Object.keys(site.album).map((k, i) => sec(`sec--gal${i % 2 ? ' sec--tint' : ''}`, secHead(null, G.sections[k]) + L.gallery(ctx, site.album[k], G.alts[k]))).join('') +
       L.ctaBand(ctx)
     );
   },
