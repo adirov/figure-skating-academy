@@ -287,9 +287,18 @@ export function trialSteps(ctx) {
 }
 
 // Both coach categories, briefly; the full story lives on the coaches page.
+// Coach photo in a home page card; a coach without a photo keeps a marked place for it.
+const tierPhoto = (ctx, c) => {
+  const key = c.id === 'elite' ? 'coach2' : 'coach3';
+  const id = site.photos[key];
+  return id
+    ? `<figure class="ph ph--img tiercard-ph">${localImg(ctx, id, `${c.tier} ${c.name}`, false, '(max-width: 760px) 40vw, 180px')}</figure>`
+    : `<figure class="ph tiercard-ph tiercard-ph--empty">${traces()}<figcaption><span class="ph-c">${ctx.t.photo.soon}</span></figcaption></figure>`;
+};
+
 export function coachTeaser(ctx) {
   const { t } = ctx;
-  return `<ul class="tiercards">${t.prices.coaches.map((c) => `<li class="tiercard tiercard--${c.id}"><p class="tiercard-tier">${c.tier}</p><h3>${c.name}</h3><p>${c.line}</p></li>`).join('')}</ul><div class="row">${btn(ctx.href('coach/'), t.cta.coaches, 'ghost')}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div>`;
+  return `<ul class="tiercards">${t.prices.coaches.map((c) => `<li class="tiercard tiercard--${c.id}">${tierPhoto(ctx, c)}<div class="tiercard-b"><p class="tiercard-tier">${c.tier}</p><h3>${c.name}</h3><p>${c.line}</p></div></li>`).join('')}</ul><div class="row">${btn(ctx.href('coach/'), t.cta.coaches, 'ghost')}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div>`;
 }
 
 export function stickyBar(ctx) {

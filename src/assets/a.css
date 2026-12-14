@@ -329,3 +329,13 @@
 .zoom-p { left: 14px; top: 50%; transform: translateY(-50%); }
 .zoom-n { right: 14px; top: 50%; transform: translateY(-50%); }
 .split-a .ph--img img, .rink .ph--img img { object-position: 50% 22%; }
+
+/* Coach cards on the home page: photo on the left, a marked place when the photo is not ready */
+.tiercard { grid-template-columns: clamp(110px, 13vw, 170px) minmax(0, 1fr); gap: clamp(16px, 2vw, 26px); align-items: start; }
+.tiercard-b { display: grid; gap: 10px; align-content: start; }
+.tiercard-b p:last-child { color: var(--muted); font-size: .97rem; }
+.tiercard .tiercard-ph { display: block; aspect-ratio: 4 / 5; width: 100%; }
+.tiercard-ph img { object-position: 50% 18%; }
+.tiercard-ph--empty { --ph-bg: var(--tint); border: 1px dashed var(--line-strong); }
+.tiercard-ph--empty figcaption { left: 10px; right: 10px; bottom: 10px; text-align: center; font-size: .72rem; color: var(--muted); }
+@media (max-width: 420px) { .tiercard { grid-template-columns: 96px minmax(0, 1fr); } }
