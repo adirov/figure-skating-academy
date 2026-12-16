@@ -435,3 +435,5 @@
 .aboutA-q { font: 300 clamp(1.7rem, 3vw, 3.25rem)/1.2 var(--f-display); text-transform: none; letter-spacing: -.005em; }
 /* Desktop hero: the title stays on the bordeaux half, clear of the photo */
 @media (min-width: 901px) { .heroA--photo .heroA-h { font-size: clamp(2.1rem, 4.4vw, 4.6rem); max-width: calc(50vw - var(--gut) - 40px); } }
+.poster-t div { display: grid; gap: 2px; }
+.poster-t dd { white-space: nowrap; }
