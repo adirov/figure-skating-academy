@@ -12,7 +12,7 @@ export const site = {
   // Instagram address; the links appear once it is filled in.
   instagram: '',
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',
-  street: { ru: 'ул. Сатпаева, 29/2', en: '29/2 Satpayev Street' },
+  street: { ru: 'ул. Нурлана Каппарова, 167/1', en: '167/1 Nurlan Kapparov Street' },
   // Photos for the slots (hero, coach2, coach3, training, rink, kids, adults, hall): 'photos/NAME' means
   // src/assets/photos/NAME-800.jpg and NAME-1600.jpg. An empty slot is hidden.
   // Shoot of 06.12.2026 (photographer Kamilla). The hero photo is Ester with her youngest students.
@@ -39,6 +39,8 @@ export const site = {
     details: ['photos/adults-3', 'photos/p5945', 'photos/p7725', 'photos/p6204', 'photos/p5716', 'photos/p6318', 'photos/p7335', 'photos/p7787'],
   },
   // Landscape photos take two columns in a photo grid.
+  // Home "Академия в кадрах": Ester's picks 16.12 (first = portrait, then two landscapes)
+  frames: ['photos/p6049', 'photos/p5691', 'photos/p6134'],
   wide: ['photos/p6011', 'photos/p6046', 'photos/p6394', 'photos/p6129', 'photos/p6134', 'photos/p5689', 'photos/p5741', 'photos/p5753', 'photos/p7299', 'photos/p5902', 'photos/p6571', 'photos/p6995', 'photos/kids-2', 'photos/rink'],
   // Short photo rows on other pages.
   strip: {

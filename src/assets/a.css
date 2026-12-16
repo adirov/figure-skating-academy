@@ -405,3 +405,40 @@
 .aboutA-q { font: 400 clamp(1.3rem, 2.2vw, 1.9rem)/1.45 var(--f-display); text-transform: uppercase; letter-spacing: .18em; align-self: end; margin-bottom: 58px; }
 .aboutA-q em { font-style: normal; }
 @media (max-width: 900px) { .aboutA-q { align-self: start; margin-bottom: 0; } }
+
+/* 16.12 evening, Ester's voice note */
+/* Phones: the hero photo stands under the text and buttons, not behind them */
+.heroA-m { display: none; }
+@media (max-width: 900px) {
+  .heroA-m { display: block; margin: 30px 0 8px; aspect-ratio: 4 / 5; overflow: hidden; }
+  .heroA-m img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .heroA-next { display: none; }
+}
+/* Header logo: larger on desktop; "Academy" in the logo's script, slightly slanted */
+.logo-3 { font: 400 1.5rem/.7 'Pinyon Script', var(--f-script); letter-spacing: 0; transform: skewX(-4deg); margin-top: 0; padding-right: 2px; }
+@media (min-width: 1200px) {
+  .logo .mark { width: 38px; height: 50px; }
+  .logo-t { font-size: 1.12rem; }
+  .logo-3 { font-size: 1.85rem; }
+  .logo { gap: 12px; }
+}
+/* "Академия в кадрах": one portrait and two landscapes */
+.frames { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.4vw, 18px); grid-template-columns: 1fr 1fr; }
+.frames .ph { margin: 0; overflow: hidden; }
+.frames a, .frames img { display: block; width: 100%; height: 100%; }
+.frames img { object-fit: cover; transition: transform .6s var(--ease); }
+.frames a:hover img { transform: scale(1.03); }
+.frames-1 { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.frames-2, .frames-3 { aspect-ratio: 3 / 2; }
+.frames-2 img { object-position: center 35%; }
+@media (max-width: 559px) { .frames { grid-template-columns: 1fr; } .frames-2, .frames-3 { grid-column: 1 / -1; } }
+@media (min-width: 700px) {
+  .frames { grid-template-columns: 2fr 3fr; grid-template-rows: 1fr 1fr; }
+  .frames-1 { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
+  .frames-2 { grid-column: 2; grid-row: 1; }
+  .frames-3 { grid-column: 2; grid-row: 2; }
+}
+/* "с любовью и заботой": variant 1 chosen by Ester, Montserrat light, sentence case */
+.aboutA-q { font: 300 clamp(1.7rem, 3vw, 3.25rem)/1.2 var(--f-display); text-transform: none; letter-spacing: -.005em; }
+/* Desktop hero: the title stays on the bordeaux half, clear of the photo */
+@media (min-width: 901px) { .heroA--photo .heroA-h { font-size: clamp(2.1rem, 4.4vw, 4.6rem); max-width: calc(50vw - var(--gut) - 40px); } }
