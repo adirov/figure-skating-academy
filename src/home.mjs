@@ -15,7 +15,7 @@ const pickerSec = (ctx) => sec('sec--picker', secHead(ctx.t.home.pickerKicker, c
 const formatsSec = (ctx) => sec('sec--formats', secHead(ctx.t.home.formatsKicker, ctx.t.home.formatsTitle, ctx.t.home.formatsLead) + L.formats(ctx));
 
 /* "Академия в кадрах": a small mosaic of chosen photos, no link to a gallery */
-const framesSec = (ctx) => site.frames && site.frames.length ? sec('sec--frames', secHead(ctx.t.gallery.kicker, ctx.t.gallery.homeTitle) + `<ul class="frames" data-gal>${site.frames.map((id, i) => `<li class="ph ph--img frames-${i + 1}"><a href="${ctx.shared(id + '-1600.jpg')}" data-zoom aria-label="${ctx.t.gallery.open}">${L.localImg(ctx, id, `${ctx.t.gallery.alt}, ${ctx.t.gallery.photo} ${i + 1}`, false, i ? '(max-width: 700px) 100vw, 40vw' : '(max-width: 700px) 100vw, 30vw')}</a></li>`).join('')}</ul>`) : '';
+const framesSec = (ctx) => site.frames && site.frames.length ? sec('sec--frames', secHead(ctx.t.gallery.kicker, ctx.t.gallery.homeTitle) + `<ul class="frames" data-gal>${site.frames.map((id, i) => { const w = site.wide.includes(id); return `<li class="ph ph--img${w ? ' frames-w' : ''}"><a href="${ctx.shared(id + '-1600.jpg')}" data-zoom aria-label="${ctx.t.gallery.open}">${L.localImg(ctx, id, `${ctx.t.gallery.alt}, ${ctx.t.gallery.photo} ${i + 1}`, false, w ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw')}</a></li>`; }).join('')}</ul>`) : '';
 
 /* Home: a light first screen, then short chapters that continue the story */
 export function homeA(ctx) {

@@ -422,22 +422,15 @@
   .logo-3 { font-size: 1.85rem; }
   .logo { gap: 12px; }
 }
-/* "Академия в кадрах": one portrait and two landscapes */
-.frames { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.4vw, 18px); grid-template-columns: 1fr 1fr; }
-.frames .ph { margin: 0; overflow: hidden; }
+/* "Академия в кадрах": portraits in one column, landscapes across two (P L L P on desktop) */
+.frames { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(8px, 1.4vw, 18px); grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; }
+@media (min-width: 900px) { .frames { grid-template-columns: repeat(4, 1fr); } }
+.frames .ph { margin: 0; overflow: hidden; aspect-ratio: 4 / 5; }
+.frames .frames-w { grid-column: span 2; aspect-ratio: auto; }
+@media (max-width: 899px) { .frames .frames-w { aspect-ratio: 3 / 2; } }
 .frames a, .frames img { display: block; width: 100%; height: 100%; }
 .frames img { object-fit: cover; transition: transform .6s var(--ease); }
 .frames a:hover img { transform: scale(1.03); }
-.frames-1 { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
-.frames-2, .frames-3 { aspect-ratio: 3 / 2; }
-.frames-2 img { object-position: center 35%; }
-@media (max-width: 559px) { .frames { grid-template-columns: 1fr; } .frames-2, .frames-3 { grid-column: 1 / -1; } }
-@media (min-width: 700px) {
-  .frames { grid-template-columns: 2fr 3fr; grid-template-rows: 1fr 1fr; }
-  .frames-1 { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
-  .frames-2 { grid-column: 2; grid-row: 1; }
-  .frames-3 { grid-column: 2; grid-row: 2; }
-}
 /* "с любовью и заботой": variant 1 chosen by Ester, Montserrat light, sentence case */
 .aboutA-q { font: 300 clamp(1.7rem, 3vw, 3.25rem)/1.2 var(--f-display); text-transform: none; letter-spacing: -.005em; }
 /* Desktop hero: the title stays on the bordeaux half, clear of the photo */
