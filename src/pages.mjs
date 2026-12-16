@@ -99,8 +99,7 @@ export const bodies = {
     const G = t.groups;
     return (
       L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['groups/', G.h1]] }) +
-      sec('sec--gal', L.strip(ctx, 'groups')) +
-      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p, when, coach]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p class="poster-c">${G.coachLabel}: <b>${coach}</b></p><p>${p}</p><dl class="poster-t">${when.map(([d, tm]) => `<div><dt>${d}</dt><dd>${tm}</dd></div>`).join('')}</dl><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
+      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p, when, coach], i) => `<li class="poster">${site.groupPhotos[i] ? `<figure class="ph ph--img poster-ph">${L.localImg(ctx, site.groupPhotos[i], h, false, '(max-width: 700px) 100vw, 25vw')}</figure>` : ''}<p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p class="poster-c">${G.coachLabel}: <b>${coach}</b></p><p>${p}</p><dl class="poster-t">${when.map(([d, tm]) => `<div><dt>${d}</dt><dd>${tm}</dd></div>`).join('')}</dl><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note note--accent">${G.why}</p><div class="empty"><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
       L.ctaBand(ctx)
     );
   },
