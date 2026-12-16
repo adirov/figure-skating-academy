@@ -137,7 +137,7 @@ export default {
     h1a: 'Figure skating',
     h1b: 'Academy',
     script: '',
-    scriptAlt: 'with love and care',
+    scriptAlt: 'with love<br>and care',
     lead: 'Private and group lessons on ice for children from 3, adult amateurs and athletes. Choose the format that suits you.',
     aboutKicker: 'About the academy',
     aboutTitle: 'Mini-groups and attention to every student',

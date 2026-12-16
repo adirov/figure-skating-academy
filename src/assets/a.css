@@ -401,3 +401,7 @@
 .poster-c b { color: var(--ink); font-weight: 600; }
 .sec--formats .formats-tabs { grid-template-columns: 1.45fr 1fr 1fr; }
 @media (max-width: 420px) { .sec--formats .formats-name { font-size: .64rem; letter-spacing: 0; } .sec--formats .formats-tabs button { padding-inline: 4px; } }
+/* "с любовью и заботой": no handwritten italic; caps with tracking; level with the body text */
+.aboutA-q { font: 400 clamp(1.3rem, 2.2vw, 1.9rem)/1.45 var(--f-display); text-transform: uppercase; letter-spacing: .18em; align-self: end; margin-bottom: 58px; }
+.aboutA-q em { font-style: normal; }
+@media (max-width: 900px) { .aboutA-q { align-self: start; margin-bottom: 0; } }
