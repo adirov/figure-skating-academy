@@ -50,7 +50,7 @@ export const site = {
     groups: ['photos/p6394', 'photos/p6046', 'photos/p5741', 'photos/p6134'],
     invite: ['photos/p6488', 'photos/p7309', 'photos/p7299'],
     events: ['photos/p5689', 'photos/p6500', 'photos/p7437'],
-    programs: ['photos/kids', 'photos/adults-2', 'photos/athletes-2', 'photos/p7725'],
+    programs: ['photos/kids', 'photos/adults-2', 'photos/athletes-2', 'photos/p6523'],
   },
   year: 2026,
   published: '2026-12-06',
