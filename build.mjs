@@ -34,7 +34,7 @@ for (const v0 of variants) {
   const v = { ...v0, preload: preload[v0.id] };
   write(`${v.id}/assets/site.css`, read('assets/fonts.css') + read('assets/base.css') + read(`assets/${v.id}.css`));
   const ink = v.id === 'b' ? '#4F6B8F' : '#5B0015';
-  write(`${v.id}/assets/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#5B0015"/><g fill="none" stroke="#F5F1EA" stroke-width="2.4"><circle cx="24" cy="15.500" r="8.500"/><circle cx="24" cy="32.500" r="8.500"/></g></svg>`);
+  write(`${v.id}/assets/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#5B0015"/><g transform="translate(5 4) scale(.2)"><path fill="#F5F1EA" d="M100 8 C100 76.08 117.68 100 168 100 C117.68 100 100 123.92 100 192 C100 123.92 82.32 100 32 100 C82.32 100 100 76.08 100 8Z"/><path fill="none" stroke="#80AEE8" stroke-width="9" stroke-linecap="round" d="M54.4 152 C45 145 51.8 126 66.5 119 C82.8 111 96.6 108 106 105 C122.4 100 143 92 153.3 78 C159.3 68 143 65 120.6 71"/></g></svg>`);
   if (fs.existsSync(path.join(src, `assets/og-${v.id}.png`))) fs.copyFileSync(path.join(src, `assets/og-${v.id}.png`), path.join(out, `${v.id}/assets/og.png`));
   const urls = [];
   for (const [lang, t] of Object.entries(langs)) {

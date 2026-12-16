@@ -79,7 +79,7 @@ export const bodies = {
       sec('sec--sched', `<div class="split split--even"><div class="schedtabs" data-tabs>
         <div class="picker-tabs" role="tablist" aria-label="${S.h1}">${S.tabs.map((l, i) => `<button type="button" role="tab" id="sc-${i}" aria-controls="scp-${i}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''} data-tab>${l}</button>`).join('')}</div>
         <div role="tabpanel" id="scp-0" aria-labelledby="sc-0" data-panel><h2 class="h-s">${S.personalTitle}</h2><ul class="ticks">${S.personal.map((i) => `<li>${i}</li>`).join('')}</ul>${L.scheduleTable(ctx)}<p class="note">${S.note}</p></div>
-        <div role="tabpanel" id="scp-1" aria-labelledby="sc-1" hidden data-panel><h2 class="h-s">${S.groupTitle}</h2><p>${S.group}</p><div class="row">${btn(ctx.href('groups/'), t.cta.groups, 'primary')}${waBtn(ctx, t.cta.whatsapp, t.groups.wa, 'ghost')}</div></div>
+        <div role="tabpanel" id="scp-1" aria-labelledby="sc-1" hidden data-panel><h2 class="h-s">${S.groupTitle}</h2><p>${S.group}</p><table class="sched sched--groups"><tbody>${t.groups.items.map(([h, n, , when]) => `<tr><th scope="row">${h}<small>${n}</small></th><td>${when.map(([d, tm]) => `${d}: ${tm}`).join('<br>')}</td></tr>`).join('')}</tbody></table><div class="row">${btn(ctx.href('groups/'), t.cta.groups, 'primary')}${waBtn(ctx, t.cta.whatsapp, t.groups.wa, 'ghost')}</div></div>
       </div><div class="rink"><h2>${S.rinkTitle}</h2>${S.rink.map((p) => `<p>${p}</p>`).join('')}<p>${btn(site.map2gis, t.cta.route, 'ghost')}</p>${photo(ctx, 'rink', 'ph--wide')}</div></div>`) +
       sec('sec--tint', secHead(null, S.bringTitle) + L.bringList(ctx)) +
       L.ctaBand(ctx)
@@ -90,9 +90,8 @@ export const bodies = {
     const C = t.coach, B = C.second;
     return (
       L.pageHead(ctx, { h1: C.h1, lead: C.pageLead, trail: [['coach/', C.h1]] }) +
-      sec('sec--coach', `<article class="coachM"><div class="coachM-b"><p class="tier">${C.tier}</p><h2 class="coachM-n">${C.name}</h2><p class="coachM-r">${C.role}</p><p class="coachM-l">${C.lead}</p><ul class="ticks">${C.points.map((i) => `<li>${i}</li>`).join('')}</ul><p class="coachM-a">${C.approach}</p><h3 class="h-s">${C.skillsTitle}</h3><ul class="tags">${C.skills.map((s) => `<li>${s}</li>`).join('')}</ul><div class="row">${waBtn(ctx, C.cta, C.wa)}${btn(ctx.href('prices/'), t.cta.prices, 'ghost')}</div></div><aside class="coachM-a2">${photo(ctx, 'coach2', 'ph--tall')}<dl class="rules rules--tight">${C.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></aside></article>`) +
-      sec('sec--tint sec--coach2', `<article class="coachS">${photo(ctx, 'coach3', 'ph--sq')}<div><p class="tier tier--2">${B.tier}</p><h2 class="coachS-n">${B.name}</h2><p class="coachM-l">${B.lead}</p><ul class="ticks">${B.points.map((i) => `<li>${i}</li>`).join('')}</ul><p><b>${B.now}</b></p><ul class="tags">${B.skills.map((s) => `<li>${s}</li>`).join('')}</ul><div class="row">${waBtn(ctx, B.cta, B.wa, 'ghost')}</div></div></article><p class="note">${C.teamNote}</p>`) +
-      sec('sec--gal', secHead(t.gallery.kicker, t.gallery.coachTitle) + L.strip(ctx, 'coach') + galLink(ctx)) +
+      sec('sec--coach', `<article class="coachM"><header class="coachM-h"><p class="tier">${C.tier}</p><h2 class="coachM-n">${C.name}</h2><p class="coachM-r">${C.role}</p></header><aside class="coachM-a2">${photo(ctx, 'coach2', 'ph--tall ph--face')}</aside><div class="coachM-b"><p class="coachM-l">${C.lead}</p><ul class="ticks">${C.points.map((i) => `<li>${i}</li>`).join('')}</ul><p class="coachM-a">${C.approach}</p><h3 class="h-s">${C.skillsTitle}</h3><ul class="tags">${C.skills.map((s) => `<li>${s}</li>`).join('')}</ul><div class="row">${waBtn(ctx, C.cta, C.wa)}${btn(ctx.href('prices/'), t.cta.prices, 'ghost')}</div></div></article>`) +
+      sec('sec--tint sec--coach2', `<article class="coachS">${photo(ctx, 'coach3', 'ph--sq ph--face')}<div><p class="tier tier--2">${B.tier}</p><h2 class="coachS-n">${B.name}</h2><p class="coachM-l">${B.lead}</p><ul class="ticks">${B.points.map((i) => `<li>${i}</li>`).join('')}</ul><p><b>${B.now}</b></p><ul class="tags">${B.skills.map((s) => `<li>${s}</li>`).join('')}</ul><div class="row">${waBtn(ctx, B.cta, B.wa, 'ghost')}</div></div></article><p class="note">${C.teamNote}</p>`) +
       L.ctaBand(ctx)
     );
   },
@@ -102,7 +101,7 @@ export const bodies = {
     return (
       L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['groups/', G.h1]] }) +
       sec('sec--gal', L.strip(ctx, 'groups')) +
-      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p><b>${G.empty}</b></p><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
+      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p, when]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><dl class="poster-t">${when.map(([d, tm]) => `<div><dt>${d}</dt><dd>${tm}</dd></div>`).join('')}</dl><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
       L.ctaBand(ctx)
     );
   },
