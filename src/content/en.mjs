@@ -370,13 +370,14 @@ export default {
   },
   groups: {
     title: 'Figure skating group enrolment in Almaty',
-    desc: 'Mini-groups at Almaty Figure Skating Academy at Sunkar rink: children from zero and beginners (up to 4), amateurs of any age and athletes (up to 6). Group schedule.',
+    desc: 'Mini-groups at Almaty Figure Skating Academy at Sunkar rink: children from zero and beginners (up to 4), amateurs of any age, adult amateurs and athletes (up to 6). Group schedule.',
     h1: 'Group enrolment',
     lead: 'Groups follow a fixed schedule. Days and times for each group are below.',
     items: [
-      ['Children from zero and beginners', 'up to 4 children', 'For those stepping onto the ice for the first time or just starting. Lessons are play-based.', [['Saturday', '9:40–10:40, 10:50–11:50'], ['Sunday', '9:40–10:40']], 'Ester Lankina'],
-      ['Amateurs', 'up to 6 people', 'For amateurs of any age: from zero and for those who already skate.', [['Wednesday and Friday', '10:50–11:50'], ['Sunday', '10:50–11:50']], 'Ester Lankina'],
-      ['Athletes', 'up to 6 people', 'Technique and edge work for competitive skaters.', [['Sunday', '12:00–13:00']], 'Ester Lankina'],
+      ['Children from zero and beginners', 'up to 4 children', 'For those stepping onto the ice for the first time or just starting. Lessons are play-based.', [['Saturday', '9:40–10:40<br>10:50–11:50'], ['Sunday', '9:40–10:40<br>10:50–11:50']], 'Ester Lankina'],
+      ['Amateurs', 'up to 6 people', 'For amateurs of any age: from zero and for those who already skate.', [['Wednesday and Friday', '10:50–11:50']], 'Ester Lankina'],
+      ['Adult amateurs', 'up to 6 people', 'For adults: from zero and for those who already skate.', [['Tuesday and Thursday', '12:00–13:00'], ['Sunday', '12:00–13:00']], 'Evgenia Dolgaleva'],
+      ['Athletes', 'up to 6 people', 'Technique and edge work for competitive skaters.', [['Saturday and Sunday', '12:00–13:00']], 'Ester Lankina'],
     ],
     why: 'The mini-group format lets the coach stay focused on every student and keeps training safe.',
     status: 'Free places: please ask',
