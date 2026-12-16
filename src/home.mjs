@@ -23,7 +23,7 @@ export function homeA(ctx) {
   ${bg}${traces('heroA-tr')}
   <div class="wrap heroA-in">
     <p class="heroA-k">${H.kicker}</p>
-    <h1 class="heroA-h"><span><b>${H.h1a}</b></span><span><b>${H.h1b}</b></span><em class="heroA-s">${H.script}</em></h1>
+    <h1 class="heroA-h"><span><b>${H.h1a}</b></span><span><b>${H.h1b}</b></span>${H.script ? `<em class="heroA-s">${H.script}</em>` : ''}</h1>
     <p class="heroA-l">${H.lead}</p>
     <div class="row">${waBtn(ctx, t.cta.trial, t.waText, 'invert')}${btn(ctx.href('prices/'), t.cta.prices, 'ghost-light')}</div>
   </div>
@@ -33,7 +33,6 @@ ${L.marquee(ctx)}
 <div id="story" class="story">
 ${sec('sec--progs', secHead(H.programsKicker, H.programsTitle) + L.programCards(ctx, { extra: false }))}
 ${sec('sec--about', `<div class="aboutA"><div>${secHead(H.aboutKicker, H.aboutTitle)}${H.about.map((p) => `<p>${p}</p>`).join('')}<p>${btn(ctx.href('groups/'), t.cta.groups, 'link')}</p></div><p class="aboutA-q"><em>${H.scriptAlt}</em></p></div>${L.factsRow(ctx)}`)}
-${sec('sec--gal', secHead(t.gallery.kicker, t.gallery.homeTitle) + L.strip(ctx, 'home') + `<p class="gal-more">${btn(ctx.href('gallery/'), t.gallery.all, 'link')}</p>`)}
 ${formatsSec(ctx)}
 ${coachSec(ctx)}
 ${trialSec(ctx)}

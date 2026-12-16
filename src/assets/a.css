@@ -384,3 +384,20 @@
 .logo .mark { width: 30px; height: 40px; }
 @media (max-width: 420px) { .sec--formats .formats-name { font-size: .56rem; letter-spacing: 0; } }
 .poster .poster-s { white-space: normal; }
+
+/* 16.12 evening: formats as one segmented switch (no circles, no squares) */
+.sec--formats .formats-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 4px; border: 1px solid var(--bordeaux); border-radius: 999px; background: var(--bg); width: min(100%, 560px); }
+.sec--formats .formats-tabs button { min-height: 0; padding: 13px 6px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; display: flex; justify-content: center; align-items: center; }
+.sec--formats .formats-tabs button:hover { background: var(--tint); box-shadow: none; }
+.sec--formats .formats-tabs button[aria-selected="true"] { background: var(--bordeaux); color: var(--ivory); }
+.sec--formats .formats-n { display: none; }
+
+.sec--formats .formats-name { font-size: clamp(.66rem, 2.9vw, .8rem); letter-spacing: .02em; hyphens: none; overflow-wrap: normal; white-space: nowrap; }
+/* Hero title in one font: "Академия фигурного катания" */
+.heroA-h { font-size: clamp(2.1rem, 5vw, 4.8rem); }
+@media (max-width: 560px) { .heroA-h { font-size: 8.6vw; } }
+/* Coach named on each group poster */
+.poster-c { font-size: .95rem; color: var(--muted); }
+.poster-c b { color: var(--ink); font-weight: 600; }
+.sec--formats .formats-tabs { grid-template-columns: 1.45fr 1fr 1fr; }
+@media (max-width: 420px) { .sec--formats .formats-name { font-size: .64rem; letter-spacing: 0; } .sec--formats .formats-tabs button { padding-inline: 4px; } }

@@ -14,7 +14,6 @@ export function pageList(t) {
     { path: 'prices/', kind: 'prices', title: t.prices.title, desc: t.prices.desc, name: t.prices.h1 },
     { path: 'schedule/', kind: 'schedule', title: t.schedule.title, desc: t.schedule.desc, name: t.schedule.h1 },
     { path: 'coach/', kind: 'coach', title: t.coach.title, desc: t.coach.desc, name: t.coach.h1 },
-    { path: 'gallery/', kind: 'gallery', title: t.gallery.pageTitle, desc: t.gallery.desc, name: t.gallery.h1 },
     { path: 'groups/', kind: 'groups', title: t.groups.title, desc: t.groups.desc, name: t.groups.h1 },
     { path: 'invite/', kind: 'invite', title: t.invite.title, desc: t.invite.desc, name: t.invite.h1 },
     { path: 'events/', kind: 'events', title: t.events.title, desc: t.events.desc, name: t.events.h1 },
@@ -54,7 +53,7 @@ export const bodies = {
       L.pageHead(ctx, { h1: p.h1, lead: p.lead, trail: [['programs/', t.programs.h1], [page.path, p.name]] }) +
       sec('sec--split', `<div class="split"><div class="split-m">${p.blocks.map(([h, items]) => `<div class="blk"><h2>${h}</h2><ul class="ticks">${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}<p class="note">${p.note}</p></div>
         <aside class="split-a">${photo(ctx, p.photo, 'ph--tall')}<div class="card card--price"><p class="card-k">${p.slug === 'off-ice' ? p.name : t.prices.trialName}</p><p class="card-n">${p.slug === 'off-ice' ? `${t.common.from} ${money(Math.min(...t.prices.coaches.map((c) => c.office.price)), lang)}` : L.trialPrice(ctx)}</p><p class="card-s">${p.slug === 'off-ice' ? t.prices.officeSub : t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, wa)}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div></aside></div>`) +
-      (site.gallery[p.slug] ? sec('sec--gal', secHead(t.gallery.kicker, t.gallery.title) + L.gallery(ctx, site.gallery[p.slug], `${t.gallery.alt}: ${p.name}`) + galLink(ctx)) : '') +
+      (site.gallery[p.slug] ? sec('sec--gal', secHead(t.gallery.kicker, t.gallery.title) + L.gallery(ctx, site.gallery[p.slug], `${t.gallery.alt}: ${p.name}`)) : '') +
       sec('sec--tint', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
       sec('sec--doubts', secHead(t.sell.doubtsKicker, t.sell.doubtsTitle) + L.doubts(ctx)) +
       sec('sec--more', secHead(t.home.programsKicker, t.cta.all) + `<ul class="more">${others.map((o) => `<li><a href="${ctx.href('programs/' + o.slug + '/')}"><b>${o.name}</b><span>${o.short}</span>${L.arrow}</a></li>`).join('')}</ul>`) +
@@ -79,7 +78,7 @@ export const bodies = {
       sec('sec--sched', `<div class="split split--even"><div class="schedtabs" data-tabs>
         <div class="picker-tabs" role="tablist" aria-label="${S.h1}">${S.tabs.map((l, i) => `<button type="button" role="tab" id="sc-${i}" aria-controls="scp-${i}" aria-selected="${i === 0}" ${i ? 'tabindex="-1"' : ''} data-tab>${l}</button>`).join('')}</div>
         <div role="tabpanel" id="scp-0" aria-labelledby="sc-0" data-panel><h2 class="h-s">${S.personalTitle}</h2><ul class="ticks">${S.personal.map((i) => `<li>${i}</li>`).join('')}</ul>${L.scheduleTable(ctx)}<p class="note">${S.note}</p></div>
-        <div role="tabpanel" id="scp-1" aria-labelledby="sc-1" hidden data-panel><h2 class="h-s">${S.groupTitle}</h2><p>${S.group}</p><table class="sched sched--groups"><tbody>${t.groups.items.map(([h, n, , when]) => `<tr><th scope="row">${h}<small>${n}</small></th><td>${when.map(([d, tm]) => `${d}: ${tm}`).join('<br>')}</td></tr>`).join('')}</tbody></table><div class="row">${btn(ctx.href('groups/'), t.cta.groups, 'primary')}${waBtn(ctx, t.cta.whatsapp, t.groups.wa, 'ghost')}</div></div>
+        <div role="tabpanel" id="scp-1" aria-labelledby="sc-1" hidden data-panel><h2 class="h-s">${S.groupTitle}</h2><p>${S.group}</p><table class="sched sched--groups"><tbody>${t.groups.items.map(([h, n, , when, coach]) => `<tr><th scope="row">${h}<small>${n} · ${coach}</small></th><td>${when.map(([d, tm]) => `${d}: ${tm}`).join('<br>')}</td></tr>`).join('')}</tbody></table><div class="row">${btn(ctx.href('groups/'), t.cta.groups, 'primary')}${waBtn(ctx, t.cta.whatsapp, t.groups.wa, 'ghost')}</div></div>
       </div><div class="rink"><h2>${S.rinkTitle}</h2>${S.rink.map((p) => `<p>${p}</p>`).join('')}<p>${btn(site.map2gis, t.cta.route, 'ghost')}</p>${photo(ctx, 'rink', 'ph--wide')}</div></div>`) +
       sec('sec--tint', secHead(null, S.bringTitle) + L.bringList(ctx)) +
       L.ctaBand(ctx)
@@ -101,7 +100,7 @@ export const bodies = {
     return (
       L.pageHead(ctx, { h1: G.h1, lead: G.lead, trail: [['groups/', G.h1]] }) +
       sec('sec--gal', L.strip(ctx, 'groups')) +
-      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p, when]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p>${p}</p><dl class="poster-t">${when.map(([d, tm]) => `<div><dt>${d}</dt><dd>${tm}</dd></div>`).join('')}</dl><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
+      sec('sec--events', `<ul class="posters">${G.items.map(([h, n, p, when, coach]) => `<li class="poster"><p class="poster-k">${G.posterK}</p><h2>${h}</h2><p class="poster-n">${n}</p><p class="poster-c">${G.coachLabel}: <b>${coach}</b></p><p>${p}</p><dl class="poster-t">${when.map(([d, tm]) => `<div><dt>${d}</dt><dd>${tm}</dd></div>`).join('')}</dl><p class="poster-s">${G.status}</p>${waBtn(ctx, t.cta.book, G.wa + h + '.', 'ghost')}</li>`).join('')}</ul><p class="note">${G.why}</p><div class="empty"><p>${G.ask}</p>${waBtn(ctx, t.cta.whatsapp, G.wa)}<p>${btn(ctx.href('prices/'), t.cta.prices, 'link')}</p></div>`) +
       L.ctaBand(ctx)
     );
   },
