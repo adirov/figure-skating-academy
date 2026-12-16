@@ -42,7 +42,7 @@ export const site = {
   // One photo per group poster on /groups/, in the order of groups.items (Ester's picks 16.12)
   groupPhotos: ['photos/p6367', 'photos/p6137', 'photos/p6327', 'photos/p6945'],
   // Home "Академия в кадрах": Ester's 6 picks 16.12; p5691 and p6134 are landscape (wide cells)
-  frames: ['photos/p6049', 'photos/p5691', 'photos/p5865', 'photos/p7583', 'photos/p6134', 'photos/p6221'],
+  frames: ['photos/p6049', 'photos/p5691', 'photos/p5865', 'photos/p7583', 'photos/p6134', 'photos/p6307'],
   wide: ['photos/p5691', 'photos/p6011', 'photos/p6046', 'photos/p6394', 'photos/p6129', 'photos/p6134', 'photos/p5689', 'photos/p5741', 'photos/p5753', 'photos/p7299', 'photos/p5902', 'photos/p6571', 'photos/p6995', 'photos/kids-2', 'photos/rink'],
   // Short photo rows on other pages.
   strip: {
