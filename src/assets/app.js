@@ -91,10 +91,10 @@
   /* Request form: builds the message and opens WhatsApp */
   $$('[data-waform]').forEach(function (form) {
     var m = JSON.parse(form.getAttribute('data-waform'));
-    /* The master coach teaches adults only: the option is unavailable for a child or an athlete */
+    /* The master coach teaches amateurs of any age: the option is unavailable only for an athlete */
     var who = form.elements.who, coach = form.elements.coach, cnote = form.querySelector('[data-coachnote]');
     var syncCoach = function () {
-      var adult = who.selectedIndex === 1;
+      var adult = who.selectedIndex !== 2;
       coach.options[2].disabled = !adult;
       if (!adult && coach.selectedIndex === 2) coach.selectedIndex = 1;
       if (cnote) cnote.hidden = adult;
