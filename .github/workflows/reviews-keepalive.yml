@@ -1,0 +1,14 @@
+name: Keep reviews database awake
+# Free Supabase projects pause after 7 days without requests; a light read every 3 days keeps reviews online.
+on:
+  schedule:
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -m 30 "https://rnzdygazxasvojamcqwn.supabase.co/rest/v1/reviews?select=id&limit=1" \
+            -H "apikey: sb_publishable_ipXIhAMeBMVZxuMF-LIKSQ_nVBMOYOL" > /dev/null
