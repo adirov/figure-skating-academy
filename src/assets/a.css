@@ -381,6 +381,10 @@
 .sched--groups { margin-block: 10px 18px; }
 .sched--groups th small { display: block; color: var(--muted); font-size: .8rem; }
 .sched--groups td { white-space: normal; text-align: right; }
+.sched--groups .sd { margin: 0; }
+.sched--groups .sd + .sd { margin-top: 10px; }
+.sched--groups .sd b { display: block; font-weight: inherit; }
+.sched--groups .sd span { display: block; white-space: nowrap; }
 .logo .mark { width: 30px; height: 40px; }
 @media (max-width: 420px) { .sec--formats .formats-name { font-size: .56rem; letter-spacing: 0; } }
 .poster .poster-s { white-space: normal; }

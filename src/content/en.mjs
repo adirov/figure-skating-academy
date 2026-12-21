@@ -376,7 +376,7 @@ export default {
     items: [
       ['Children from zero and beginners', 'up to 4 children', 'For those stepping onto the ice for the first time or just starting. Lessons are play-based.', [['Saturday', '9:40–10:40<br>10:50–11:50'], ['Sunday', '9:40–10:40<br>10:50–11:50']], 'Ester Lankina'],
       ['Amateurs', 'up to 6 people', 'For amateurs of any age: from zero and for those who already skate.', [['Wednesday and Friday', '10:50–11:50']], 'Ester Lankina'],
-      ['Amateurs', 'up to 6 people', 'For amateurs of any age: from zero and for those who already skate.', [['Tuesday and Thursday', '12:00–13:00'], ['Sunday', '12:00–13:00']], 'Evgenia Dolgaleva'],
+      ['Amateurs', 'up to 6 people', 'For amateurs of any age: from zero and for those who already skate.', [['Tuesday and Thursday', '12:00–13:00']], 'Evgenia Dolgaleva'],
       ['Athletes', 'up to 6 people', 'Technique and edge work for competitive skaters.', [['Saturday and Sunday', '12:00–13:00']], 'Ester Lankina'],
     ],
     why: 'The mini-group format lets the coach stay focused on every student and keeps training safe.',
