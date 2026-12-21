@@ -22,6 +22,7 @@ export function pageList(t) {
     { path: 'guides/', kind: 'guides', title: t.guides.title, desc: t.guides.desc, name: t.guides.h1 },
     ...t.guides.items.map((g) => ({ path: `guides/${g.slug}/`, kind: 'guide', key: g.slug, title: g.title, desc: g.desc, name: g.name })),
     { path: 'contacts/', kind: 'contacts', title: t.contacts.title, desc: t.contacts.desc, name: t.contacts.h1 },
+    { path: 'reviews/moderation/', kind: 'moderation', title: t.lang === 'en' ? 'Review moderation' : 'Модерация отзывов', desc: '', name: t.lang === 'en' ? 'Moderation' : 'Модерация', minor: true },
     { path: 'privacy/', kind: 'privacy', title: t.privacy.title, desc: t.privacy.desc, name: t.privacy.h1, minor: true },
   ];
   return list;
@@ -132,13 +133,40 @@ export const bodies = {
     );
   },
   reviews(ctx) {
-    const { t } = ctx;
+    const { t, lang } = ctx;
     const R = t.reviews;
+    const F = R.form;
+    const api = site.reviewsApi;
+    const cfg = { url: api.url, key: api.key, lang, roles: R.roles, reply: R.reply, stars: R.stars, empty: R.empty, errs: F.errs, ok: F.ok, sending: F.sending, submit: F.submit, count: F.count };
+    const stars = [5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rating" value="${n}" id="rt-${n}"><label for="rt-${n}" title="${n}"><span class="vh">${n}</span></label>`).join('');
+    const form = `<form class="form form--review" data-revform novalidate>
+  <label class="fld"><span>${F.name}</span><input name="name" maxlength="60" autocomplete="given-name" placeholder="${esc(F.namePh)}" required><span class="fld-err" data-err="name" hidden>${F.errs.name}</span></label>
+  <label class="fld"><span>${F.program}</span><select name="program">${F.programOpts.map((o, i) => `<option value="${i ? esc(o) : ''}">${o}</option>`).join('')}</select></label>
+  <fieldset class="fld fld--days"><legend>${F.role}</legend><div>${Object.entries(R.roles).map(([k, v]) => `<label class="chip"><input type="radio" name="role" value="${k}"><span>${v}</span></label>`).join('')}</div><span class="fld-err" data-err="role" hidden>${F.errs.role}</span></fieldset>
+  <fieldset class="fld fld--w"><legend>${F.rating}</legend><div class="rate">${stars}</div><span class="fld-err" data-err="rating" hidden>${F.errs.rating}</span></fieldset>
+  <label class="fld fld--w"><span>${F.body}</span><textarea name="body" rows="6" maxlength="1500" placeholder="${esc(F.bodyPh)}" required></textarea><span class="form-hint" data-count></span><span class="fld-err" data-err="body" hidden>${F.errs.body}</span></label>
+  <label class="fld fld--w"><span>${F.phone}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required><span class="form-hint">${F.phoneHint}</span><span class="fld-err" data-err="phone" hidden>${F.errs.phone}</span></label>
+  <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <label class="check fld--w"><input type="checkbox" name="consent"><span>${F.consent}</span></label><span class="fld-err fld--w" data-err="consent" hidden>${F.errs.consent}</span>
+  <div class="form-act"><button class="btn btn--primary" type="submit"><span>${F.submit}</span>${L.arrow}</button><p class="form-hint">${F.rules}</p><p class="form-sent" data-status role="status" hidden></p></div>
+</form>`;
     return (
       L.pageHead(ctx, { h1: R.h1, lead: R.lead, trail: [['reviews/', R.h1]] }) +
-      sec('sec--reviews', `<div class="empty"><p><b>${R.empty}</b></p></div><div class="empty empty--ask"><h2>${R.askTitle}</h2><p>${R.ask}</p>${waBtn(ctx, t.cta.whatsapp, R.wa)}</div>`) +
+      sec('sec--reviews', `<div class="revs" data-reviews='${esc(JSON.stringify(cfg))}'><p class="revs-wait">${R.loading}</p><noscript><div class="empty"><p><b>${R.empty}</b></p></div></noscript></div>
+        <div class="split split--even revs-ask" id="write"><div><h2 class="sh-t">${R.askTitle}</h2><p class="sh-l">${R.ask}</p><p class="revs-wa">${R.waAlt} ${btn(ctx.wa(R.wa), t.cta.whatsapp, 'link')}</p></div><div class="formbox"><h2>${F.title}</h2>${form}</div></div>`) +
       L.ctaBand(ctx)
     );
+  },
+  moderation(ctx) {
+    const api = site.reviewsApi;
+    return `<section class="sec sec--mod"><div class="wrap"><h1 class="sh-t">Модерация отзывов</h1>
+<div class="mod" data-mod='${esc(JSON.stringify({ url: api.url }))}'>
+  <form class="mod-login form" data-modlogin><label class="fld"><span>Пароль модератора</span><input name="key" type="password" autocomplete="current-password" required></label><div class="form-act"><button class="btn btn--primary" type="submit"><span>Войти</span>${L.arrow}</button><p class="fld-err" data-moderr hidden></p></div></form>
+  <div data-modapp hidden>
+    <div class="mod-bar" role="tablist"><button type="button" data-f="pending" aria-selected="true">На проверке <b data-n="pending"></b></button><button type="button" data-f="approved" aria-selected="false">Опубликованы <b data-n="approved"></b></button><button type="button" data-f="rejected" aria-selected="false">Отклонены <b data-n="rejected"></b></button><button type="button" class="mod-out" data-out>Выйти</button></div>
+    <div class="mod-list" data-modlist></div>
+  </div>
+</div></div></section>`;
   },
   faq(ctx) {
     const { t } = ctx;

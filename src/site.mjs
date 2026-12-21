@@ -11,6 +11,9 @@ export const site = {
   email: 'lanest05@mail.ru',
   // Instagram address; the links appear once it is filled in.
   instagram: '',
+  // Reviews: Supabase project "figure-skating-academy". The key is the public (publishable) one:
+  // it can only read approved reviews. Sending goes through the submit-review function, moderation through review-admin.
+  reviewsApi: { url: 'https://rnzdygazxasvojamcqwn.supabase.co', key: 'sb_publishable_ipXIhAMeBMVZxuMF-LIKSQ_nVBMOYOL' },
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',
   street: { ru: 'ул. Нурлана Каппарова, 167/1', en: '167/1 Nurlan Kapparov Street' },
   // Photos for the slots (hero, coach2, coach3, training, rink, kids, adults, hall): 'photos/NAME' means
