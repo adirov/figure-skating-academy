@@ -98,6 +98,8 @@ write('index.html', go(`${dir}ru/`));
 }
 write('robots.txt', site.index ? `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 if (site.hosting) write('.htaccess', htaccess());
+// Proves ownership of the domain to Google Search Console; must stay on the site.
+if (site.hosting) write('google04795e42bb777053.html', 'google-site-verification: google04795e42bb777053.html');
 
 // Apache hosting (hoster.kz): one address (https, no www), real redirects, caching. Generated: do not edit on the server.
 function htaccess() {
