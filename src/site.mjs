@@ -1,6 +1,6 @@
 // Facts and settings shared by every page.
 // Own domain without https:// and www, e.g. 'example.kz'. Empty: only the GitHub Pages copy is built.
-const domain = process.env.DOMAIN || '';
+const domain = process.env.DOMAIN || 'fsacademy.kz';
 // HOSTING=1 builds the version for the domain: pages at /ru/ and /en/, open to search engines.
 const hosting = process.env.HOSTING === '1';
 if (hosting && !domain) throw new Error('HOSTING=1 needs a domain (src/site.mjs)');
