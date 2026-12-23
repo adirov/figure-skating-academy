@@ -26,7 +26,7 @@ export function homeA(ctx) {
   ${bg}${traces('heroA-tr')}
   <div class="wrap heroA-in">
     <p class="heroA-k">${H.kicker}</p>
-    <h1 class="heroA-h"><span><b>${H.h1a}</b></span><span><b>${H.h1b}</b></span>${H.script ? `<em class="heroA-s">${H.script}</em>` : ''}</h1>
+    <h1 class="heroA-h"><span><b>${H.h1a}</b></span> <span><b>${H.h1b}</b></span>${H.script ? `<em class="heroA-s">${H.script}</em>` : ''}</h1>
     <p class="heroA-l">${H.lead}</p>
     <div class="row">${waBtn(ctx, t.cta.trial, t.waText, 'invert')}${btn(ctx.href('prices/'), t.cta.prices, 'ghost-light')}</div>
     ${site.photos.hero ? `<figure class="heroA-m">${L.localImg(ctx, site.photos.hero, t.photoAlt.hero, false, '100vw')}</figure>` : ''}

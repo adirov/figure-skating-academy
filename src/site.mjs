@@ -65,6 +65,8 @@ export const site = {
   },
   year: 2026,
   published: '2026-12-06',
+  // Date of the last content change, for sitemap.xml.
+  updated: '2026-12-23',
   // Ice hours, used for structured data: [schema.org day, opens, closes]
   hours: [
     ['Monday', '07:00', '19:00'], ['Tuesday', '07:00', '18:00'], ['Wednesday', '07:00', '19:00'], ['Thursday', '07:00', '18:00'],
