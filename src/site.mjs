@@ -36,11 +36,11 @@ export const site = {
     adults: 'photos/adults',
     training: 'photos/athletes',
   },
-  // Photos under each program, by program slug.
+  // Photos under each program, by program slug: 3-4 best per program (Emil 23.12), one row.
   gallery: {
-    kids: ['photos/kids', 'photos/p6384', 'photos/p6415', 'photos/p6363', 'photos/p6108', 'photos/p6115', 'photos/p6487', 'photos/p6480', 'photos/p6011', 'photos/p6046'],
-    adults: ['photos/adults-2', 'photos/adults-3', 'photos/adults-4', 'photos/p6142', 'photos/p6172', 'photos/p6177', 'photos/p6185', 'photos/p6247', 'photos/p6500', 'photos/p7408', 'photos/p7309', 'photos/p6305', 'photos/p6134', 'photos/p5753'],
-    athletes: ['photos/athletes-2', 'photos/athletes-3', 'photos/p5814', 'photos/p5818', 'photos/p5879', 'photos/p5956', 'photos/p5977', 'photos/p6449', 'photos/p6523', 'photos/p6554', 'photos/p6463'],
+    kids: ['photos/kids', 'photos/p6415', 'photos/p6363', 'photos/p6487'],
+    adults: ['photos/adults-2', 'photos/p6142', 'photos/adults-3', 'photos/p6500'],
+    athletes: ['photos/athletes-2', 'photos/p5956', 'photos/p6449', 'photos/p6554'],
   },
   // Photo gallery page, by section.
   album: {
