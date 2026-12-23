@@ -224,7 +224,7 @@ function jsonLd(ctx, page) {
     url: base,
     telephone: site.phone,
     email: site.email,
-    image: `${site.url}${ctx.v.id}/assets/og.png`,
+    image: `${site.url}${ctx.v.dir}assets/og.png`,
     priceRange: '10000–160000 KZT',
     currenciesAccepted: 'KZT',
     paymentAccepted: lang === 'ru' ? 'Наличные, перевод Kaspi' : 'Cash, Kaspi transfer',
@@ -309,7 +309,7 @@ export function documentHtml(ctx, page, body) {
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.url}${v.id}/assets/og.png">
+<meta property="og:image" content="${site.url}${v.dir}assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

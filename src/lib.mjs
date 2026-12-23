@@ -31,10 +31,11 @@ export function makeCtx({ t, lang, v, path, pages }) {
     t, lang, v, path, pages,
     href: (to) => (up + to) || './',
     asset: (p) => `${up}../assets/${p}`,
-    shared: (p) => `${up}../../assets/${p}`,
+    shared: (p) => `${up}${v.dir ? '../../' : '../'}assets/${p}`,
     other: lang === 'ru' ? 'en' : 'ru',
     langHref: () => `${up}../${lang === 'ru' ? 'en' : 'ru'}/${path}`,
-    abs: (l, p) => `${site.url}${v.id}/${l}/${p}`,
+    // The GitHub Pages copy points search engines to the domain once there is one.
+    abs: (l, p) => `${site.domain ? `https://${site.domain}/` : site.url + v.dir}${l}/${p}`,
     wa: (text) => waLink(text || t.waText),
   };
   return ctx;
