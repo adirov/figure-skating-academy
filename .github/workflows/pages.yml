@@ -19,9 +19,6 @@ jobs:
         with:
           node-version: 22
       - run: node build.mjs
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -34,6 +31,19 @@ jobs:
           git add -A
           git commit -qm "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gh-pages
+      # The version for the own domain goes to the "hoster" branch; the hosting (Plesk Git) takes it from there.
+      - name: Push domain build to hoster
+        run: |
+          DOMAIN=$(node -e "import('./src/site.mjs').then((m) => console.log(m.site.domain))")
+          if [ -z "$DOMAIN" ]; then echo "No domain yet"; exit 0; fi
+          HOSTING=1 node build.mjs
+          cd dist
+          git init -q -b hoster
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Publish ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hoster
   # Used when Pages source is set to "GitHub Actions"; harmless otherwise.
   deploy:
     needs: publish

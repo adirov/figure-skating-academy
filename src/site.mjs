@@ -1,9 +1,17 @@
 // Facts and settings shared by every page.
+// Own domain without https:// and www, e.g. 'example.kz'. Empty: only the GitHub Pages copy is built.
+const domain = process.env.DOMAIN || 'fsacademy.kz';
+// HOSTING=1 builds the version for the domain: pages at /ru/ and /en/, open to search engines.
+const hosting = process.env.HOSTING === '1';
+if (hosting && !domain) throw new Error('HOSTING=1 needs a domain (src/site.mjs)');
+
 export const site = {
-  // Public address of the site. Change when the domain is connected.
-  url: (process.env.SITE_URL || '').replace(/\/?$/, '/').replace(/^\/$/, '') || 'https://adirov.github.io/figure-skating-academy/',
-  // While design variants are being compared, pages stay out of search results.
-  index: process.env.ALLOW_INDEXING === '1',
+  domain,
+  hosting,
+  // Address of this build.
+  url: hosting ? `https://${domain}/` : 'https://adirov.github.io/figure-skating-academy/',
+  // Only the domain is open to search engines; the GitHub Pages copy never is.
+  index: hosting,
   name: 'Almaty Figure Skating Academy',
   whatsapp: '77078606124',
   phone: '+77078606124',
@@ -65,5 +73,6 @@ export const site = {
 };
 
 export const variants = [
-  { id: 'a', name: 'Bordeaux', theme: '#5B0015' },
+  // dir: folder of the pages. The domain serves them from the root.
+  { id: 'a', dir: hosting ? '' : 'a/', name: 'Bordeaux', theme: '#5B0015' },
 ];
