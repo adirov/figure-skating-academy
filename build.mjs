@@ -98,6 +98,8 @@ write('index.html', go(`${dir}ru/`));
 }
 write('robots.txt', site.index ? `User-agent: *\nAllow: /\nSitemap: ${site.url}sitemap.xml\n` : 'User-agent: *\nAllow: /\n');
 if (site.hosting) write('.htaccess', htaccess());
+// Public IndexNow key: lets us tell Bing and Yandex about changed pages without an account there.
+if (site.hosting) write('bb58713435b79a01da30489ca9076c63.txt', 'bb58713435b79a01da30489ca9076c63');
 // Proves ownership of the domain to Google Search Console; must stay on the site.
 if (site.hosting) write('google04795e42bb777053.html', 'google-site-verification: google04795e42bb777053.html');
 
