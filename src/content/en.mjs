@@ -182,7 +182,7 @@ export default {
   ],
   programs: {
     title: 'Programs: figure skating lessons in Almaty',
-    desc: 'Figure skating for children from 3, adult beginners, amateurs and athletes, plus off-ice conditioning, stretching and choreography. One-to-one, in pairs or in a mini-group.',
+    desc: 'Figure skating for children from 3, adult beginners, amateurs and athletes, plus off-ice conditioning and stretching. One-to-one, in pairs or in a mini-group.',
     h1: 'Programs',
     lead: 'Lessons are held one-to-one, in pairs or in a mini-group and last one hour. Every program can start with a trial lesson.',
     items: {
@@ -300,7 +300,7 @@ export default {
   },
   schedule: {
     title: 'Schedule and rink: figure skating at Sunkar, Almaty',
-    desc: 'When and where Almaty Figure Skating Academy trains: Sunkar ice rink, 167/1 Nurlan Kapparov Street, Almaty. Private lesson times are agreed individually; groups follow a fixed schedule.',
+    desc: 'Lesson schedule at Sunkar ice rink, 167/1 Nurlan Kapparov Street, Almaty. Private lessons at a time agreed with you, groups on a fixed schedule.',
     h1: 'Schedule and rink',
     lead: 'Choose a lesson format to see the schedule.',
     tabs: ['Private lessons', 'Group lessons'],
@@ -324,7 +324,7 @@ export default {
     bring: ['Thermal base layer', 'Comfortable sportswear', 'Fleece or warm top', 'Vest', 'Gloves', 'Headband or hat', 'Warm but thin socks', 'Skates (can be rented)'],
   },
   coach: {
-    title: 'Figure skating coaches in Almaty: Almaty Figure Skating Academy',
+    title: 'Figure skating coaches in Almaty',
     desc: 'Coaches of Almaty Figure Skating Academy: founder and head coach Ester Lankina and Master coach Evgenia Dolgaleva, Master of Sport, two-time champion of Kazakhstan.',
     h1: 'Coaches',
     pageLead: 'The academy has two coach categories: Elite coach and Master coach. Lesson rates depend on the category.',
@@ -370,7 +370,7 @@ export default {
   },
   groups: {
     title: 'Figure skating group enrolment in Almaty',
-    desc: 'Mini-groups at Almaty Figure Skating Academy at Sunkar rink: children from zero and beginners (up to 4), amateurs of any age and athletes (up to 6). Group schedule.',
+    desc: 'Figure skating mini-groups at Sunkar rink in Almaty: children from zero (up to 4), amateurs of any age and athletes (up to 6). Group schedule.',
     h1: 'Group enrolment',
     lead: 'Groups follow a fixed schedule. Days and times for each group are below.',
     items: [
@@ -390,7 +390,7 @@ export default {
   },
   invite: {
     title: 'Masterclasses, intensives and events on ice in Almaty',
-    desc: 'Ester Lankina gives masterclasses and intensives at the invitation of schools and coaches, and organises corporate events, birthdays and masterclasses for friends on ice in Almaty.',
+    desc: 'Ester Lankina gives masterclasses and intensives for schools and coaches, and runs corporate events, birthdays and private masterclasses on ice in Almaty.',
     h1: 'Masterclasses and events',
     lead: 'You can invite Ester Lankina to give a masterclass or an intensive, or have an event on ice organised for your group.',
     items: [
@@ -418,7 +418,7 @@ export default {
     wa: 'Hello! Please let me know when the next intensive or camp takes place.',
   },
   reviews: {
-    title: 'Reviews of Almaty Figure Skating Academy',
+    title: 'Reviews of figure skating lessons in Almaty',
     desc: 'Reviews from students and parents about figure skating lessons at Almaty Figure Skating Academy. We publish only genuine reviews after checking them.',
     h1: 'Reviews',
     lead: 'Reviews from students and parents. We read every review and publish it after checking.',
@@ -489,7 +489,7 @@ export default {
     homeCount: 5,
   },
   contacts: {
-    title: 'Contacts and booking: Almaty Figure Skating Academy',
+    title: 'Book figure skating lessons in Almaty: contacts and rink',
     desc: 'Book figure skating lessons in Almaty: WhatsApp and phone +7 707 860 61 24. Sunkar ice rink, 167/1 Nurlan Kapparov Street. We reply on weekdays from 8:00 to 19:00.',
     h1: 'Contacts',
     lead: 'WhatsApp is the most convenient way to reach us. Fill in the form and the message will be composed automatically: you only need to press Send in the messenger.',

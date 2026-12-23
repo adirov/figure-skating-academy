@@ -224,7 +224,8 @@ function jsonLd(ctx, page) {
     url: base,
     telephone: site.phone,
     email: site.email,
-    image: `${site.url}${ctx.v.dir}assets/og.png`,
+    logo: `${site.url}${ctx.v.dir}assets/icon-512.png`,
+    image: [`${site.url}${ctx.v.dir}assets/og.png`, `${site.url}assets/${site.photos.hero}-1600.jpg`],
     priceRange: '10000–160000 KZT',
     currenciesAccepted: 'KZT',
     paymentAccepted: lang === 'ru' ? 'Наличные, перевод Kaspi' : 'Cash, Kaspi transfer',
@@ -318,6 +319,8 @@ export function documentHtml(ctx, page, body) {
 <meta name="theme-color" content="${v.theme}">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="${ctx.asset('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${ctx.asset('icon-192.png')}" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="${ctx.asset('icon-180.png')}">
 ${fonts}
 <link rel="stylesheet" href="${ctx.asset('site.css')}?v=${ctx.ver}">
 ${jsonLd(ctx, page)}
