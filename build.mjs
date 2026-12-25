@@ -7,6 +7,7 @@ import en from './src/content/en.mjs';
 import { makeCtx, plain } from './src/lib.mjs';
 import { pageList, bodies, documentHtml } from './src/pages.mjs';
 import { homes } from './src/home.mjs';
+import { coachesText, coachesPath } from './src/coaches.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const out = path.join(root, 'dist');
@@ -90,6 +91,9 @@ ${P.formats.map((r) => `- ${r.name} (${r.sub}): ${m(c.rows[r.id][0])} за за�
 
 ## Вопросы и ответы
 ${t.faq.items.map(([q, a]) => `- ${q} ${plain(t, a)}`).join('\n')}
+
+## Работа тренером (вакансия)
+${(() => { const c = coachesText('ru'); return `${c.lead}\n${c.faq.map(([q, a]) => `- ${q} ${a}`).join('\n')}\n- Страница вакансии: ${u}ru/${coachesPath}`; })()}
 
 ## Страницы
 ${pageList(t).filter((p) => !p.minor).map((p) => `- [${p.name || t.common.home}](${u}ru/${p.path}): ${p.desc}`).join('\n')}

@@ -4,12 +4,12 @@ import * as L from './lib.mjs';
 
 const T = {
   ru: {
-    title: 'Работа тренером по фигурному катанию в Алматы',
-    desc: 'Almaty Figure Skating Academy ищет тренеров: от КМС, опыт от 3 лет. Свободный график, оплата выше рынка. Отклик в WhatsApp.',
+    title: 'Вакансия тренера по фигурному катанию в Алматы',
+    desc: 'Работа тренером по фигурному катанию в Алматы: академия ищет тренеров от КМС с опытом от 3 лет. График по договорённости, оплата выше рынка. Отклик в WhatsApp.',
     name: 'Для тренеров',
-    kicker: 'Вакансия',
-    h1: 'Для тренеров',
-    lead: 'Академия растёт, и мы приглашаем в команду тренеров по фигурному катанию. Работайте в удобном графике и получайте больше, чем в других школах.',
+    kicker: 'Для тренеров · вакансия',
+    h1: 'Работа тренером по фигурному катанию',
+    lead: 'Almaty Figure Skating Academy растёт и приглашает в команду тренеров по фигурному катанию в Алматы. Работайте в удобном графике и получайте больше, чем в других школах.',
     heroCta: 'Откликнуться',
     heroAlt: 'Тренер академии на льду с учеником',
     reqKicker: 'Требования',
@@ -42,18 +42,28 @@ const T = {
       ['Расскажите о себе', 'Спортивное звание, тренерский стаж, где работали и с какими учениками.'],
       ['Познакомимся', 'Обсудим удобный график и условия работы.'],
     ],
+    faqKicker: 'Вопросы',
+    faqTitle: 'Вопросы о работе тренером',
+    faq: [
+      ['Какие требования к тренеру по фигурному катанию?', 'Спортивная квалификация от КМС, тренерский опыт от 3 лет, клиентоориентированность, презентабельный внешний вид, пунктуальность и ответственность.'],
+      ['Какой график работы?', 'График по договорённости: вы сами выбираете дни и часы, в которые готовы проводить тренировки.'],
+      ['Какая оплата у тренера?', 'Оплата выше рынка, больше, чем в других школах фигурного катания. Конкретные условия обсуждаем при знакомстве.'],
+      ['Где проходят тренировки?', `На крытом катке Сункар (филиал MegaIce) в Алматы, ${site.street.ru}.`],
+      ['С какими учениками предстоит работать?', 'С детьми от 3 лет, подростками, взрослыми любителями любого возраста и действующими спортсменами: индивидуально, вдвоём и в мини-группах до 4–6 человек.'],
+      ['Как откликнуться на вакансию?', `Напишите в WhatsApp ${site.phoneText}: укажите спортивное звание, тренерский стаж и где работали. Мы ответим и договоримся о встрече.`],
+    ],
     ctaTitle: 'Хотите работать с нами?',
     ctaLead: 'Напишите нам в WhatsApp: ответим и договоримся о встрече.',
     cta: 'Написать в WhatsApp',
     wa: 'Здравствуйте! Я тренер по фигурному катанию и хочу работать в академии. Звание: … Тренерский стаж: … лет.',
   },
   en: {
-    title: 'Figure skating coach jobs in Almaty',
-    desc: 'Almaty Figure Skating Academy is hiring coaches: CMS level and above, 3+ years of experience. Flexible schedule, above-market pay. Apply on WhatsApp.',
+    title: 'Figure skating coach job in Almaty',
+    desc: 'Figure skating coach vacancy in Almaty: the academy is hiring coaches of CMS level and above with 3+ years of experience. Schedule by agreement, above-market pay. Apply on WhatsApp.',
     name: 'For coaches',
-    kicker: 'We are hiring',
-    h1: 'For coaches',
-    lead: 'The academy is growing, and we are inviting figure skating coaches to join the team. Work on your own schedule and earn more than at other schools.',
+    kicker: 'For coaches · vacancy',
+    h1: 'Figure skating coach job',
+    lead: 'Almaty Figure Skating Academy is growing and invites figure skating coaches in Almaty to join the team. Work on your own schedule and earn more than at other schools.',
     heroCta: 'Apply',
     heroAlt: 'Academy coach on the ice with a student',
     reqKicker: 'Requirements',
@@ -86,6 +96,16 @@ const T = {
       ['Tell us about yourself', 'Sports title, coaching experience, where you worked and with which students.'],
       ['Let’s meet', 'We will discuss a convenient schedule and the terms.'],
     ],
+    faqKicker: 'Questions',
+    faqTitle: 'Questions about the coach job',
+    faq: [
+      ['What are the requirements for a figure skating coach?', 'CMS level (Candidate Master of Sport) or higher, 3+ years of coaching experience, client focus, presentable appearance, punctuality and responsibility.'],
+      ['What is the schedule?', 'Schedule by agreement: you choose the days and hours when you are ready to coach.'],
+      ['What is the pay?', 'Above-market pay, more than at other figure skating schools. We discuss the exact terms when we meet.'],
+      ['Where do sessions take place?', `At the Sunkar indoor rink (a MegaIce branch) in Almaty, ${site.street.en}.`],
+      ['Who are the students?', 'Children from 3, teenagers, adult amateurs of any age and competitive athletes: private lessons, lessons for two and small groups of 4–6.'],
+      ['How do I apply?', `Message us on WhatsApp ${site.phoneText} with your sports title, coaching experience and previous workplaces. We will reply and arrange a meeting.`],
+    ],
     ctaTitle: 'Would you like to work with us?',
     ctaLead: 'Message us on WhatsApp: we will reply and arrange a meeting.',
     cta: 'Message on WhatsApp',
@@ -94,6 +114,37 @@ const T = {
 };
 
 export const coachesPath = 'for-coaches/';
+export const coachesText = (lang) => T[lang];
+// Date the vacancy was published (JobPosting.datePosted).
+export const coachesPosted = '2026-12-25';
+
+// Structured data for Google job search: a JobPosting plus the page's own FAQ.
+export function coachesLd(ctx, pageUrl) {
+  const c = T[ctx.lang];
+  const ru = ctx.lang === 'ru';
+  const html = `<p>${c.lead}</p><h3>${c.reqTitle}</h3><ul>${c.req.map(([h, p]) => `<li><b>${h}.</b> ${p}</li>`).join('')}</ul><h3>${c.offerTitle}</h3><ul>${c.offer.map(([h, p]) => `<li><b>${h}.</b> ${p}</li>`).join('')}</ul><p>${c.how.map(([h]) => h).join('. ')}.</p>`;
+  return [
+    {
+      '@type': 'JobPosting',
+      '@id': pageUrl + '#job',
+      title: ru ? 'Тренер по фигурному катанию' : 'Figure skating coach',
+      description: html,
+      datePosted: coachesPosted,
+      employmentType: ['FULL_TIME', 'PART_TIME'],
+      hiringOrganization: { '@type': 'Organization', name: site.name, sameAs: `https://${site.domain}/`, logo: `${site.url}${ctx.v.dir}assets/icon-512.png` },
+      jobLocation: { '@type': 'Place', name: ru ? 'Каток Сункар' : 'Sunkar rink', address: { '@type': 'PostalAddress', streetAddress: site.street[ctx.lang], addressLocality: ru ? 'Алматы' : 'Almaty', addressRegion: ru ? 'Алматы' : 'Almaty', addressCountry: 'KZ' } },
+      experienceRequirements: { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: 36 },
+      qualifications: c.req.map(([h]) => h).join('; '),
+      responsibilities: ru ? 'Индивидуальные и групповые тренировки по фигурному катанию для детей, подростков, взрослых любителей и спортсменов.' : 'Private and group figure skating lessons for children, teenagers, adult amateurs and athletes.',
+      jobBenefits: c.offer.map(([h, p]) => `${h}: ${p}`).join(' '),
+      occupationalCategory: '27-2022.00 Coaches and Scouts',
+      industry: ru ? 'Спорт, фигурное катание' : 'Sports, figure skating',
+      directApply: false,
+      url: pageUrl,
+    },
+    { '@type': 'FAQPage', '@id': pageUrl + '#faq', mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ];
+}
 
 // Page entry for pageList.
 export const coachesPage = (lang) => ({ path: coachesPath, kind: 'coaches', title: T[lang].title, desc: T[lang].desc, name: T[lang].name });
@@ -123,6 +174,7 @@ export function coachesBody(ctx) {
     `<section class="sec jb-how"><div class="wrap">${L.secHead(c.howKicker, c.howTitle)}
       <ol class="steps">${c.how.map(([h, p], i) => `<li class="step"><span class="step-n">${num(i)}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
     </div></section>` +
+    `<section class="sec sec--tint jb-faq"><div class="wrap">${L.secHead(c.faqKicker, c.faqTitle)}${L.faqList(ctx, c.faq)}</div></section>` +
     `<section class="cta"><div class="wrap cta-in">${L.traces('cta-traces')}<div class="cta-b"><h2>${c.ctaTitle}</h2><p>${c.ctaLead}</p></div><div class="cta-act">${wa(c.cta, 'invert')}<a class="cta-tel" href="tel:${site.phone}">${site.phoneText}</a><p class="cta-h">${ctx.t.common.replyHours}</p></div></div></section>`
   );
 }
