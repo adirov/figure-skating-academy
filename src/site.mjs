@@ -47,7 +47,7 @@ export const site = {
   // Photo gallery page, by section.
   album: {
     kids: ['photos/p6011', 'photos/kids', 'photos/p6384', 'photos/p6415', 'photos/p6046', 'photos/p6363', 'photos/p6108', 'photos/p6115', 'photos/p6487', 'photos/p6394', 'photos/p6480', 'photos/kids-2'],
-    amateurs: ['photos/p5753', 'photos/adults-2', 'photos/p6142', 'photos/p6172', 'photos/p6134', 'photos/p6177', 'photos/p6185', 'photos/p7309', 'photos/p5741', 'photos/p6247', 'photos/adults-4', 'photos/p6305', 'photos/p7327', 'photos/p5689', 'photos/p6500', 'photos/p7408', 'photos/p7355', 'photos/p7437', 'photos/p6498', 'photos/p6129', 'photos/adults', 'photos/p7299'],
+    amateurs: ['photos/p5753', 'photos/adults-2', 'photos/p6142', 'photos/p6172', 'photos/p6134', 'photos/p6177', 'photos/p6185', 'photos/p7309', 'photos/p5741', 'photos/p6247', 'photos/adults-4', 'photos/p6305', 'photos/p7327', 'photos/p5689', 'photos/p6500', 'photos/p7408', 'photos/p7355', 'photos/p7437', 'photos/p6498', 'photos/p6129', 'photos/adults'],
     athletes: ['photos/athletes', 'photos/p5814', 'photos/p5818', 'photos/p5902', 'photos/athletes-2', 'photos/p5956', 'photos/p6449', 'photos/p5977', 'photos/p6571', 'photos/p6523', 'photos/p6554', 'photos/athletes-3', 'photos/p6463', 'photos/p5879'],
     details: ['photos/adults-3', 'photos/p5945', 'photos/p7725', 'photos/p6204', 'photos/p5716', 'photos/p6318', 'photos/p7335', 'photos/p7787'],
   },
@@ -56,12 +56,12 @@ export const site = {
   groupPhotos: ['photos/p6367', 'photos/p6137', 'photos/p6327', 'photos/p6945'],
   // Home "Академия в кадрах": Ester's 6 picks 16.12; p5691 and p6134 are landscape (wide cells)
   frames: ['photos/p6049', 'photos/p5691', 'photos/p5865', 'photos/p7583', 'photos/p6134', 'photos/p6307'],
-  wide: ['photos/p5691', 'photos/p6011', 'photos/p6046', 'photos/p6394', 'photos/p6129', 'photos/p6134', 'photos/p5689', 'photos/p5741', 'photos/p5753', 'photos/p7299', 'photos/p5902', 'photos/p6571', 'photos/p6995', 'photos/kids-2', 'photos/rink'],
+  wide: ['photos/p5691', 'photos/p6011', 'photos/p6046', 'photos/p6394', 'photos/p6129', 'photos/p6134', 'photos/p5689', 'photos/p5741', 'photos/p5753', 'photos/p5902', 'photos/p6571', 'photos/p6995', 'photos/kids-2', 'photos/rink'],
   // Short photo rows on other pages.
   strip: {
     home: ['photos/p6384', 'photos/p5814', 'photos/p6177', 'photos/p6415', 'photos/p7004', 'photos/p6142', 'photos/p5945', 'photos/p7309'],
     groups: ['photos/p6394', 'photos/p6046', 'photos/p5741', 'photos/p6134'],
-    invite: ['photos/p6488', 'photos/p7309', 'photos/p7299'],
+    invite: ['photos/p6488', 'photos/p7309'],
     events: ['photos/p5689', 'photos/p6500', 'photos/p7437'],
     programs: ['photos/kids', 'photos/adults-2', 'photos/athletes-2', 'photos/p6523'],
   },

@@ -32,7 +32,7 @@ const T = {
     placeKicker: 'Об академии',
     placeTitle: 'Где и с кем предстоит работать',
     place: [
-      ['Каток', `Крытый каток Сункар, ${site.street.ru}. Тренировки круглый год.`],
+      ['Каток', `Крытый каток Сункар, ${site.street.ru}.`],
       ['Ученики', 'Дети от 3 лет, подростки, взрослые любители любого возраста и действующие спортсмены.'],
       ['Форматы', 'Индивидуальные тренировки, занятия вдвоём и мини-группы: до 4 детей в группе начинающих, до 6 человек в остальных.'],
     ],
@@ -76,7 +76,7 @@ const T = {
     placeKicker: 'About the academy',
     placeTitle: 'Where and with whom you will work',
     place: [
-      ['Rink', `Sunkar indoor rink, ${site.street.en}. Training all year round.`],
+      ['Rink', `Sunkar indoor rink, ${site.street.en}.`],
       ['Students', 'Children from 3, teenagers, adult amateurs of any age and competitive athletes.'],
       ['Formats', 'Private lessons, lessons for two and small groups: up to 4 children in the beginners group, up to 6 people in the others.'],
     ],

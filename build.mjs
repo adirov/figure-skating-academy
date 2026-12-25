@@ -63,13 +63,13 @@ function llms(v) {
 > ${t.brandRu}. ${t.footer.about} Работает с 2020 года. Основатель и главный тренер: ${t.coach.name}.
 
 ## Главное
-- Город: Алматы, Казахстан, ${t.district}. Крытый каток Сункар (филиал MegaIce), ${site.street.ru}. Тренировки круглый год.
+- Город: Алматы, Казахстан, ${t.district}. Крытый каток Сункар (филиал MegaIce), ${site.street.ru}.
 - Форматы: индивидуально, вдвоём и мини-группы. В группе начинающих не более 4 детей, в остальных группах до 6 человек. Тренировка длится 1 час.
 - Возраст: дети от 3 лет, подростки, взрослые любители без ограничений по возрасту, действующие спортсмены.
 - Тренеры: ${P.coaches.map((c) => `${c.tier.toLowerCase()} ${c.name}`).join(', ')}. Стоимость зависит от категории тренера.
 - Запись: WhatsApp и телефон ${site.phoneText}. Ответ по будням с 8:00 до 19:00. Предоплата не требуется.
 - Языки сайта: русский и английский.
-- Сведения и цены обновлены: ${site.updated}.
+- Сведения и стоимость обновлены: ${site.updated}.
 
 ## Тренеры
 - ${t.coach.name}, ${t.coach.role.toLowerCase()}, ${t.coach.tier.toLowerCase()}. ${t.coach.lead} Тренирует детей от 3 лет, взрослых и спортсменов.
@@ -135,6 +135,8 @@ RewriteCond %{HTTP_HOST} ^www\\.${host}$ [NC]
 RewriteRule ^ https://${site.domain}%{REQUEST_URI} [R=301,L]
 # Addresses of the GitHub Pages copy.
 RewriteRule ^a/(.*)$ /$1 [R=301,L]
+# Removed guide.
+RewriteRule ^(ru|en)/guides/teach-child-to-skate/?$ /$1/programs/kids/ [R=301,L]
 # Addresses without a language go to the Russian page when it exists.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
