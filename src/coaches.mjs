@@ -109,15 +109,12 @@ export function coachesBody(ctx) {
     `<style>${CSS}</style>` +
     `<section class="sec jb-top"><div class="wrap jb-top-in">
       <figure class="ph ph--img jb-ph">${L.localImg(ctx, 'photos/p6142', c.heroAlt, true, '(max-width: 900px) 100vw, 45vw')}</figure>
-      <div class="jb-top-b">
-        <div class="row">${wa(c.heroCta)}<a class="btn btn--ghost" href="#jb-req"><span>${c.reqTitle}</span>${L.arrow}</a></div>
-        <p class="jb-top-h">${ctx.t.common.replyHours}</p>
+      <div class="jb-top-b" id="jb-req">${L.secHead(c.reqKicker, c.reqTitle, c.reqLead)}
+        <ol class="jb-list">${c.req.map(([h, p], i) => `<li><span class="jb-n">${num(i)}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
+        <div class="row">${wa(c.heroCta)}<a class="btn btn--ghost" href="#jb-offer"><span>${c.offerTitle}</span>${L.arrow}</a></div>
       </div>
     </div></section>` +
-    `<section class="sec jb-req" id="jb-req"><div class="wrap">${L.secHead(c.reqKicker, c.reqTitle, c.reqLead)}
-      <ol class="jb-list">${c.req.map(([h, p], i) => `<li><span class="jb-n">${num(i)}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-    </div></section>` +
-    `<section class="sec jb-offer"><div class="wrap">${L.secHead(c.offerKicker, c.offerTitle)}
+    `<section class="sec jb-offer" id="jb-offer"><div class="wrap">${L.secHead(c.offerKicker, c.offerTitle)}
       <ul class="jb-cards">${c.offer.map(([h, p], i) => `<li><span class="jb-n">${num(i)}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
     </div>${L.traces('jb-traces')}</section>` +
     `<section class="sec sec--tint jb-place"><div class="wrap">${L.secHead(c.placeKicker, c.placeTitle)}
@@ -133,16 +130,18 @@ export function coachesBody(ctx) {
 
 // Page styles live here (not in a.css) so the domain build stays byte-for-byte unchanged.
 const CSS = `
-.jb-top { padding-bottom: 0; }
 .k-coaches .sbar { display: none !important; }
-.jb-top-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.jb-top-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .jb-ph { aspect-ratio: 2 / 3; }
 .jb-ph img { width: 100%; height: 100%; object-fit: contain; }
-.jb-top-b { display: grid; gap: clamp(22px, 3vw, 34px); justify-items: start; }
+.jb-top-b { display: grid; gap: clamp(20px, 2.6vw, 30px); }
+.jb-top-b .sh { margin-bottom: 0; }
 .jb-top-h { font-size: .9rem; color: var(--muted); }
 .jb-n { font: 300 1.5rem/1 var(--f-display); color: var(--bordeaux); }
-.jb-list { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(20px, 3vw, 44px); }
-.jb-list li { display: grid; gap: 12px; align-content: start; padding: 24px 0 30px; border-top: 1px solid var(--line-strong); }
+.jb-list { display: grid; border-top: 1px solid var(--line-strong); }
+.jb-list li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.jb-list h3 { margin-bottom: 4px; overflow-wrap: anywhere; hyphens: auto; }
+.jb-top-in > *, .jb-list li > div { min-width: 0; }
 .jb-list h3, .jb-cards h3 { font: var(--h3); text-transform: var(--h3-tt); letter-spacing: var(--h3-ls); }
 .jb-list p { color: var(--muted); font-size: .97rem; }
 .jb-offer { position: relative; overflow: hidden; background: var(--bordeaux); color: var(--ivory); }
@@ -154,9 +153,8 @@ const CSS = `
 .jb-cards .jb-n { color: var(--sky); }
 .jb-cards p { color: rgba(245, 241, 234, .82); }
 .jb-place .rules { margin-bottom: clamp(28px, 4vw, 44px); }
-@media (max-width: 1000px) { .jb-list { grid-template-columns: 1fr 1fr; } .jb-cards { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .jb-cards { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .jb-top-in { grid-template-columns: 1fr; } .jb-ph { width: min(100%, 460px); } }
 @media (max-width: 560px) {
-  .jb-list { grid-template-columns: 1fr; }
 }
 `;
