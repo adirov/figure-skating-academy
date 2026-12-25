@@ -98,7 +98,7 @@ export function footer(ctx) {
       <a class="logo" href="${ctx.href('')}">${mark()}<span class="logo-t"><span class="logo-2">Figure Skating</span><span class="logo-3">Academy</span></span></a>
       <p>${t.footer.about}</p>
     </div>
-    <nav class="ft-nav" aria-label="${t.footer.nav}"><p class="ft-h">${t.footer.nav}</p><ul>${all.map(([s, l]) => `<li><a href="${ctx.href(s + '/')}">${l}</a></li>`).join('')}</ul></nav>
+    <nav class="ft-nav" aria-label="${t.footer.nav}"><p class="ft-h">${t.footer.nav}</p><ul>${all.map(([s, l]) => `<li><a href="${ctx.href(s + '/')}">${l}</a></li>`).join('')}${site.hosting ? '' : `<li><a href="${ctx.href('for-coaches/')}">${t.lang === 'en' ? 'For coaches' : 'Для тренеров'}</a></li>`}</ul></nav>
     <div class="ft-contact"><p class="ft-h">${t.footer.contact}</p>
       <ul>
         <li><a href="${esc(ctx.wa())}" target="_blank" rel="noopener">WhatsApp</a></li>
