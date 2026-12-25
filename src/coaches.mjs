@@ -13,7 +13,6 @@ const T = {
     lead: 'Академия растёт, и мы приглашаем в команду тренеров по фигурному катанию. Работайте в удобном графике и получайте больше, чем в других школах.',
     heroCta: 'Откликнуться',
     heroAlt: 'Тренер академии на льду с учеником',
-    facts: [['от КМС', 'спортивная квалификация'], ['от 3 лет', 'тренерского опыта'], ['выше рынка', 'оплата тренера']],
     reqKicker: 'Требования',
     reqTitle: 'Кого мы ищем',
     reqLead: 'Нам важны не только спортивные достижения, но и то, как тренер работает с людьми.',
@@ -58,7 +57,6 @@ const T = {
     lead: 'The academy is growing, and we are inviting figure skating coaches to join the team. Work on your own schedule and earn more than at other schools.',
     heroCta: 'Apply',
     heroAlt: 'Academy coach on the ice with a student',
-    facts: [['CMS+', 'sports qualification'], ['3+ years', 'of coaching'], ['above market', 'coach pay']],
     reqKicker: 'Requirements',
     reqTitle: 'Who we are looking for',
     reqLead: 'Sporting achievements matter, and so does the way a coach works with people.',
@@ -112,9 +110,8 @@ export function coachesBody(ctx) {
     `<section class="sec jb-top"><div class="wrap jb-top-in">
       <figure class="ph ph--img jb-ph">${L.localImg(ctx, 'photos/p6142', c.heroAlt, true, '(max-width: 900px) 100vw, 45vw')}</figure>
       <div class="jb-top-b">
-        <ul class="jb-facts">${c.facts.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul>
-        <p class="jb-top-l">${c.offer.map(([h]) => h).join(' · ')}</p>
         <div class="row">${wa(c.heroCta)}<a class="btn btn--ghost" href="#jb-req"><span>${c.reqTitle}</span>${L.arrow}</a></div>
+        <p class="jb-top-h">${ctx.t.common.replyHours}</p>
       </div>
     </div></section>` +
     `<section class="sec jb-req" id="jb-req"><div class="wrap">${L.secHead(c.reqKicker, c.reqTitle, c.reqLead)}
@@ -138,16 +135,11 @@ export function coachesBody(ctx) {
 const CSS = `
 .jb-top { padding-bottom: 0; }
 .k-coaches .sbar { display: none !important; }
-.jb-top-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.jb-ph { aspect-ratio: 4 / 5; }
-.jb-ph img { width: 100%; height: 100%; object-fit: cover; }
-.jb-top-b { display: grid; gap: clamp(22px, 3vw, 34px); }
-.jb-facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
-.jb-facts li { display: grid; gap: 6px; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); }
-.jb-facts li + li { padding-left: 16px; border-left: 1px solid var(--line); }
-.jb-facts b { font: 600 clamp(1.25rem, 2.4vw, 2rem)/1.1 var(--f-display); color: var(--bordeaux); text-transform: uppercase; letter-spacing: .02em; }
-.jb-facts span { font-size: .9rem; color: var(--muted); }
-.jb-top-l { font: 500 clamp(1.05rem, 1.6vw, 1.3rem)/1.5 var(--f-display); padding-left: 18px; border-left: 3px solid var(--sky); }
+.jb-top-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.jb-ph { aspect-ratio: 2 / 3; }
+.jb-ph img { width: 100%; height: 100%; object-fit: contain; }
+.jb-top-b { display: grid; gap: clamp(22px, 3vw, 34px); justify-items: start; }
+.jb-top-h { font-size: .9rem; color: var(--muted); }
 .jb-n { font: 300 1.5rem/1 var(--f-display); color: var(--bordeaux); }
 .jb-list { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(20px, 3vw, 44px); }
 .jb-list li { display: grid; gap: 12px; align-content: start; padding: 24px 0 30px; border-top: 1px solid var(--line-strong); }
@@ -163,10 +155,8 @@ const CSS = `
 .jb-cards p { color: rgba(245, 241, 234, .82); }
 .jb-place .rules { margin-bottom: clamp(28px, 4vw, 44px); }
 @media (max-width: 1000px) { .jb-list { grid-template-columns: 1fr 1fr; } .jb-cards { grid-template-columns: 1fr; } }
-@media (max-width: 900px) { .jb-top-in { grid-template-columns: 1fr; } .jb-ph { aspect-ratio: 4 / 3; } }
+@media (max-width: 900px) { .jb-top-in { grid-template-columns: 1fr; } .jb-ph { width: min(100%, 460px); } }
 @media (max-width: 560px) {
   .jb-list { grid-template-columns: 1fr; }
-  .jb-facts { grid-template-columns: 1fr; }
-  .jb-facts li + li { padding-left: 0; border-left: 0; }
 }
 `;
