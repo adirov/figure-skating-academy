@@ -13,6 +13,7 @@ export function pageList(t) {
     { path: 'programs/', kind: 'programs', title: t.programs.title, desc: t.programs.desc, name: t.programs.h1 },
     ...Object.values(P).map((p) => ({ path: `programs/${p.slug}/`, kind: 'program', key: p.slug, title: p.title, desc: p.desc, name: p.name })),
     { path: 'prices/', kind: 'prices', title: t.prices.title, desc: t.prices.desc, name: t.prices.h1 },
+    { path: 'private-lessons/', kind: 'personal', title: t.personal.title, desc: t.personal.desc, name: t.personal.h1 },
     { path: 'schedule/', kind: 'schedule', title: t.schedule.title, desc: t.schedule.desc, name: t.schedule.h1 },
     { path: 'coach/', kind: 'coach', title: t.coach.title, desc: t.coach.desc, name: t.coach.h1 },
     { path: 'groups/', kind: 'groups', title: t.groups.title, desc: t.groups.desc, name: t.groups.h1 },
@@ -27,7 +28,7 @@ export function pageList(t) {
     coachesPage(t.lang),
     { path: 'privacy/', kind: 'privacy', title: t.privacy.title, desc: t.privacy.desc, name: t.privacy.h1, minor: true },
   ].filter(Boolean);
-  return list;
+  return list.map((p) => ({ ...p, desc: L.plain(t, p.desc) }));
 }
 
 /* ---------- inner page bodies ---------- */
@@ -57,10 +58,26 @@ export const bodies = {
       sec('sec--split', `<div class="split"><div class="split-m">${p.blocks.map(([h, items]) => `<div class="blk"><h2>${h}</h2><ul class="ticks">${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}<p class="note">${p.note}</p></div>
         <aside class="split-a">${photo(ctx, p.photo, 'ph--tall')}<div class="card card--price"><p class="card-k">${p.slug === 'off-ice' ? p.name : t.prices.trialName}</p><p class="card-n">${p.slug === 'off-ice' ? `${t.common.from} ${money(Math.min(...t.prices.coaches.map((c) => c.office.price)), lang)}` : L.trialPrice(ctx)}</p><p class="card-s">${p.slug === 'off-ice' ? t.prices.officeSub : t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, wa)}${btn(ctx.href('prices/'), t.cta.prices, 'link')}</div></aside></div>`) +
       (site.gallery[p.slug] ? sec('sec--gal', secHead(t.gallery.kicker, t.gallery.title) + L.gallery(ctx, site.gallery[p.slug], `${t.gallery.alt}: ${p.name}`)) : '') +
-      sec('sec--tint', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
-      sec('sec--doubts', secHead(t.sell.doubtsKicker, t.sell.doubtsTitle) + L.doubts(ctx)) +
+      sec('sec--tint', secHead(t.programs.priceKicker, t.programs.priceTitle) + L.programPrices(ctx, page.key)) +
+      sec('sec--steps', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
+      sec('sec--tint sec--faq', secHead(t.home.faqKicker, t.programs.faqTitle) + L.faqList(ctx, p.faq)) +
       sec('sec--more', secHead(t.home.programsKicker, t.cta.all) + `<ul class="more">${others.map((o) => `<li><a href="${ctx.href('programs/' + o.slug + '/')}"><b>${o.name}</b><span>${o.short}</span>${L.arrow}</a></li>`).join('')}</ul>`) +
+      sec('sec--read', secHead(t.home.guidesKicker, t.programs.guidesTitle) + L.guideLinks(ctx, p.guides)) +
       L.ctaBand(ctx, wa)
+    );
+  },
+  personal(ctx) {
+    const { t } = ctx;
+    const V = t.personal;
+    return (
+      L.pageHead(ctx, { h1: V.h1, lead: V.lead, trail: [['private-lessons/', V.h1]] }) +
+      sec('sec--split', `<div class="split"><div class="split-m">${V.blocks.map(([h, items]) => `<div class="blk"><h2>${h}</h2><ul class="ticks">${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('')}<p class="note">${V.note}</p></div>
+        <aside class="split-a">${photo(ctx, 'adults', 'ph--tall')}<div class="card card--price"><p class="card-k">${t.prices.trialName}</p><p class="card-n">${L.fromPrice(t, ctx.lang)}</p><p class="card-s">${t.common.notIncluded}</p>${waBtn(ctx, t.cta.trial, V.wa)}</div></aside></div>`) +
+      sec('sec--tint', secHead(t.programs.priceKicker, V.priceTitle) + L.programPrices(ctx, 'personal')) +
+      sec('sec--steps', secHead(t.home.stepsKicker, t.home.stepsTitle) + L.steps(ctx)) +
+      sec('sec--tint sec--faq', secHead(t.home.faqKicker, V.faqTitle) + L.faqList(ctx, V.faq)) +
+      sec('sec--more', secHead(t.home.programsKicker, t.cta.all) + `<ul class="more">${Object.values(t.programs.items).map((o) => `<li><a href="${ctx.href('programs/' + o.slug + '/')}"><b>${o.name}</b><span>${o.short}</span>${L.arrow}</a></li>`).join('')}</ul>`) +
+      L.ctaBand(ctx, V.wa)
     );
   },
   prices(ctx) {
@@ -68,7 +85,7 @@ export const bodies = {
     const P = t.prices;
     return (
       L.pageHead(ctx, { h1: P.h1, lead: P.lead, trail: [['prices/', P.h1]] }) +
-      sec('sec--ptable', L.priceTable(ctx) + `<p class="note">${t.common.notIncluded}</p>`) +
+      sec('sec--ptable', L.priceTable(ctx) + `<p class="note">${t.common.notIncluded}</p><p class="note note--date">${t.common.updated}: ${L.updated(ctx)}. ${L.rich(ctx, P.costLink)}</p>`) +
       sec('sec--tint', `<div class="split split--even"><div>${secHead(null, P.calcTitle, P.calcLead)}${L.calc(ctx)}</div><div>${secHead(null, P.rulesTitle)}<dl class="rules">${P.rules.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>`) +
       L.ctaBand(ctx)
     );
@@ -183,11 +200,11 @@ export const bodies = {
     const { t } = ctx;
     const g = t.guides.items.find((x) => x.slug === page.key);
     const body = g.body
-      .map(([k, v]) => (k === 'h' ? `<h2>${v}</h2>` : k === 'p' ? `<p>${v}</p>` : `<ul class="ticks">${v.map((i) => `<li>${i}</li>`).join('')}</ul>`))
+      .map(([k, v]) => (k === 'h' ? `<h2>${v}</h2>` : k === 'p' ? `<p>${L.rich(ctx, v)}</p>` : k === 'table' ? L.proseTable(ctx, v) : `<ul class="ticks">${v.map((i) => `<li>${L.rich(ctx, i)}</li>`).join('')}</ul>`))
       .join('');
     const rest = t.guides.items.filter((x) => x.slug !== g.slug);
     return (
-      L.pageHead(ctx, { h1: g.name, lead: g.lead, kicker: `${g.mins} ${t.common.minutes}`, trail: [['guides/', t.guides.h1], [page.path, g.name]] }) +
+      L.pageHead(ctx, { h1: g.name, lead: L.rich(ctx, g.lead), kicker: `${g.mins} ${t.common.minutes} · ${t.common.updated.toLowerCase()} ${L.updated(ctx)}`, trail: [['guides/', t.guides.h1], [page.path, g.name]] }) +
       sec('sec--article', `<article class="prose prose--article">${body}${g.checklist ? `<h2>${t.schedule.bringTitle}</h2>${L.bringList(ctx)}` : ''}</article>
       <aside class="aside-next"><p class="ft-h">${t.guides.h1}</p><ul class="more">${rest.map((o) => `<li><a href="${ctx.href('guides/' + o.slug + '/')}"><b>${o.name}</b>${L.arrow}</a></li>`).join('')}</ul></aside>`) +
       L.ctaBand(ctx)
@@ -218,11 +235,14 @@ export const bodies = {
 function jsonLd(ctx, page) {
   const { t, lang } = ctx;
   const base = ctx.abs(lang, '');
+  // The same academy, coaches and site on every page and in both languages: one set of ids.
+  const id = (x) => ctx.abs('ru', '').replace(/ru\/$/, '') + '#' + x;
+  const answers = (items) => items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: L.plain(t, a) } }));
   const org = {
     '@type': ['SportsActivityLocation', 'LocalBusiness'],
-    '@id': base + '#academy',
+    '@id': id('academy'),
     name: site.name,
-    alternateName: t.brandRu,
+    alternateName: lang === 'ru' ? [t.brandRu, 'Figure Skating Academy'] : ['Figure Skating Academy', 'Академия фигурного катания в Алматы'],
     description: t.footer.about,
     url: base,
     telephone: site.phone,
@@ -231,34 +251,37 @@ function jsonLd(ctx, page) {
     image: [`${site.url}${ctx.v.dir}assets/og.png`, `${site.url}assets/${site.photos.hero}-1600.jpg`],
     priceRange: '10000–160000 KZT',
     currenciesAccepted: 'KZT',
-    paymentAccepted: lang === 'ru' ? 'Наличные, перевод Kaspi' : 'Cash, Kaspi transfer',
-    address: { '@type': 'PostalAddress', streetAddress: site.street[lang], addressLocality: t.city, addressCountry: 'KZ' },
+    paymentAccepted: lang === 'ru' ? 'Наличные, перевод' : 'Cash, bank transfer',
+    address: { '@type': 'PostalAddress', streetAddress: site.street[lang], addressLocality: t.city, addressRegion: t.district, addressCountry: 'KZ' },
+    geo: { '@type': 'GeoCoordinates', latitude: site.geo[0], longitude: site.geo[1] },
+    containedInPlace: { '@type': 'Place', name: t.schedule.rinkTitle + ' (MegaIce)', hasMap: site.map2gis },
     areaServed: { '@type': 'City', name: t.city },
     hasMap: site.map2gis,
     sport: lang === 'ru' ? 'Фигурное катание' : 'Figure skating',
     knowsLanguage: ['ru', 'en'],
     openingHoursSpecification: site.hours.map(([d, o, c]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d, opens: o, closes: c })),
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phone, availableLanguage: ['Russian', 'English'], hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '19:00' } },
-    founder: { '@id': base + '#coach' },
+    founder: { '@id': id('coach') },
+    employee: [{ '@id': id('coach') }, { '@id': id('coach2') }],
     ...(site.instagram ? { sameAs: [site.instagram] } : {}),
   };
   const coach = {
     '@type': 'Person',
-    '@id': base + '#coach',
+    '@id': id('coach'),
     name: t.coach.name,
-    jobTitle: t.coach.role,
-    ...(page.kind === 'coach' ? { description: t.coach.lead } : {}),
-    worksFor: { '@id': base + '#academy' },
+    jobTitle: `${t.coach.role}, ${t.coach.tier.toLowerCase()}`,
+    description: t.coach.lead,
+    image: `${site.url}assets/${site.photos.coach2}-1600.jpg`,
+    worksFor: { '@id': id('academy') },
     knowsAbout: t.coach.skills,
     url: ctx.abs(lang, 'coach/'),
   };
-  const coach2 = { '@type': 'Person', '@id': base + '#coach2', name: t.coach.second.name, jobTitle: t.coach.second.tier, ...(page.kind === 'coach' ? { description: t.coach.second.lead } : {}), worksFor: { '@id': base + '#academy' }, url: ctx.abs(lang, 'coach/') };
-  const graph = [org, coach, coach2, { '@type': 'WebSite', '@id': base + '#site', url: base, name: site.name, inLanguage: lang, publisher: { '@id': base + '#academy' } }];
+  const coach2 = { '@type': 'Person', '@id': id('coach2'), name: t.coach.second.name, jobTitle: t.coach.second.tier, description: `${t.coach.second.lead} ${t.coach.second.now}`, award: t.coach.second.award, image: `${site.url}assets/${site.photos.coach3}-1600.jpg`, knowsAbout: t.coach.second.skills, worksFor: { '@id': id('academy') }, url: ctx.abs(lang, 'coach/') };
+  const graph = [org, coach, coach2, { '@type': 'WebSite', '@id': id('site'), url: id('').replace('#', ''), name: site.name, alternateName: site.domain, inLanguage: ['ru', 'en'], publisher: { '@id': id('academy') } }];
   const pageUrl = ctx.abs(lang, page.path);
-  graph.push({ '@type': page.kind === 'faq' ? 'FAQPage' : page.kind === 'contacts' ? 'ContactPage' : 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name: page.title, description: page.desc, inLanguage: lang, isPartOf: { '@id': base + '#site' }, about: { '@id': base + '#academy' }, ...(page.kind === 'faq' ? { mainEntity: t.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } : {}), ...(page.kind === 'coach' ? { mainEntity: [{ '@id': base + '#coach' }, { '@id': base + '#coach2' }] } : {}) });
-  if (page.kind === 'home') {
-    graph.push({ '@type': 'FAQPage', '@id': pageUrl + '#faq', mainEntity: t.faq.items.slice(0, t.faq.homeCount).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-  }
+  graph.push({ '@type': page.kind === 'faq' ? 'FAQPage' : page.kind === 'contacts' ? 'ContactPage' : 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name: page.title, description: page.desc, inLanguage: lang, isPartOf: { '@id': id('site') }, about: { '@id': id('academy') }, ...(page.kind === 'faq' ? { mainEntity: answers(t.faq.items) } : {}), ...(page.kind === 'coach' ? { mainEntity: [{ '@id': id('coach') }, { '@id': id('coach2') }] } : {}) });
+  const own = page.kind === 'program' ? t.programs.items[page.key].faq : page.kind === 'personal' ? t.personal.faq : null;
+  if (own) graph.push({ '@type': 'FAQPage', '@id': pageUrl + '#faq', mainEntity: answers(own) });
   if (page.path) {
     const parts = page.path.split('/').filter(Boolean);
     const items = [{ name: t.common.home, item: base }];
@@ -270,20 +293,20 @@ function jsonLd(ctx, page) {
     });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) });
   }
-  if (page.kind === 'prices' || page.kind === 'home') {
+  if (page.kind === 'prices' || page.kind === 'home' || page.kind === 'personal') {
     const P = t.prices;
-    const offer = (name, price, desc) => ({ '@type': 'Offer', name, price, priceCurrency: 'KZT', description: desc, availability: 'https://schema.org/InStock', url: ctx.abs(lang, 'prices/') });
+    const offer = (name, price, desc) => ({ '@type': 'Offer', name, price, priceCurrency: 'KZT', description: desc, availability: 'https://schema.org/LimitedAvailability', url: ctx.abs(lang, 'prices/') });
     graph.push({
-      '@type': 'Service', '@id': ctx.abs(lang, 'prices/') + '#service', name: lang === 'ru' ? 'Тренировки по фигурному катанию' : 'Figure skating lessons', serviceType: lang === 'ru' ? 'Персональные и групповые тренировки по фигурному катанию' : 'Private and group figure skating lessons', provider: { '@id': base + '#academy' }, areaServed: t.city,
+      '@type': 'Service', '@id': ctx.abs(lang, 'prices/') + '#service', name: lang === 'ru' ? 'Тренировки по фигурному катанию' : 'Figure skating lessons', serviceType: lang === 'ru' ? 'Персональные и групповые тренировки по фигурному катанию' : 'Private and group figure skating lessons', provider: { '@id': id('academy') }, areaServed: t.city,
       hasOfferCatalog: { '@type': 'OfferCatalog', name: P.h1, itemListElement: P.coaches.flatMap((c) => [offer(`${c.tier}: ${P.trialName.toLowerCase()}`, c.trial, P.trialNote), ...P.formats.flatMap((r) => [offer(`${c.tier}, ${r.name.toLowerCase()}: ${P.cols[1].toLowerCase()}`, c.rows[r.id][0], r.sub), offer(`${c.tier}, ${r.name.toLowerCase()}: ${P.cols[2].toLowerCase()}`, c.rows[r.id][1], r.sub)]), offer(`${c.tier}: ${c.office.name}`, c.office.price, P.officeSub)]) },
     });
   }
   if (page.kind === 'program') {
     const p = t.programs.items[page.key];
-    graph.push({ '@type': 'Service', name: p.h1, description: p.desc, provider: { '@id': base + '#academy' }, areaServed: t.city, url: pageUrl, offers: { '@type': 'AggregateOffer', lowPrice: page.key === 'off-ice' ? Math.min(...t.prices.coaches.map((c) => c.office.price)) : (page.key === 'kids' || page.key === 'athletes') ? t.prices.coaches.find((c) => c.id === 'elite').trial : L.minTrial(t), priceCurrency: 'KZT', name: page.key === 'off-ice' ? p.name : t.prices.trialName } });
+    graph.push({ '@type': 'Service', name: p.h1, description: page.desc, provider: { '@id': id('academy') }, areaServed: t.city, url: pageUrl, offers: { '@type': 'AggregateOffer', lowPrice: page.key === 'off-ice' ? Math.min(...t.prices.coaches.map((c) => c.office.price)) : (page.key === 'kids' || page.key === 'athletes') ? t.prices.coaches.find((c) => c.id === 'elite').trial : L.minTrial(t), priceCurrency: 'KZT', name: page.key === 'off-ice' ? p.name : t.prices.trialName } });
   }
   if (page.kind === 'guide') {
-    graph.push({ '@type': 'Article', headline: page.title, description: page.desc, inLanguage: lang, datePublished: site.published, dateModified: site.published, mainEntityOfPage: pageUrl, author: { '@id': base + '#academy' }, publisher: { '@id': base + '#academy' } });
+    graph.push({ '@type': 'Article', headline: page.title, description: page.desc, inLanguage: lang, datePublished: t.guides.items.find((g) => g.slug === page.key).published || site.published, dateModified: site.updated, image: `${site.url}assets/${site.photos.training}-1600.jpg`, mainEntityOfPage: pageUrl, author: { '@id': id('academy') }, publisher: { '@id': id('academy') } });
   }
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 }
