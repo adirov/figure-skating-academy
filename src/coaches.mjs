@@ -28,7 +28,6 @@ const T = {
     offerTitle: 'Что мы предлагаем',
     offer: [
       ['График по договорённости', 'Вы сами выбираете дни и часы, в которые готовы работать.'],
-      ['Сколько хотите, столько работаете', 'Объём нагрузки определяете вы: от нескольких тренировок в неделю до полной занятости.'],
       ['Оплата выше рынка', 'Больше, чем в других школах фигурного катания.'],
     ],
     placeKicker: 'Об академии',
@@ -74,7 +73,6 @@ const T = {
     offerTitle: 'What we offer',
     offer: [
       ['Schedule by agreement', 'You choose the days and hours you are ready to work.'],
-      ['Work as much as you want', 'You set your own load: from a few sessions a week to full time.'],
       ['Above-market pay', 'More than at other figure skating schools.'],
     ],
     placeKicker: 'About the academy',
@@ -159,7 +157,7 @@ const CSS = `
 .jb-offer .wrap { position: relative; z-index: 1; }
 .jb-offer .sh-k, .jb-offer .sh-t { color: var(--ivory); }
 .jb-traces { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--sky); opacity: .18; pointer-events: none; }
-.jb-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 26px); }
+.jb-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 2vw, 26px); }
 .jb-cards li { display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3vw, 38px); border: 1px solid rgba(245, 241, 234, .28); border-top: 3px solid var(--sky); background: rgba(255, 255, 255, .04); }
 .jb-cards .jb-n { color: var(--sky); }
 .jb-cards p { color: rgba(245, 241, 234, .82); }
