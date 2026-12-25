@@ -24,6 +24,8 @@ export const site = {
   reviewsApi: { url: 'https://rnzdygazxasvojamcqwn.supabase.co', key: 'sb_publishable_ipXIhAMeBMVZxuMF-LIKSQ_nVBMOYOL' },
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',
   street: { ru: 'ул. Нурлана Каппарова, 167/1', en: '167/1 Nurlan Kapparov Street' },
+  // Sunkar rink, from megaice.kz.
+  geo: [43.213527, 76.935574],
   // Photos for the slots (hero, coach2, coach3, training, rink, kids, adults, hall): 'photos/NAME' means
   // src/assets/photos/NAME-800.jpg and NAME-1600.jpg. An empty slot is hidden.
   // Shoot of 06.12.2026 (photographer Kamilla). The hero photo is Ester with her youngest students.
@@ -66,7 +68,7 @@ export const site = {
   year: 2026,
   published: '2026-12-06',
   // Date of the last content change, for sitemap.xml.
-  updated: '2026-12-23',
+  updated: '2026-12-25',
   // Ice hours, used for structured data: [schema.org day, opens, closes]
   hours: [
     ['Monday', '07:00', '19:00'], ['Tuesday', '07:00', '18:00'], ['Wednesday', '07:00', '19:00'], ['Thursday', '07:00', '18:00'],

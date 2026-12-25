@@ -4,7 +4,7 @@ import path from 'node:path';
 import { site, variants } from './src/site.mjs';
 import ru from './src/content/ru.mjs';
 import en from './src/content/en.mjs';
-import { makeCtx } from './src/lib.mjs';
+import { makeCtx, plain } from './src/lib.mjs';
 import { pageList, bodies, documentHtml } from './src/pages.mjs';
 import { homes } from './src/home.mjs';
 
@@ -63,12 +63,21 @@ function llms(v) {
 > ${t.brandRu}. ${t.footer.about} Работает с 2020 года. Основатель и главный тренер: ${t.coach.name}.
 
 ## Главное
-- Город: Алматы, Казахстан. Крытый каток Сункар (филиал MegaIce), ${site.street.ru}. Тренировки круглый год.
+- Город: Алматы, Казахстан, ${t.district}. Крытый каток Сункар (филиал MegaIce), ${site.street.ru}. Тренировки круглый год.
 - Форматы: индивидуально, вдвоём и мини-группы. В группе начинающих не более 4 детей, в остальных группах до 6 человек. Тренировка длится 1 час.
 - Возраст: дети от 3 лет, подростки, взрослые любители без ограничений по возрасту, действующие спортсмены.
 - Тренеры: ${P.coaches.map((c) => `${c.tier.toLowerCase()} ${c.name}`).join(', ')}. Стоимость зависит от категории тренера.
 - Запись: WhatsApp и телефон ${site.phoneText}. Ответ по будням с 8:00 до 19:00. Предоплата не требуется.
 - Языки сайта: русский и английский.
+- Сведения и цены обновлены: ${site.updated}.
+
+## Тренеры
+- ${t.coach.name}, ${t.coach.role.toLowerCase()}, ${t.coach.tier.toLowerCase()}. ${t.coach.lead} Тренирует детей от 3 лет, взрослых и спортсменов.
+- ${t.coach.second.name}, ${t.coach.second.tier.toLowerCase()}. ${t.coach.second.lead} ${t.coach.second.award}, тренерский стаж 7 лет. Ведёт занятия для любителей любого возраста.
+
+## Расписание групп
+${t.groups.items.map(([h, n, , when, c]) => `- ${h} (${n}), ${c}: ${when.map(([d, x]) => `${d.toLowerCase()} ${x.replaceAll('<br>', ', ')}`).join('; ')}`).join('\n')}
+- Время индивидуальных тренировок согласуется с тренером.
 
 ${P.coaches.map((c) => `## Стоимость: ${c.tier} (${c.name})
 - ${P.trialName}: ${m(c.trial)}, ${P.extra} + ${m(c.trialExtra)}
@@ -78,6 +87,9 @@ ${P.formats.map((r) => `- ${r.name} (${r.sub}): ${m(c.rows[r.id][0])} за за�
 ## Условия
 - В стоимость входит работа тренера. Билет для входа на лёд (3 000–5 000 ₸), прокат коньков и аренда зала оплачиваются катку отдельно.
 - Абонемент действует месяц. Перенос не позднее, чем за сутки. Заморозка не более недели. Возврата нет.
+
+## Вопросы и ответы
+${t.faq.items.map(([q, a]) => `- ${q} ${plain(t, a)}`).join('\n')}
 
 ## Страницы
 ${pageList(t).filter((p) => !p.minor).map((p) => `- [${p.name || t.common.home}](${u}ru/${p.path}): ${p.desc}`).join('\n')}

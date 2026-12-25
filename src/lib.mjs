@@ -12,6 +12,23 @@ export const fromPrice = (t, lang) => `${t.common.from} ${money(minTrial(t), lan
 // Children and athletes train only with the elite coach, so their pages show her trial rate.
 export const eliteOnly = (ctx) => /^programs\/(kids|athletes)\//.test(ctx.path);
 export const trialPrice = (ctx) => /^programs\/off-ice\//.test(ctx.path) ? `${ctx.t.common.from} ${money(Math.min(...ctx.t.prices.coaches.map((c) => c.office.price)), ctx.lang)}` : eliteOnly(ctx) ? money(ctx.t.prices.coaches.find((c) => c.id === 'elite').trial, ctx.lang) : fromPrice(ctx.t, ctx.lang);
+// Texts may hold prices as {elite.solo}, {elite.solo8} (8-lesson pass), {elite.trial}, {elite.office},
+// {elite.solo.month} (pass plus ice tickets) and links as [[prices/|text]]. Prices come from t.prices only.
+const ICE = [3000, 5000], PACK = 8;
+export const fill = (t, s) => String(s).replace(/\{(\w+)\.(\w+?)(8|\.month)?\}/g, (m, coach, what, kind) => {
+  const c = t.prices.coaches.find((x) => x.id === coach);
+  const n = what === 'trial' ? c.trial : what === 'trialExtra' ? c.trialExtra : what === 'office' ? c.office.price : what === 'officeExtra' ? c.office.extra : c.rows[what][kind ? 1 : 0];
+  if (!n) throw new Error('Unknown price ' + m);
+  if (kind !== '.month') return money(n, t.lang);
+  const [a, b] = ICE.map((i) => money(n + i * PACK, t.lang));
+  return t.lang === 'ru' ? `от ${a} до ${b}` : `${a} to ${b}`;
+});
+export const plain = (t, s) => fill(t, s).replace(/\[\[[^|\]]*\|([^\]]*)\]\]/g, '$1');
+export const rich = (ctx, s) => fill(ctx.t, s).replace(/\[\[([^|\]]*)\|([^\]]*)\]\]/g, (m, to, text) => {
+  if (!ctx.pages.some((p) => p.path === to)) throw new Error('No page for link ' + to);
+  return `<a href="${ctx.href(to)}">${text}</a>`;
+});
+export const updated = (ctx) => `<time datetime="${site.updated}">${ctx.lang === 'ru' ? site.updated.split('-').reverse().join('.') : new Date(site.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>`;
 export const waLink = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const arrow = '<svg class="arr" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -182,12 +199,36 @@ export function bringList(ctx) {
 }
 
 export function faqList(ctx, items) {
-  return `<div class="faq">${items.map(([q, a]) => `<details class="faq-i"><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>${a}</p></div></details>`).join('')}</div>`;
+  return `<div class="faq">${items.map(([q, a]) => `<details class="faq-i"><summary><span>${q}</span><i aria-hidden="true"></i></summary><div class="faq-a"><p>${rich(ctx, a)}</p></div></details>`).join('')}</div>`;
 }
+
+// Prices and group times on a program page: only the coaches and groups of that program.
+const PROGRAM = {
+  kids: { coaches: ['elite'], groups: [0] },
+  adults: { coaches: ['elite', 'master'], groups: [1, 2] },
+  athletes: { coaches: ['elite'], groups: [3] },
+  'off-ice': { coaches: ['elite', 'master'], office: true },
+  personal: { coaches: ['elite', 'master'], formats: ['solo', 'duo'] },
+};
+export function programPrices(ctx, key) {
+  const { t, lang } = ctx;
+  const P = t.prices, S = PROGRAM[key];
+  const rows = (c) => S.office
+    ? `<tr><th scope="row">${c.office.name}</th><td data-l="${P.officeSub}">${money(c.office.price, lang)}</td></tr><tr><th scope="row">${P.extra}</th><td data-l="${P.officeSub}">+ ${money(c.office.extra, lang)}</td></tr>`
+    : P.formats.filter((r) => !S.formats || S.formats.includes(r.id)).map((r) => `<tr><th scope="row">${r.name}</th><td data-l="${P.cols[1]}">${money(c.rows[r.id][0], lang)}</td><td data-l="${P.cols[2]}">${money(c.rows[r.id][1], lang)}</td></tr>`).join('');
+  const head = S.office ? '' : `<thead><tr><td></td><th scope="col">${P.cols[1]}</th><th scope="col">${P.cols[2]}</th></tr></thead>`;
+  const table = (c) => `<div class="pp"><h3>${c.tier} ${c.name}</h3><table class="tiers">${head}<tbody>${rows(c)}</tbody></table></div>`;
+  const groups = S.groups ? `<div class="pp pp--groups"><h3>${t.groups.schedTitle}</h3><dl class="rules rules--tight">${S.groups.flatMap((i) => { const [, n, , when, coach] = t.groups.items[i]; return when.map(([d, h]) => `<div><dt>${d}</dt><dd><b>${h.replaceAll('<br>', ', ')}</b><br>${n} · ${coach}</dd></div>`); }).join('')}</dl></div>` : '';
+  return `<div class="pps">${S.coaches.map((id) => table(P.coaches.find((c) => c.id === id))).join('')}${groups}</div><p class="note">${S.office ? '' : t.programs.perPerson + ' '}${t.common.notIncluded}</p><div class="row">${btn(ctx.href('prices/'), t.cta.prices, 'ghost')}${S.groups ? btn(ctx.href('groups/'), t.cta.groups, 'link') : ''}</div>`;
+}
+
+export const guideLinks = (ctx, slugs) => `<ul class="more">${slugs.map((x) => ctx.t.guides.items.find((g) => g.slug === x)).map((g) => `<li><a href="${ctx.href('guides/' + g.slug + '/')}"><b>${g.name}</b><span>${g.desc}</span>${arrow}</a></li>`).join('')}</ul>`;
+
+export const proseTable = (ctx, [head, ...rows]) => `<table class="ptab"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${head[i]}">${fill(ctx.t, c)}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
 
 export function guideCards(ctx) {
   const { t } = ctx;
-  return `<ul class="guides">${t.guides.items.map((g, i) => `<li class="guide"><a href="${ctx.href('guides/' + g.slug + '/')}"><span class="guide-n">${String(i + 1).padStart(2, '0')}</span><h3>${g.name}</h3><p>${g.lead}</p><span class="guide-m">${g.mins} ${t.common.minutes}</span></a></li>`).join('')}</ul>`;
+  return `<ul class="guides">${t.guides.items.map((g, i) => `<li class="guide"><a href="${ctx.href('guides/' + g.slug + '/')}"><span class="guide-n">${String(i + 1).padStart(2, '0')}</span><h3>${g.name}</h3><p>${plain(t, g.lead)}</p><span class="guide-m">${g.mins} ${t.common.minutes}</span></a></li>`).join('')}</ul>`;
 }
 
 export function place(ctx) {
