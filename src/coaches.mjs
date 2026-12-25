@@ -1,5 +1,4 @@
-// "Для тренеров" (coach recruitment) page. Demo only: built for the GitHub Pages copy, never for the domain
-// (site.hosting), until Emil approves it for fsacademy.kz. Text from Ester's WhatsApp 24.12.2026.
+// "Для тренеров" (coach recruitment) page. Text from Ester's WhatsApp 24.12.2026; on fsacademy.kz since 25.12.2026.
 import { site } from './site.mjs';
 import * as L from './lib.mjs';
 
@@ -96,8 +95,8 @@ const T = {
 
 export const coachesPath = 'for-coaches/';
 
-// Page entry for pageList: only in the GitHub Pages demo build.
-export const coachesPage = (lang) => (site.hosting ? null : { path: coachesPath, kind: 'coaches', title: T[lang].title, desc: T[lang].desc, name: T[lang].name, minor: true });
+// Page entry for pageList.
+export const coachesPage = (lang) => ({ path: coachesPath, kind: 'coaches', title: T[lang].title, desc: T[lang].desc, name: T[lang].name });
 
 const num = (i) => String(i + 1).padStart(2, '0');
 
@@ -128,7 +127,7 @@ export function coachesBody(ctx) {
   );
 }
 
-// Page styles live here (not in a.css) so the domain build stays byte-for-byte unchanged.
+// Page styles, used only by this page.
 const CSS = `
 .k-coaches .sbar { display: none !important; }
 .jb-top-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
