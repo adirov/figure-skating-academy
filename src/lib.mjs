@@ -72,7 +72,7 @@ export const localImg = (ctx, id, alt, eager = false, sizes = '(max-width: 900px
 
 // A row of school photos for a page; empty list shows nothing.
 // Each photo opens full size in the viewer (app.js); landscape photos take two columns.
-export const gallery = (ctx, ids, alt, cls = '') => ids && ids.length ? `<ul class="gal ${cls}" data-gal>${ids.map((id, i) => { const w = site.wide.includes(id); return `<li class="ph ph--img${w ? ' gal-w' : ''}"><a href="${ctx.shared(id + '-1600.jpg')}" data-zoom aria-label="${esc(ctx.t.gallery.open)}">${localImg(ctx, id, `${alt}, ${ctx.t.gallery.photo} ${i + 1}`, false, w ? '(max-width: 700px) 100vw, 50vw' : '(max-width: 700px) 50vw, 25vw')}</a></li>`; }).join('')}</ul>` : '';
+export const gallery = (ctx, ids, alt, cls = '') => ids && ids.length ? `<ul class="gal ${ids.length === 2 ? 'gal--two' : cls}" data-gal>${ids.map((id, i) => { const w = site.wide.includes(id); return `<li class="ph ph--img${w ? ' gal-w' : ''}"><a href="${ctx.shared(id + '-1600.jpg')}" data-zoom aria-label="${esc(ctx.t.gallery.open)}">${localImg(ctx, id, `${alt}, ${ctx.t.gallery.photo} ${i + 1}`, false, w ? '(max-width: 700px) 100vw, 50vw' : '(max-width: 700px) 50vw, 25vw')}</a></li>`; }).join('')}</ul>` : '';
 export const strip = (ctx, key) => gallery(ctx, site.strip[key], ctx.t.gallery.alt, 'gal--row');
 
 export const photo = (ctx, key, cls = '', eager = false) => {
