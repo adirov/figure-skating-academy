@@ -1,7 +1,7 @@
 // Inner pages (same content for every variant) and the document shell with SEO markup.
 import { site } from './site.mjs';
 import * as L from './lib.mjs';
-import { coachesPage, coachesBody } from './coaches.mjs';
+import { coachesPage, coachesBody, coachesLd } from './coaches.mjs';
 
 const { esc, money, secHead, btn, waBtn, photo } = L;
 
@@ -282,6 +282,7 @@ function jsonLd(ctx, page) {
   graph.push({ '@type': page.kind === 'faq' ? 'FAQPage' : page.kind === 'contacts' ? 'ContactPage' : 'WebPage', '@id': pageUrl + '#page', url: pageUrl, name: page.title, description: page.desc, inLanguage: lang, isPartOf: { '@id': id('site') }, about: { '@id': id('academy') }, ...(page.kind === 'faq' ? { mainEntity: answers(t.faq.items) } : {}), ...(page.kind === 'coach' ? { mainEntity: [{ '@id': id('coach') }, { '@id': id('coach2') }] } : {}) });
   const own = page.kind === 'program' ? t.programs.items[page.key].faq : page.kind === 'personal' ? t.personal.faq : null;
   if (own) graph.push({ '@type': 'FAQPage', '@id': pageUrl + '#faq', mainEntity: answers(own) });
+  if (page.kind === 'coaches') graph.push(...coachesLd(ctx, pageUrl));
   if (page.path) {
     const parts = page.path.split('/').filter(Boolean);
     const items = [{ name: t.common.home, item: base }];

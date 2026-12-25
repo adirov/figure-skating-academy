@@ -27,6 +27,7 @@ export default {
     ['events', 'Events'],
     ['reviews', 'Reviews'],
     ['faq', 'FAQ'],
+    ['for-coaches', 'For coaches'],
   ],
   cta: {
     book: 'Book',
