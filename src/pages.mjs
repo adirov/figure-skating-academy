@@ -1,6 +1,7 @@
 // Inner pages (same content for every variant) and the document shell with SEO markup.
 import { site } from './site.mjs';
 import * as L from './lib.mjs';
+import { coachesPage, coachesBody } from './coaches.mjs';
 
 const { esc, money, secHead, btn, waBtn, photo } = L;
 
@@ -23,8 +24,9 @@ export function pageList(t) {
     ...t.guides.items.map((g) => ({ path: `guides/${g.slug}/`, kind: 'guide', key: g.slug, title: g.title, desc: g.desc, name: g.name })),
     { path: 'contacts/', kind: 'contacts', title: t.contacts.title, desc: t.contacts.desc, name: t.contacts.h1 },
     { path: 'reviews/moderation/', kind: 'moderation', title: t.lang === 'en' ? 'Review moderation' : 'Модерация отзывов', desc: '', name: t.lang === 'en' ? 'Moderation' : 'Модерация', minor: true },
+    coachesPage(t.lang),
     { path: 'privacy/', kind: 'privacy', title: t.privacy.title, desc: t.privacy.desc, name: t.privacy.h1, minor: true },
-  ];
+  ].filter(Boolean);
   return list;
 }
 
@@ -32,6 +34,7 @@ export function pageList(t) {
 const sec = (cls, inner) => `<section class="sec ${cls}"><div class="wrap">${inner}</div></section>`;
 
 export const bodies = {
+  coaches: coachesBody,
   programs(ctx) {
     const { t } = ctx;
     return (
