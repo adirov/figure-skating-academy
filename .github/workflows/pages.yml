@@ -38,12 +38,26 @@ jobs:
           if [ -z "$DOMAIN" ]; then echo "No domain yet"; exit 0; fi
           HOSTING=1 node build.mjs
           cd dist
+          echo "${GITHUB_SHA::7}" > version.txt
           git init -q -b hoster
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -qm "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hoster
+      # A repository webhook tells Plesk to pull "hoster". This step turns red if the domain did not get the new version.
+      - name: Check that the domain has the new version
+        run: |
+          DOMAIN=$(node -e "import('./src/site.mjs').then((m) => console.log(m.site.domain))")
+          if [ -z "$DOMAIN" ]; then echo "No domain yet"; exit 0; fi
+          for i in $(seq 1 18); do
+            LIVE=$(curl -fsS -m 15 "https://${DOMAIN#https://}/version.txt?$GITHUB_RUN_ID-$i" || true)
+            echo "live: ${LIVE:-no answer}, expected: ${GITHUB_SHA::7}"
+            if [ "$LIVE" = "${GITHUB_SHA::7}" ]; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::The domain still has the old version. Open Plesk > Git and press the pull button."
+          exit 1
   # Used when Pages source is set to "GitHub Actions"; harmless otherwise.
   deploy:
     needs: publish
