@@ -24,6 +24,7 @@ export const site = {
   reviewsApi: { url: 'https://rnzdygazxasvojamcqwn.supabase.co', key: 'sb_publishable_ipXIhAMeBMVZxuMF-LIKSQ_nVBMOYOL' },
   map2gis: 'https://2gis.kz/almaty/geo/70000001078525798',
   street: { ru: 'ул. Нурлана Каппарова, 167/1', en: '167/1 Nurlan Kapparov Street' },
+  postalCode: '050044', // from the rink's 2GIS card
   // Sunkar rink, from megaice.kz.
   geo: [43.213527, 76.935574],
   // Photos for the slots (hero, coach2, coach3, training, rink, kids, adults, hall): 'photos/NAME' means

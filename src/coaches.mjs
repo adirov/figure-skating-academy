@@ -132,7 +132,7 @@ export function coachesLd(ctx, pageUrl) {
       datePosted: coachesPosted,
       employmentType: ['FULL_TIME', 'PART_TIME'],
       hiringOrganization: { '@type': 'Organization', name: site.name, sameAs: `https://${site.domain}/`, logo: `${site.url}${ctx.v.dir}assets/icon-512.png` },
-      jobLocation: { '@type': 'Place', name: ru ? 'Каток Сункар' : 'Sunkar rink', address: { '@type': 'PostalAddress', streetAddress: site.street[ctx.lang], addressLocality: ru ? 'Алматы' : 'Almaty', addressRegion: ru ? 'Алматы' : 'Almaty', addressCountry: 'KZ' } },
+      jobLocation: { '@type': 'Place', name: ru ? 'Каток Сункар' : 'Sunkar rink', address: { '@type': 'PostalAddress', streetAddress: site.street[ctx.lang], addressLocality: ru ? 'Алматы' : 'Almaty', addressRegion: ru ? 'Алматы' : 'Almaty', postalCode: site.postalCode, addressCountry: 'KZ' } },
       experienceRequirements: { '@type': 'OccupationalExperienceRequirements', monthsOfExperience: 36 },
       qualifications: c.req.map(([h]) => h).join('; '),
       responsibilities: ru ? 'Индивидуальные и групповые тренировки по фигурному катанию для детей, подростков, взрослых любителей и спортсменов.' : 'Private and group figure skating lessons for children, teenagers, adult amateurs and athletes.',
