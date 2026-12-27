@@ -252,7 +252,7 @@ function jsonLd(ctx, page) {
     priceRange: '10000–160000 KZT',
     currenciesAccepted: 'KZT',
     paymentAccepted: lang === 'ru' ? 'Наличные, перевод' : 'Cash, bank transfer',
-    address: { '@type': 'PostalAddress', streetAddress: site.street[lang], addressLocality: t.city, addressRegion: t.district, addressCountry: 'KZ' },
+    address: { '@type': 'PostalAddress', streetAddress: site.street[lang], addressLocality: t.city, addressRegion: t.district, postalCode: site.postalCode, addressCountry: 'KZ' },
     geo: { '@type': 'GeoCoordinates', latitude: site.geo[0], longitude: site.geo[1] },
     containedInPlace: { '@type': 'Place', name: t.schedule.rinkTitle + ' (MegaIce)', hasMap: site.map2gis },
     areaServed: { '@type': 'City', name: t.city },
