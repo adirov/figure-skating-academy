@@ -37,7 +37,7 @@ for (const v0 of variants) {
   const ink = v.id === 'b' ? '#4F6B8F' : '#5B0015';
   write(`${v.dir}assets/favicon.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#5B0015"/><g transform="translate(5 4) scale(.2)"><path fill="#F5F1EA" d="M100 8 C100 76.08 117.68 100 168 100 C117.68 100 100 123.92 100 192 C100 123.92 82.32 100 32 100 C82.32 100 100 76.08 100 8Z"/><path fill="none" stroke="#80AEE8" stroke-width="9" stroke-linecap="round" d="M54.4 152 C45 145 51.8 126 66.5 119 C82.8 111 96.6 108 106 105 C122.4 100 143 92 153.3 78 C159.3 68 143 65 120.6 71"/></g></svg>`);
   for (const n of [180, 192, 512]) fs.copyFileSync(path.join(src, `assets/icon-${n}.png`), path.join(out, `${v.dir}assets/icon-${n}.png`));
-  for (const l of Object.keys(langs)) fs.copyFileSync(path.join(src, shareImage(l)), path.join(out, v.dir + shareImage(l)));
+  fs.copyFileSync(path.join(src, shareImage), path.join(out, v.dir + shareImage));
   const urls = [];
   for (const [lang, t] of Object.entries(langs)) {
     const pages = pageList(t);
