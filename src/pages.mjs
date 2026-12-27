@@ -248,7 +248,7 @@ function jsonLd(ctx, page) {
     telephone: site.phone,
     email: site.email,
     logo: `${site.url}${ctx.v.dir}assets/icon-512.png`,
-    image: [`${site.url}${ctx.v.dir}${shareImage(ctx.lang)}`, `${site.url}assets/${site.photos.hero}-1600.jpg`],
+    image: [`${site.url}${ctx.v.dir}${shareImage}`, `${site.url}assets/${site.photos.hero}-1600.jpg`],
     priceRange: '10000–160000 KZT',
     currenciesAccepted: 'KZT',
     paymentAccepted: lang === 'ru' ? 'Наличные, перевод' : 'Cash, bank transfer',
@@ -314,8 +314,8 @@ function jsonLd(ctx, page) {
 
 /* ---------- document ---------- */
 // Picture shown when a link is shared. Messengers cache it by address: raise the number in the file name when it changes.
-// Small previews show only the middle square, so the logo, the title and the photo stay inside it.
-export const shareImage = (lang) => `assets/share-${lang}-2.jpg`;
+// Small previews show only the middle square, so the faces and the logo stay inside it.
+export const shareImage = 'assets/share-3.jpg';
 
 export function documentHtml(ctx, page, body) {
   const { t, lang, v } = ctx;
@@ -341,7 +341,7 @@ export function documentHtml(ctx, page, body) {
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.url}${v.dir}${shareImage(lang)}">
+<meta property="og:image" content="${site.url}${v.dir}${shareImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
