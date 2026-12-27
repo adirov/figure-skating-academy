@@ -46,12 +46,17 @@ jobs:
           git commit -qm "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" hoster
       # A repository webhook tells Plesk to pull "hoster". This step turns red if the domain did not get the new version.
+      # The hosting's bot protection sometimes shows a waiting page to GitHub's servers; then there is only a warning.
       - name: Check that the domain has the new version
         run: |
           DOMAIN=$(node -e "import('./src/site.mjs').then((m) => console.log(m.site.domain))")
           if [ -z "$DOMAIN" ]; then echo "No domain yet"; exit 0; fi
           for i in $(seq 1 18); do
             LIVE=$(curl -fsS -m 15 "https://${DOMAIN#https://}/version.txt?$GITHUB_RUN_ID-$i" || true)
+            if echo "$LIVE" | grep -q "One moment, please"; then
+              echo "::warning::Could not check the domain: the hosting's bot protection answered instead of the site. Check /version.txt in a browser."
+              exit 0
+            fi
             echo "live: ${LIVE:-no answer}, expected: ${GITHUB_SHA::7}"
             if [ "$LIVE" = "${GITHUB_SHA::7}" ]; then exit 0; fi
             sleep 10
